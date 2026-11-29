@@ -5,10 +5,11 @@
 # - dist/EADtools-console.js — o pacote único para colar no console.
 # Em pull requests, só verifica e gera (os arquivos ficam na aba Actions).
 # Os testes (npm test) rodam antes de gerar; se falharem, nada é gravado nem publicado.
-# No main, grava wiki/ e dist/ num único commit do robô e, num trabalho separado
-# no ambiente "wiki" (que pode exigir aprovação), publica na wiki as páginas que
-# mudaram, com a senha de robô dos segredos WIKI_BOT_USER e WIKI_BOT_PASSWORD
-# (sem eles, a publicação é pulada).
+# No main, grava wiki/ e dist/ num único commit do robô. A publicação na wiki é
+# opcional: roda num trabalho separado, no ambiente "wiki" (que pode exigir
+# aprovação), só quando a variável do repositório PUBLICAR_NA_WIKI vale "sim" ou
+# pelo "Run workflow" com "Publicar na wiki" marcado, com a senha de robô dos
+# segredos WIKI_BOT_USER e WIKI_BOT_PASSWORD (sem eles, a publicação é pulada).
 # Em tags v* (ex.: v1.0.0), anexa os arquivos à versão no GitHub.
 name: Construir
 
@@ -30,7 +31,7 @@ on:
       publicar:
         description: 'Publicar na wiki'
         type: boolean
-        default: true
+        default: false
       simular:
         description: 'Só simular (mostra o que mudaria, sem editar)'
         type: boolean
@@ -102,12 +103,14 @@ jobs:
 
   # Publicação num trabalho separado, no ambiente "wiki": com revisores obrigatórios
   # configurados em Settings › Environments › wiki, cada publicação espera aprovação.
-  # Só roda se a construção (com os testes) passou.
+  # Só roda se a construção (com os testes) passou e se foi pedida: variável
+  # PUBLICAR_NA_WIKI = "sim" (a cada push no main) ou "Run workflow" com "Publicar na wiki".
   publicar:
     needs: construir
     if: >-
       github.ref == 'refs/heads/main' &&
-      (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publicar))
+      ((github.event_name == 'push' && vars.PUBLICAR_NA_WIKI == 'sim') ||
+       (github.event_name == 'workflow_dispatch' && inputs.publicar))
     runs-on: ubuntu-latest
     environment: wiki
     steps:

@@ -122,7 +122,7 @@ textarea.eadtools-input {
 	font-size: 0.95em;
 }
 
-.eadtools-situacao th {
+.eadtools-situacao.wikitable th {
 	width: 13em;
 	text-align: left;
 }

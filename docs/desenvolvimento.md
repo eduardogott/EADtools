@@ -82,13 +82,15 @@ O workflow [`.github/workflows/construir.yml`](../.github/workflows/construir.ym
 | Quando | O que faz |
 |---|---|
 | Pull request | Verifica, testa e gera; os arquivos ficam para download na aba *Actions* |
-| Push no `main` que mexa em `src/`, `ferramentas/`, `package*.json`, `CHANGELOG.md` ou `docs/*.wiki` | Verifica, testa, gera, grava `wiki/` e `dist/` num único commit do robô (se mudaram) e publica na wiki |
-| *Run workflow* | O mesmo, sob demanda; com **Só simular**, mostra o que mudaria na wiki, sem editar |
+| Push no `main` que mexa em `src/`, `ferramentas/`, `package*.json`, `CHANGELOG.md` ou `docs/*.wiki` | Verifica, testa, gera e grava `wiki/` e `dist/` num único commit do robô (se mudaram). Publica na wiki só se a variável do repositório `PUBLICAR_NA_WIKI` valer `sim` |
+| *Run workflow* | O mesmo, sob demanda; com **Publicar na wiki** marcado, publica; com **Só simular**, mostra o que mudaria na wiki, sem editar |
 | Tag `v*` | Anexa os arquivos gerados à versão |
 
 Como o robô grava no `main` depois de cada push, rode `git pull --rebase` antes do próximo `git push`.
 
 ## Publicar na wiki
+
+**A publicação é opcional.** Por padrão, nada vai para a wiki: o push no `main` só verifica e gera. Para publicar a cada push, crie em *Settings › Secrets and variables › Actions › Variables* a variável `PUBLICAR_NA_WIKI` com o valor `sim`; para publicar uma vez, use *Run workflow* com **Publicar na wiki** marcado.
 
 **Aprovação manual (recomendado):** em *Settings › Environments*, crie o ambiente `wiki` e marque **Required reviewers** com a sua conta. Assim, cada publicação espera um clique de aprovação na aba *Actions*.
 

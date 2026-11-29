@@ -446,10 +446,18 @@ var wt = eadtools.wt = {
 	},
 
 	/**
-	 * Resumo da introdução para a página de arquivo: o texto antes da primeira
-	 * seção, sem predefinições, ficheiros, referências, tabelas e comentários.
+	 * Resumo da introdução para a página de arquivo: o primeiro parágrafo da
+	 * introdução (como nos resumos existentes), sem predefinições, ficheiros,
+	 * referências, tabelas e comentários. Com todos: a introdução inteira.
 	 */
-	resumoIntroducao: function ( texto ) {
+	resumoIntroducao: function ( texto, todos ) {
+		var intro = wt.introducaoLimpa( texto );
+
+		return todos ? intro : intro.split( /\n\s*\n/ )[ 0 ].trim();
+	},
+
+	/** A introdução inteira, limpa (base do resumo) */
+	introducaoLimpa: function ( texto ) {
 		var t = wt.semComentarios( texto ),
 			corte = t.search( /^==[^=]/m );
 

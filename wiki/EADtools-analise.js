@@ -386,7 +386,13 @@ var wt = eadtools.wt = {
 		return m ? wt.titulo( m[ 1 ] ) : '';
 	},
 
-	resumoIntroducao: function ( texto ) {
+	resumoIntroducao: function ( texto, todos ) {
+		var intro = wt.introducaoLimpa( texto );
+
+		return todos ? intro : intro.split( /\n\s*\n/ )[ 0 ].trim();
+	},
+
+	introducaoLimpa: function ( texto ) {
 		var t = wt.semComentarios( texto ),
 			corte = t.search( /^==[^=]/m );
 

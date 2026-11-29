@@ -56,7 +56,8 @@ test( 'wt.seguro: barras soltas, "}}" e predefinições abertas não quebram a p
 test( 'wt.resumoIntroducao: só a introdução, sem predefinições, ficheiros e referências', () => {
 	const t = '{{Info/Canção|nome=X|imagem=A.png}}\n[[Ficheiro:B.jpg|thumb|Legenda com [[ligação]]]]\n"\'\'\'Something\'\'\'" é uma canção<ref>Fonte</ref> de [[The Beatles]].<ref name="a" />\n\nSegundo parágrafo.\n\n== Seção ==\nResto';
 
-	assert.strictEqual( wt.resumoIntroducao( t ), '"\'\'\'Something\'\'\'" é uma canção de [[The Beatles]].\n\nSegundo parágrafo.' );
+	assert.strictEqual( wt.resumoIntroducao( t ), '"\'\'\'Something\'\'\'" é uma canção de [[The Beatles]].', 'só o primeiro parágrafo' );
+	assert.strictEqual( wt.resumoIntroducao( t, true ), '"\'\'\'Something\'\'\'" é uma canção de [[The Beatles]].\n\nSegundo parágrafo.' );
 	assert.strictEqual( wt.primeiraImagem( t ), 'A.png' );
 } );
 
