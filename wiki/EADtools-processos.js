@@ -9,6 +9,8 @@
 // [[Usuário:Hyperxzy/Scripts/EADtools-analise.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools-passos.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools-encerrar.js]]
+// [[Usuário:Hyperxzy/Scripts/EADtools-criterios.js]]
+// [[Usuário:Hyperxzy/Scripts/EADtools-avaliar.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools.css]]
 //<nowiki>
 ( function ( eadtools ) {
@@ -337,6 +339,33 @@ eadtools.processos = {
 		resultados: [ 'mantido', 'rebaixado', 'removido', 'interrompida' ],
 		arquivo: REGISTROS.arquivoRAD
 	}
+};
+
+eadtools.avaliacoes = {
+	opcoes: {
+		apoio: { codigo: '{{Apoio}}', resumo: 'apoio' },
+		bom: { codigo: '{{Apoio|Apoio para bom}}', codigoLista: '{{Apoio|Apoio para boa}}', resumo: 'apoio para bom', resumoLista: 'apoio para boa' },
+		contra: { codigo: '{{Não apoio}}', resumo: 'não apoio' },
+		manter: { codigo: '{{Manter}}', resumo: 'manter' },
+		mudar: { codigo: '{{Mudar|Mudar para bom}}', resumo: 'mudar para bom' },
+		remover: { codigo: '{{Remover}}', resumo: 'remover' },
+		comentario: { codigo: '{{Comentário}}', resumo: 'comentário' }
+	},
+	porProcesso: {
+		EAD: [ 'apoio', 'bom', 'contra', 'comentario' ],
+		ELD: [ 'apoio', 'bom', 'contra', 'comentario' ],
+		EPD: [ 'apoio', 'contra', 'comentario' ],
+		ETD: [ 'apoio', 'bom', 'contra', 'comentario' ],
+		RAD: [ 'manter', 'mudar', 'remover', 'comentario' ]
+	},
+	regras: {
+		EAD: { direito: 'extendedconfirmed', terco: true },
+		ELD: { edicoes: 300, dias: 90 }
+	},
+	linha: '$codigo $comentario ~~~~',
+	resumo: 'Avaliação: $1',
+	resumoRisco: 'Avaliação: $1 (a anterior foi riscada)',
+	checklist: { EAD: true }
 };
 
 eadtools.ordemProcessos = [ 'EAD', 'ELD', 'EPD', 'ETD', 'RAD' ];

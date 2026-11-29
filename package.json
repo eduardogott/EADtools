@@ -1,6 +1,6 @@
 {
 	"name": "eadtools",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"private": true,
 	"description": "EADtools: encerramento assistido das escolhas de conteúdo destacado (EAD, ELD, EPD, ETD) e das revalidações da Wikipédia em português",
 	"license": "MIT",

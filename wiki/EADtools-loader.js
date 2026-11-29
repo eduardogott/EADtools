@@ -9,6 +9,8 @@
 // [[Usuário:Hyperxzy/Scripts/EADtools-analise.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools-passos.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools-encerrar.js]]
+// [[Usuário:Hyperxzy/Scripts/EADtools-criterios.js]]
+// [[Usuário:Hyperxzy/Scripts/EADtools-avaliar.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools.css]]
 //<nowiki>
 ( function () {
@@ -21,7 +23,9 @@ var BASE = 'Usuário:Hyperxzy/Scripts/',
 		'EADtools-processos.js',
 		'EADtools-analise.js',
 		'EADtools-passos.js',
-		'EADtools-encerrar.js'
+		'EADtools-encerrar.js',
+		'EADtools-criterios.js',
+		'EADtools-avaliar.js'
 	],
 	STYLES = [ 'EADtools.css' ],
 	DEPS = [

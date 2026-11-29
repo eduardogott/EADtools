@@ -9,6 +9,8 @@
 /* [[Usuário:Hyperxzy/Scripts/EADtools-analise.js]] */
 /* [[Usuário:Hyperxzy/Scripts/EADtools-passos.js]] */
 /* [[Usuário:Hyperxzy/Scripts/EADtools-encerrar.js]] */
+/* [[Usuário:Hyperxzy/Scripts/EADtools-criterios.js]] */
+/* [[Usuário:Hyperxzy/Scripts/EADtools-avaliar.js]] */
 /* [[Usuário:Hyperxzy/Scripts/EADtools.css]] */
 /* <nowiki> */
 .eadtools-faixa {
@@ -205,6 +207,62 @@ textarea.eadtools-input {
 	margin: 0.5em 0;
 }
 
+.eadtools-criterio {
+	margin: 0.8em 0;
+	padding: 0.3em 0.7em 0.6em;
+	border: 1px solid var( --border-color-subtle, #c8ccd1 );
+	border-radius: 2px;
+}
+
+.eadtools-criterio legend {
+	padding: 0 4px;
+	font-weight: bold;
+}
+
+.eadtools-item-checklist {
+	margin: 0.5em 0;
+	padding-top: 0.4em;
+	border-top: 1px dotted var( --border-color-subtle, #c8ccd1 );
+}
+
+.eadtools-item-checklist:first-of-type {
+	border-top: 0;
+}
+
+.eadtools-item-texto .eadtools-etiqueta {
+	margin-left: 0.5em;
+}
+
+.eadtools-respostas .eadtools-check {
+	display: inline-block;
+	margin-right: 1.2em;
+}
+
+.eadtools-indicio {
+	font-size: 0.88em;
+	color: var( --color-subtle, #54595d );
+}
+
+.eadtools-criterio textarea.eadtools-input {
+	margin-top: 0.3em;
+	font-family: inherit;
+}
+
+.eadtools-contador {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	padding: 2px 0;
+	background: var( --background-color-base, #fff );
+}
+
+.eadtools-acoes-checklist {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 0.5em;
+}
+
 .eadtools-previa-pagina {
 	margin-bottom: 1.2em;
 	padding-bottom: 0.6em;
@@ -237,7 +295,8 @@ textarea.eadtools-input {
 		font-size: 0.85em;
 	}
 
-	.eadtools-resultados .eadtools-check {
+	.eadtools-resultados .eadtools-check,
+	.eadtools-respostas .eadtools-check {
 		display: block;
 	}
 }

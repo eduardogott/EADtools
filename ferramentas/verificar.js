@@ -60,13 +60,15 @@ global.window = {};
 // eslint-disable-next-line no-eval
 eval( fs.readFileSync( path.join( src, 'EADtools-mensagens.js' ), 'utf8' ) );
 const mensagens = global.window.eadtoolsMessages || {};
-const PREFIXOS = /^(?:core|faixa|menu|dlg|sit|ver|av|campo|etapa|previa|exec|pref|passo|aviso|erro|manual|voto|wikidata)-/;
+const PREFIXOS = /^(?:core|faixa|menu|dlg|sit|ver|av|campo|etapa|previa|exec|pref|passo|aviso|erro|manual|voto|wikidata|aval|chk)-/;
 // Chaves montadas com sufixo no código: prefixo → sufixos possíveis
 const DINAMICAS = {
 	'exec-': [ 'gravada', 'sem-mudanca', 'pulada' ],
 	'pref-vigiar-': [ 'preferences', 'watch', 'nochange', 'unwatch' ],
 	'sit-indicacao-': [ 'destacado', 'bom' ],
-	'voto-': [ 'apoio', 'bom', 'contra', 'manter', 'remover', 'mudar' ]
+	'voto-': [ 'apoio', 'bom', 'contra', 'manter', 'remover', 'mudar' ],
+	'aval-opcao-': [ 'apoio', 'bom', 'boa', 'contra', 'manter', 'mudar', 'remover', 'comentario' ],
+	'chk-resp-': [ 'sim', 'nao', 'na' ]
 };
 let usadas = 0;
 

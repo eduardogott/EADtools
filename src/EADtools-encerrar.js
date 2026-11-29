@@ -347,6 +347,12 @@ function resumoContagem( cand, proc ) {
 	return msg( 'faixa-contagem', c.apoio, c.bom, c.contra );
 }
 
+/**
+ * Botões extras da faixa: { rotulo, acao( det, cand ), mostrar( det, cand ), classe,
+ * menu: { rotulo, dica, id } } (o menu entra no menu de ações da página)
+ */
+eadtools.botoesFaixa = eadtools.botoesFaixa || [];
+
 eadtools.faixa = function ( det, cand ) {
 	var agora = new Date(),
 		$f = $( '<div id="eadtools-faixa" class="eadtools-faixa"></div>' ),
@@ -374,8 +380,17 @@ eadtools.faixa = function ( det, cand ) {
 			eadtools.abrirPreferencias();
 		} )
 	);
+	// Outros módulos (como a avaliação) acrescentam botões antes do "Encerrar…"
+	eadtools.botoesFaixa.forEach( function ( b ) {
+		if ( !b.mostrar || b.mostrar( det, cand ) ) {
+			$( '<button type="button"></button>' ).addClass( 'eadtools-botao-faixa ' + ( b.classe || '' ) ).text( b.rotulo ).on( 'click', function () {
+				b.acao( det, cand );
+			} ).insertBefore( $f.find( '.eadtools-botao-encerrar' ) );
+		}
+	} );
 	$( '#eadtools-faixa' ).remove();
 	$( '#mw-content-text' ).first().prepend( $f );
+	$f.find( '.eadtools-botao-faixa' ).button();
 	$f.find( '.eadtools-botao-encerrar' ).button().addClass( 'ui-button-blue' );
 	return $f;
 };
@@ -1356,6 +1371,14 @@ eadtools.starters.push( function () {
 		$( link ).on( 'click', function ( e ) {
 			e.preventDefault();
 			eadtools.abrir( det );
+		} );
+		eadtools.botoesFaixa.forEach( function ( b ) {
+			if ( b.menu && ( !b.mostrar || b.mostrar( det, cand ) ) ) {
+				$( mw.util.addPortletLink( 'p-cactions', '#', b.menu.rotulo, b.menu.id, b.menu.dica ) ).on( 'click', function ( e ) {
+					e.preventDefault();
+					b.acao( det, cand );
+				} );
+			}
 		} );
 	}, function ( code, data ) {
 		// Sem a faixa, o motivo fica no console (ex.: limite de pedidos da API)

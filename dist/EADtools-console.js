@@ -10,7 +10,7 @@ mw.loader.using( ["jquery.ui","mediawiki.api","mediawiki.ForeignApi","mediawiki.
 // Permite colar de novo sem duplicar a faixa
 $( '#eadtools-faixa, #ca-eadtools, #eadtools-console-css' ).remove();
 delete window.eadtools;
-$( '<style id="eadtools-console-css"></style>' ).text( "/**\n * EADtools — estilo\n *\n * Faixa no topo da candidatura e layout mínimo dos diálogos. As cores usam as\n * variáveis do Codex (modo claro e escuro nativos), com o valor claro como\n * alternativa para skins sem elas.\n */\n\n/* ---------------- Faixa ---------------- */\n.eadtools-faixa {\n\tdisplay: flex;\n\tflex-wrap: wrap;\n\talign-items: center;\n\tgap: 6px 10px;\n\tmargin: 0 0 1em;\n\tpadding: 6px 10px;\n\tborder: 1px solid var( --border-color-base, #a2a9b1 );\n\tborder-left: 4px solid var( --border-color-progressive, #36c );\n\tborder-radius: 2px;\n\tbackground: var( --background-color-neutral-subtle, #f8f9fa );\n\tcolor: var( --color-base, #202122 );\n\tfont-size: 0.9em;\n\tline-height: 1.5;\n}\n\n.eadtools-marca {\n\tfont-weight: bold;\n\tcolor: var( --color-progressive, #36c );\n}\n\n.eadtools-faixa-texto {\n\tflex: 1 1 20em;\n}\n\n.eadtools-faixa .ui-button {\n\tfont-size: 0.95em;\n}\n\n.eadtools-faixa-prefs {\n\tfont-size: 0.9em;\n}\n\n.eadtools-simulacao {\n\tpadding: 0 6px;\n\tfont-size: 0.85em;\n}\n\n/* ---------------- Diálogos ---------------- */\n.eadtools-form {\n\tfont-size: 0.92em;\n\tline-height: 1.45;\n}\n\n.eadtools-form h3 {\n\tmargin: 1em 0 0.4em;\n\tpadding: 0;\n\tfont-size: 1.05em;\n\tfont-weight: bold;\n\tborder: 0;\n}\n\n.eadtools-form h3:first-child {\n\tmargin-top: 0;\n}\n\n.eadtools-row {\n\tmargin: 0.5em 0;\n}\n\n.eadtools-row > label {\n\tdisplay: block;\n\tfont-weight: bold;\n\tmargin-bottom: 2px;\n}\n\n.eadtools-input {\n\tbox-sizing: border-box;\n\twidth: 100%;\n\tpadding: 3px 5px;\n\tfont-family: inherit;\n\tfont-size: inherit;\n\tcolor: var( --color-base, #202122 );\n\tbackground: var( --background-color-base, #fff );\n}\n\ntextarea.eadtools-input {\n\tfont-family: monospace, monospace;\n\tfont-size: 0.95em;\n}\n\n.eadtools-help {\n\tcolor: var( --color-subtle, #54595d );\n\tfont-size: 0.9em;\n\tmargin: 2px 0 0;\n}\n\n.eadtools-check {\n\tmargin: 3px 0;\n}\n\n.eadtools-check input {\n\tmargin-right: 5px;\n\tvertical-align: middle;\n}\n\n.eadtools-msg {\n\tmargin: 0.5em 0;\n\tpadding: 0.4em 0.6em 0.4em 2em;\n\tposition: relative;\n}\n\n.eadtools-msg .ui-icon {\n\tposition: absolute;\n\tleft: 0.5em;\n\ttop: 0.5em;\n}\n\n.eadtools-situacao,\n.eadtools-avaliadores {\n\twidth: 100%;\n\tmargin: 0;\n\tfont-size: 0.95em;\n}\n\n.eadtools-situacao.wikitable th {\n\twidth: 13em;\n\ttext-align: left;\n}\n\n.eadtools-avaliadores-caixa {\n\tmax-height: 14em;\n\toverflow: auto;\n}\n\n.eadtools-verificacoes,\n.eadtools-lista-etapas,\n.eadtools-log {\n\tmargin: 0.3em 0 0.3em 0.2em;\n\tpadding: 0;\n\tlist-style: none;\n}\n\n.eadtools-verificacoes li,\n.eadtools-lista-etapas li,\n.eadtools-log li {\n\tmargin: 2px 0;\n}\n\n.eadtools-lista-etapas li input {\n\tmargin-right: 5px;\n\tvertical-align: middle;\n}\n\n.eadtools-manual {\n\tcolor: var( --color-subtle, #54595d );\n}\n\n.eadtools-etiqueta {\n\tdisplay: inline-block;\n\tpadding: 0 5px;\n\tborder-radius: 2px;\n\tfont-size: 0.85em;\n\tbackground: var( --background-color-warning-subtle, #fef6e7 );\n\tcolor: var( --color-base, #202122 );\n\tborder: 1px solid var( --border-color-warning, #fc3 );\n}\n\n.eadtools-mark {\n\tdisplay: inline-block;\n\twidth: 1.2em;\n\ttext-align: center;\n\tfont-weight: bold;\n}\n\n.eadtools-mark-ok {\n\tcolor: var( --color-success, #14866d );\n}\n\n.eadtools-mark-erro {\n\tcolor: var( --color-error, #d33 );\n}\n\n.eadtools-mark-aviso {\n\tcolor: var( --color-warning, #a66200 );\n}\n\n.eadtools-mark-talvez {\n\tcolor: var( --color-subtle, #54595d );\n}\n\n.eadtools-resultados .eadtools-check {\n\tdisplay: inline-block;\n\tmargin-right: 1.2em;\n}\n\n.eadtools-campos {\n\tmargin-top: 0.5em;\n}\n\n.eadtools-progresso {\n\theight: 1em;\n\tmargin: 0.5em 0;\n}\n\n/* ---------------- Prévia ---------------- */\n.eadtools-previa-pagina {\n\tmargin-bottom: 1.2em;\n\tpadding-bottom: 0.6em;\n\tborder-bottom: 1px solid var( --border-color-subtle, #c8ccd1 );\n}\n\n.eadtools-previa-pagina h4 {\n\tmargin: 0 0 0.3em;\n\tfont-size: 1em;\n}\n\n.eadtools-diff {\n\twidth: 100%;\n\tfont-size: 0.85em;\n}\n\n.eadtools-pre {\n\tmax-height: 20em;\n\toverflow: auto;\n\twhite-space: pre-wrap;\n\tfont-size: 0.85em;\n}\n\n/* ---------------- Telas estreitas ---------------- */\n.eadtools-dialog-narrow .eadtools-situacao th {\n\twidth: auto;\n}\n\n@media screen and ( max-width: 600px ) {\n\t.eadtools-faixa {\n\t\tfont-size: 0.85em;\n\t}\n\n\t.eadtools-resultados .eadtools-check {\n\t\tdisplay: block;\n\t}\n}\n\n/* ---------------- Modo escuro (o tema do jQuery UI só tem cores claras) ---------------- */\n@media screen {\n\thtml.skin-theme-clientpref-night .eadtools-dialog.ui-dialog,\n\thtml.skin-theme-clientpref-night .eadtools-dialog .ui-dialog-content,\n\thtml.skin-theme-clientpref-night .eadtools-dialog .ui-dialog-buttonpane {\n\t\tbackground: var( --background-color-base, #101418 );\n\t\tcolor: var( --color-base, #eaecf0 );\n\t\tborder-color: var( --border-color-base, #72777d );\n\t}\n\n\thtml.skin-theme-clientpref-night .eadtools-dialog .ui-dialog-titlebar {\n\t\tbackground: var( --background-color-neutral, #27292d );\n\t\tcolor: var( --color-emphasized, #f8f9fa );\n\t\tborder-color: var( --border-color-base, #72777d );\n\t}\n}\n\n@media screen and ( prefers-color-scheme: dark ) {\n\thtml.skin-theme-clientpref-os .eadtools-dialog.ui-dialog,\n\thtml.skin-theme-clientpref-os .eadtools-dialog .ui-dialog-content,\n\thtml.skin-theme-clientpref-os .eadtools-dialog .ui-dialog-buttonpane {\n\t\tbackground: var( --background-color-base, #101418 );\n\t\tcolor: var( --color-base, #eaecf0 );\n\t\tborder-color: var( --border-color-base, #72777d );\n\t}\n\n\thtml.skin-theme-clientpref-os .eadtools-dialog .ui-dialog-titlebar {\n\t\tbackground: var( --background-color-neutral, #27292d );\n\t\tcolor: var( --color-emphasized, #f8f9fa );\n\t\tborder-color: var( --border-color-base, #72777d );\n\t}\n}\n" ).appendTo( 'head' );
+$( '<style id="eadtools-console-css"></style>' ).text( "/**\n * EADtools — estilo\n *\n * Faixa no topo da candidatura e layout mínimo dos diálogos. As cores usam as\n * variáveis do Codex (modo claro e escuro nativos), com o valor claro como\n * alternativa para skins sem elas.\n */\n\n/* ---------------- Faixa ---------------- */\n.eadtools-faixa {\n\tdisplay: flex;\n\tflex-wrap: wrap;\n\talign-items: center;\n\tgap: 6px 10px;\n\tmargin: 0 0 1em;\n\tpadding: 6px 10px;\n\tborder: 1px solid var( --border-color-base, #a2a9b1 );\n\tborder-left: 4px solid var( --border-color-progressive, #36c );\n\tborder-radius: 2px;\n\tbackground: var( --background-color-neutral-subtle, #f8f9fa );\n\tcolor: var( --color-base, #202122 );\n\tfont-size: 0.9em;\n\tline-height: 1.5;\n}\n\n.eadtools-marca {\n\tfont-weight: bold;\n\tcolor: var( --color-progressive, #36c );\n}\n\n.eadtools-faixa-texto {\n\tflex: 1 1 20em;\n}\n\n.eadtools-faixa .ui-button {\n\tfont-size: 0.95em;\n}\n\n.eadtools-faixa-prefs {\n\tfont-size: 0.9em;\n}\n\n.eadtools-simulacao {\n\tpadding: 0 6px;\n\tfont-size: 0.85em;\n}\n\n/* ---------------- Diálogos ---------------- */\n.eadtools-form {\n\tfont-size: 0.92em;\n\tline-height: 1.45;\n}\n\n.eadtools-form h3 {\n\tmargin: 1em 0 0.4em;\n\tpadding: 0;\n\tfont-size: 1.05em;\n\tfont-weight: bold;\n\tborder: 0;\n}\n\n.eadtools-form h3:first-child {\n\tmargin-top: 0;\n}\n\n.eadtools-row {\n\tmargin: 0.5em 0;\n}\n\n.eadtools-row > label {\n\tdisplay: block;\n\tfont-weight: bold;\n\tmargin-bottom: 2px;\n}\n\n.eadtools-input {\n\tbox-sizing: border-box;\n\twidth: 100%;\n\tpadding: 3px 5px;\n\tfont-family: inherit;\n\tfont-size: inherit;\n\tcolor: var( --color-base, #202122 );\n\tbackground: var( --background-color-base, #fff );\n}\n\ntextarea.eadtools-input {\n\tfont-family: monospace, monospace;\n\tfont-size: 0.95em;\n}\n\n.eadtools-help {\n\tcolor: var( --color-subtle, #54595d );\n\tfont-size: 0.9em;\n\tmargin: 2px 0 0;\n}\n\n.eadtools-check {\n\tmargin: 3px 0;\n}\n\n.eadtools-check input {\n\tmargin-right: 5px;\n\tvertical-align: middle;\n}\n\n.eadtools-msg {\n\tmargin: 0.5em 0;\n\tpadding: 0.4em 0.6em 0.4em 2em;\n\tposition: relative;\n}\n\n.eadtools-msg .ui-icon {\n\tposition: absolute;\n\tleft: 0.5em;\n\ttop: 0.5em;\n}\n\n.eadtools-situacao,\n.eadtools-avaliadores {\n\twidth: 100%;\n\tmargin: 0;\n\tfont-size: 0.95em;\n}\n\n.eadtools-situacao.wikitable th {\n\twidth: 13em;\n\ttext-align: left;\n}\n\n.eadtools-avaliadores-caixa {\n\tmax-height: 14em;\n\toverflow: auto;\n}\n\n.eadtools-verificacoes,\n.eadtools-lista-etapas,\n.eadtools-log {\n\tmargin: 0.3em 0 0.3em 0.2em;\n\tpadding: 0;\n\tlist-style: none;\n}\n\n.eadtools-verificacoes li,\n.eadtools-lista-etapas li,\n.eadtools-log li {\n\tmargin: 2px 0;\n}\n\n.eadtools-lista-etapas li input {\n\tmargin-right: 5px;\n\tvertical-align: middle;\n}\n\n.eadtools-manual {\n\tcolor: var( --color-subtle, #54595d );\n}\n\n.eadtools-etiqueta {\n\tdisplay: inline-block;\n\tpadding: 0 5px;\n\tborder-radius: 2px;\n\tfont-size: 0.85em;\n\tbackground: var( --background-color-warning-subtle, #fef6e7 );\n\tcolor: var( --color-base, #202122 );\n\tborder: 1px solid var( --border-color-warning, #fc3 );\n}\n\n.eadtools-mark {\n\tdisplay: inline-block;\n\twidth: 1.2em;\n\ttext-align: center;\n\tfont-weight: bold;\n}\n\n.eadtools-mark-ok {\n\tcolor: var( --color-success, #14866d );\n}\n\n.eadtools-mark-erro {\n\tcolor: var( --color-error, #d33 );\n}\n\n.eadtools-mark-aviso {\n\tcolor: var( --color-warning, #a66200 );\n}\n\n.eadtools-mark-talvez {\n\tcolor: var( --color-subtle, #54595d );\n}\n\n.eadtools-resultados .eadtools-check {\n\tdisplay: inline-block;\n\tmargin-right: 1.2em;\n}\n\n.eadtools-campos {\n\tmargin-top: 0.5em;\n}\n\n.eadtools-progresso {\n\theight: 1em;\n\tmargin: 0.5em 0;\n}\n\n/* ---------------- Avaliação e checklist ---------------- */\n.eadtools-criterio {\n\tmargin: 0.8em 0;\n\tpadding: 0.3em 0.7em 0.6em;\n\tborder: 1px solid var( --border-color-subtle, #c8ccd1 );\n\tborder-radius: 2px;\n}\n\n.eadtools-criterio legend {\n\tpadding: 0 4px;\n\tfont-weight: bold;\n}\n\n.eadtools-item-checklist {\n\tmargin: 0.5em 0;\n\tpadding-top: 0.4em;\n\tborder-top: 1px dotted var( --border-color-subtle, #c8ccd1 );\n}\n\n.eadtools-item-checklist:first-of-type {\n\tborder-top: 0;\n}\n\n.eadtools-item-texto .eadtools-etiqueta {\n\tmargin-left: 0.5em;\n}\n\n.eadtools-respostas .eadtools-check {\n\tdisplay: inline-block;\n\tmargin-right: 1.2em;\n}\n\n.eadtools-indicio {\n\tfont-size: 0.88em;\n\tcolor: var( --color-subtle, #54595d );\n}\n\n.eadtools-criterio textarea.eadtools-input {\n\tmargin-top: 0.3em;\n\tfont-family: inherit;\n}\n\n.eadtools-contador {\n\tposition: sticky;\n\ttop: 0;\n\tz-index: 1;\n\tpadding: 2px 0;\n\tbackground: var( --background-color-base, #fff );\n}\n\n.eadtools-acoes-checklist {\n\tdisplay: flex;\n\tflex-wrap: wrap;\n\tgap: 6px;\n\tmargin-top: 0.5em;\n}\n\n/* ---------------- Prévia ---------------- */\n.eadtools-previa-pagina {\n\tmargin-bottom: 1.2em;\n\tpadding-bottom: 0.6em;\n\tborder-bottom: 1px solid var( --border-color-subtle, #c8ccd1 );\n}\n\n.eadtools-previa-pagina h4 {\n\tmargin: 0 0 0.3em;\n\tfont-size: 1em;\n}\n\n.eadtools-diff {\n\twidth: 100%;\n\tfont-size: 0.85em;\n}\n\n.eadtools-pre {\n\tmax-height: 20em;\n\toverflow: auto;\n\twhite-space: pre-wrap;\n\tfont-size: 0.85em;\n}\n\n/* ---------------- Telas estreitas ---------------- */\n.eadtools-dialog-narrow .eadtools-situacao th {\n\twidth: auto;\n}\n\n@media screen and ( max-width: 600px ) {\n\t.eadtools-faixa {\n\t\tfont-size: 0.85em;\n\t}\n\n\t.eadtools-resultados .eadtools-check,\n\t.eadtools-respostas .eadtools-check {\n\t\tdisplay: block;\n\t}\n}\n\n/* ---------------- Modo escuro (o tema do jQuery UI só tem cores claras) ---------------- */\n@media screen {\n\thtml.skin-theme-clientpref-night .eadtools-dialog.ui-dialog,\n\thtml.skin-theme-clientpref-night .eadtools-dialog .ui-dialog-content,\n\thtml.skin-theme-clientpref-night .eadtools-dialog .ui-dialog-buttonpane {\n\t\tbackground: var( --background-color-base, #101418 );\n\t\tcolor: var( --color-base, #eaecf0 );\n\t\tborder-color: var( --border-color-base, #72777d );\n\t}\n\n\thtml.skin-theme-clientpref-night .eadtools-dialog .ui-dialog-titlebar {\n\t\tbackground: var( --background-color-neutral, #27292d );\n\t\tcolor: var( --color-emphasized, #f8f9fa );\n\t\tborder-color: var( --border-color-base, #72777d );\n\t}\n}\n\n@media screen and ( prefers-color-scheme: dark ) {\n\thtml.skin-theme-clientpref-os .eadtools-dialog.ui-dialog,\n\thtml.skin-theme-clientpref-os .eadtools-dialog .ui-dialog-content,\n\thtml.skin-theme-clientpref-os .eadtools-dialog .ui-dialog-buttonpane {\n\t\tbackground: var( --background-color-base, #101418 );\n\t\tcolor: var( --color-base, #eaecf0 );\n\t\tborder-color: var( --border-color-base, #72777d );\n\t}\n\n\thtml.skin-theme-clientpref-os .eadtools-dialog .ui-dialog-titlebar {\n\t\tbackground: var( --background-color-neutral, #27292d );\n\t\tcolor: var( --color-emphasized, #f8f9fa );\n\t\tborder-color: var( --border-color-base, #72777d );\n\t}\n}\n" ).appendTo( 'head' );
 
 /* ===== EADtools-mensagens.js ===== */
 /**
@@ -233,6 +233,70 @@ window.eadtoolsMessages = {
 	'manual-wikidata': 'No Wikidata, em $1, trocar o emblema da ptwiki para: $2.',
 	'wikidata-nenhum': 'nenhum',
 
+	/* ---------------- Avaliação ---------------- */
+	'aval-botao': 'Avaliar…',
+	'aval-menu': 'Avaliar a candidatura',
+	'aval-menu-dica': 'Dar a sua avaliação com o EADtools',
+	'aval-titulo': 'Avaliar $1',
+	'aval-indicacao': 'Indicação: $1',
+	'aval-quem': 'Quem avalia',
+	'aval-sua': 'Sua avaliação',
+	'aval-opcao-apoio': 'Apoiar para destaque',
+	'aval-opcao-bom': 'Apoiar para bom',
+	'aval-opcao-boa': 'Apoiar para boa',
+	'aval-opcao-contra': 'Não apoiar',
+	'aval-opcao-manter': 'Manter',
+	'aval-opcao-mudar': 'Mudar para bom',
+	'aval-opcao-remover': 'Remover',
+	'aval-opcao-comentario': 'Só comentar (sem avaliação)',
+	'aval-comentario': 'Comentário',
+	'aval-comentario-ajuda': 'Wikitexto. A assinatura (~~~~) entra no fim automaticamente.',
+	'aval-estendido': 'Autoconfirmado estendido (exigido para avaliar)',
+	'aval-eld-buscando': 'Conferindo edições e idade da conta…',
+	'aval-eld': 'Mais de $1 edições no domínio principal e primeira edição há mais de $2 dias, antes do início (aproximação pelo total de edições e pela data de registro: $3 edições)',
+	'aval-terco-buscando': 'Conferindo a sua parcela do conteúdo do artigo…',
+	'aval-terco-ok': 'Você acrescentou cerca de $1% do conteúdo até um mês antes do início (o limite é um terço; estimativa).',
+	'aval-terco-acima': 'Você acrescentou cerca de $1% do conteúdo até um mês antes do início: acima de um terço, a avaliação não conta (estimativa; confira).',
+	'aval-e-proponente': 'Você é o proponente: a avaliação de quem propõe costuma não contar (confira as instruções).',
+	'aval-so-comentar': 'Você não cumpre um requisito para avaliar, mas pode comentar.',
+	'aval-ja-avaliou': 'Você já avaliou ($1, em $2). Só conta a última avaliação de cada pessoa.',
+	'aval-riscar': 'Riscar a avaliação anterior ({{subst:…}} e <s>…</s>, como pedem as instruções)',
+	'aval-vigiar': 'Vigiar a candidatura',
+	'aval-abrir-checklist': 'Fazer a checklist dos critérios antes…',
+	'aval-publicar': 'Publicar',
+	'aval-passo': 'Acrescentar a avaliação',
+	'aval-gravada': 'Avaliação publicada.',
+	'aval-simulada': 'Simulação: a avaliação ficou no console, nada foi gravado.',
+	'aval-erro-encerrada': 'A candidatura já foi encerrada: não aceita novas avaliações.',
+
+	/* ---------------- Checklist ---------------- */
+	'chk-botao': 'Checklist…',
+	'chk-menu': 'Checklist dos critérios',
+	'chk-menu-dica': 'Conferir o artigo item por item (WP:OQAD e WP:OQAB)',
+	'chk-titulo': 'Checklist $1',
+	'chk-intro': 'Marque cada item dos critérios de $1. As respostas ficam salvas neste navegador por 30 dias. Os indícios automáticos ajudam, mas não respondem por você.',
+	'chk-recandidatura': 'É uma recandidatura (inclui o critério 9)',
+	'chk-contador': '$1 de $2 itens respondidos',
+	'chk-resp-sim': 'cumpre',
+	'chk-resp-nao': 'não cumpre',
+	'chk-resp-na': 'não se aplica',
+	'chk-recomendacao': 'recomendação',
+	'chk-nota': 'Observação sobre este critério (vai para o comentário)',
+	'chk-convertidos': '$1 item(ns) já preenchido(s) a partir das respostas da checklist de artigo destacado. Confira e mude se for preciso.',
+	'chk-de-oqad': 'Preenchido porque cumpre OQAD $1.',
+	'chk-pendente-oqad': 'Em OQAD, não cumpre $1: avalie este item.',
+	'chk-faltam': 'Faltam responder: $1.',
+	'chk-todos': 'Todos os critérios de $1 foram cumpridos.',
+	'chk-nao-cumpridos': 'Itens não cumpridos dos critérios de $1:',
+	'chk-recomendacoes': 'Recomendações não seguidas (não reprovam): $1.',
+	'chk-usar': 'Usar na avaliação',
+	'chk-fazer-oqab': 'Fazer a checklist de artigo bom',
+	'chk-trocar-oqab': 'Ir para OQAB',
+	'chk-trocar-oqad': 'Ir para OQAD',
+	'chk-concluir': 'Ver resultado',
+	'chk-limpar': 'Limpar',
+	'chk-limpar-confirma': 'Apagar as respostas desta checklist?',
+
 	/* ---------------- Prévia e execução ---------------- */
 	'previa-titulo': 'Revisar alterações',
 	'previa-nada': 'Nenhuma etapa marcada.',
@@ -275,7 +339,8 @@ window.eadtoolsMessages = {
  * o acesso à API (leitura em lote, edição com detecção de conflito, modo de
  * simulação), as preferências e os componentes de interface. A análise das
  * páginas fica em EADtools-analise.js; as etapas de cada encerramento, em
- * EADtools-passos.js; o diálogo, em EADtools-encerrar.js.
+ * EADtools-passos.js; o diálogo, em EADtools-encerrar.js; a avaliação e a checklist,
+ * em EADtools-criterios.js e EADtools-avaliar.js.
  *
  * Interface: somente o módulo nativo "jquery.ui" do MediaWiki (jQuery UI
  * 1.9.2: dialog, button, progressbar), controles nativos do HTML e classes
@@ -283,7 +348,7 @@ window.eadtoolsMessages = {
  * como no Ronda. Não usar APIs do jQuery UI 1.10+.
  *
  * Definição do gadget (MediaWiki:Gadgets-definition), nesta ordem:
- * * EADtools[ResourceLoader|dependencies=jquery.ui,mediawiki.api,mediawiki.ForeignApi,mediawiki.util,mediawiki.user,mediawiki.storage,mediawiki.notification]|EADtools-mensagens.js|EADtools-core.js|EADtools-processos.js|EADtools-analise.js|EADtools-passos.js|EADtools-encerrar.js|EADtools.css
+ * * EADtools[ResourceLoader|dependencies=jquery.ui,mediawiki.api,mediawiki.ForeignApi,mediawiki.util,mediawiki.user,mediawiki.storage,mediawiki.notification]|EADtools-mensagens.js|EADtools-core.js|EADtools-processos.js|EADtools-analise.js|EADtools-passos.js|EADtools-encerrar.js|EADtools-criterios.js|EADtools-avaliar.js|EADtools.css
  */
 /* global mw, $ */
 ( function () {
@@ -292,7 +357,7 @@ window.eadtoolsMessages = {
 var uid = 0,
 	api = new mw.Api( { parameters: { formatversion: 2 } } ),
 	eadtools = window.eadtools = {
-		version: '0.1.0',
+		version: '0.2.0',
 		api: api,
 		config: {
 			// Acrescentado ao fim de todo resumo de edição. Fixo: não vem das preferências.
@@ -526,7 +591,9 @@ eadtools.edit = function ( title, transform, novaTentativa ) {
 			text: r.text,
 			summary: r.summary,
 			nocreate: true,
-			minor: false
+			minor: false,
+			// A avaliação pode pedir para vigiar a candidatura
+			watchlist: r.watchlist || undefined
 		} );
 	} ).then( function ( res ) {
 		res = res || {};
@@ -831,9 +898,9 @@ eadtools.noteError = function ( text ) {
  * Atualize junto com eadtools.version.
  */
 eadtools.news = [
-	'Primeira versão: encerra EAD, ELD, EPD, ETD e revalidações com prévia de cada edição',
-	'Confere prazo, último comentário, avaliações e os critérios de quem encerra',
-	'Atualiza listas, listagens, aleatórios, NovoCD, arquivos e o emblema no Wikidata'
+	'Novo botão "Avaliar…": apoio para destaque, apoio para bom, não apoio ou comentário, com a assinatura no lugar certo',
+	'Nova checklist dos critérios de WP:OQAD e WP:OQAB, que passa as respostas de destaque para bom',
+	'Quem muda de avaliação pode riscar a anterior como pedem as instruções'
 ];
 
 /* ------------------------------------------------------------------ *
@@ -1238,6 +1305,42 @@ eadtools.processos = {
 		resultados: [ 'mantido', 'rebaixado', 'removido', 'interrompida' ],
 		arquivo: REGISTROS.arquivoRAD
 	}
+};
+
+/* ------------------------------------------------------------------ *
+ * Avaliação das candidaturas: opções, predefinições (sem subst, para o
+ * Módulo:ECD contar) e regras de quem pode avaliar
+ * ------------------------------------------------------------------ */
+eadtools.avaliacoes = {
+	opcoes: {
+		apoio: { codigo: '{{Apoio}}', resumo: 'apoio' },
+		bom: { codigo: '{{Apoio|Apoio para bom}}', codigoLista: '{{Apoio|Apoio para boa}}', resumo: 'apoio para bom', resumoLista: 'apoio para boa' },
+		contra: { codigo: '{{Não apoio}}', resumo: 'não apoio' },
+		manter: { codigo: '{{Manter}}', resumo: 'manter' },
+		mudar: { codigo: '{{Mudar|Mudar para bom}}', resumo: 'mudar para bom' },
+		remover: { codigo: '{{Remover}}', resumo: 'remover' },
+		comentario: { codigo: '{{Comentário}}', resumo: 'comentário' }
+	},
+	// Opções de cada processo, na ordem do diálogo
+	porProcesso: {
+		EAD: [ 'apoio', 'bom', 'contra', 'comentario' ],
+		ELD: [ 'apoio', 'bom', 'contra', 'comentario' ],
+		EPD: [ 'apoio', 'contra', 'comentario' ],
+		ETD: [ 'apoio', 'bom', 'contra', 'comentario' ],
+		RAD: [ 'manter', 'mudar', 'remover', 'comentario' ]
+	},
+	// Quem pode avaliar (WP:EAD: autoconfirmado estendido; WP:ELD: mais de 300 edições no
+	// domínio principal e primeira edição há mais de 90 dias antes do início)
+	regras: {
+		EAD: { direito: 'extendedconfirmed', terco: true },
+		ELD: { edicoes: 300, dias: 90 }
+	},
+	// Linha gravada: $codigo, $comentario e a assinatura
+	linha: '$codigo $comentario ~~~~',
+	resumo: 'Avaliação: $1',
+	resumoRisco: 'Avaliação: $1 (a anterior foi riscada)',
+	// Lista de critérios da checklist por processo (só artigos, por enquanto)
+	checklist: { EAD: true }
 };
 
 /** Ordem de detecção pelo prefixo da página */
@@ -2088,6 +2191,9 @@ var candidatura = eadtools.candidatura = {
 				tipo: v.tipo,
 				usuario: ass ? ass.usuario : null,
 				data: ass ? ass.data : null,
+				// Posição da marca no texto inteiro (para riscar a avaliação depois)
+				inicio: iniComent + v.inicio,
+				fim: iniComent + v.fim,
 				// Riscado: dentro de <s>…</s> ou com o comentário riscado logo depois ("{{subst:Apoio}} <s>…")
 				riscado: riscado( v.inicio ) || /^[\s,.;:'"—–-]*<(?:s|strike|del)\b/i.test( trecho.slice( v.fim, v.fim + 40 ) )
 			};
@@ -3352,6 +3458,70 @@ var texto = eadtools.texto = {
 		}
 		return ( o.imagem ? '[[Ficheiro:' + o.imagem + '|miniatura|direita|' + ( o.legenda || '' ) + ']]\n' : '' ) +
 			resumo + " ('''[[" + o.titulo + "|leia mais...]]''') " + rodapeCat;
+	},
+
+	/* ---------------- Avaliação ---------------- */
+
+	/**
+	 * Insere uma avaliação no fim da seção de comentários (antes de "Conclusão do
+	 * consenso" ou do comentário "INSIRA {{Resultado…/2}}"), num parágrafo novo.
+	 */
+	inserirAvaliacao: function ( t, linha ) {
+		var linhas = t.split( '\n' ),
+			masc = wt.mascara( t ).split( '\n' ),
+			alvo = -1,
+			i;
+
+		for ( i = 0; i < masc.length; i++ ) {
+			if ( RE_CONCLUSAO.test( masc[ i ] ) ) {
+				alvo = i;
+				break;
+			}
+		}
+		if ( alvo < 0 ) {
+			for ( i = linhas.length - 1; i >= 0; i-- ) {
+				if ( /<!--[^>]*INSIRA[^>]*Resultado[^>]*\/2/i.test( linhas[ i ] ) ) {
+					alvo = i;
+					break;
+				}
+			}
+		}
+		if ( alvo < 0 ) {
+			return t.replace( /\s+$/, '' ) + '\n\n' + linha + '\n';
+		}
+		// Depois da última linha com conteúdo antes do alvo, com uma linha vazia antes e depois
+		var ult = alvo - 1;
+
+		while ( ult >= 0 && !linhas[ ult ].trim() ) {
+			ult--;
+		}
+		linhas.splice( ult + 1, alvo - ult - 1, '', linha, '' );
+		return linhas.join( '\n' );
+	},
+
+	/**
+	 * Risca uma avaliação como pedem as instruções: a predefinição passa a
+	 * {{subst:…}} e o comentário da mesma linha fica entre <s> e </s>.
+	 * @param {Object} voto { inicio, fim } (de eadtools.candidatura.ler)
+	 */
+	riscarAvaliacao: function ( t, voto ) {
+		var iniLinha = t.lastIndexOf( '\n', voto.inicio - 1 ) + 1,
+			fimLinha = t.indexOf( '\n', voto.fim ),
+			marca = t.slice( voto.inicio, voto.fim ),
+			resto;
+
+		if ( fimLinha < 0 ) {
+			fimLinha = t.length;
+		}
+		resto = t.slice( voto.fim, fimLinha );
+		if ( /^\{\{/.test( marca ) && !/^\{\{\s*(?:safe)?subst:/i.test( marca ) ) {
+			marca = marca.replace( /^\{\{\s*/, '{{subst:' );
+		}
+		// Já riscada: nada a fazer
+		if ( /^\s*<(?:s|strike|del)\b/i.test( resto ) ) {
+			return t;
+		}
+		return t.slice( 0, voto.inicio ) + marca + ( resto.trim() ? ' <s>' + resto.trim() + '</s>' : '' ) + t.slice( fimLinha );
 	},
 
 	/* ---------------- Tópicos ---------------- */
@@ -4889,6 +5059,12 @@ function resumoContagem( cand, proc ) {
 	return msg( 'faixa-contagem', c.apoio, c.bom, c.contra );
 }
 
+/**
+ * Botões extras da faixa: { rotulo, acao( det, cand ), mostrar( det, cand ), classe,
+ * menu: { rotulo, dica, id } } (o menu entra no menu de ações da página)
+ */
+eadtools.botoesFaixa = eadtools.botoesFaixa || [];
+
 eadtools.faixa = function ( det, cand ) {
 	var agora = new Date(),
 		$f = $( '<div id="eadtools-faixa" class="eadtools-faixa"></div>' ),
@@ -4916,8 +5092,17 @@ eadtools.faixa = function ( det, cand ) {
 			eadtools.abrirPreferencias();
 		} )
 	);
+	// Outros módulos (como a avaliação) acrescentam botões antes do "Encerrar…"
+	eadtools.botoesFaixa.forEach( function ( b ) {
+		if ( !b.mostrar || b.mostrar( det, cand ) ) {
+			$( '<button type="button"></button>' ).addClass( 'eadtools-botao-faixa ' + ( b.classe || '' ) ).text( b.rotulo ).on( 'click', function () {
+				b.acao( det, cand );
+			} ).insertBefore( $f.find( '.eadtools-botao-encerrar' ) );
+		}
+	} );
 	$( '#eadtools-faixa' ).remove();
 	$( '#mw-content-text' ).first().prepend( $f );
+	$f.find( '.eadtools-botao-faixa' ).button();
 	$f.find( '.eadtools-botao-encerrar' ).button().addClass( 'ui-button-blue' );
 	return $f;
 };
@@ -5899,12 +6084,1097 @@ eadtools.starters.push( function () {
 			e.preventDefault();
 			eadtools.abrir( det );
 		} );
+		eadtools.botoesFaixa.forEach( function ( b ) {
+			if ( b.menu && ( !b.mostrar || b.mostrar( det, cand ) ) ) {
+				$( mw.util.addPortletLink( 'p-cactions', '#', b.menu.rotulo, b.menu.id, b.menu.dica ) ).on( 'click', function ( e ) {
+					e.preventDefault();
+					b.acao( det, cand );
+				} );
+			}
+		} );
 	}, function ( code, data ) {
 		// Sem a faixa, o motivo fica no console (ex.: limite de pedidos da API)
 		eadtools.noteError( eadtools.errorText( code, data ) );
 		// eslint-disable-next-line no-console
 		console.warn( '[EADtools] não foi possível ler a candidatura:', eadtools.errorText( code, data ) );
 	} );
+} );
+
+}( window.eadtools ) );
+
+/* ===== EADtools-criterios.js ===== */
+/**
+ * EADtools — critérios de avaliação (WP:OQAD e WP:OQAB) e a lógica da checklist
+ *
+ * Os itens seguem a numeração das páginas
+ * [[Wikipédia:O que é um artigo em destaque?]] e [[Wikipédia:O que é um artigo bom?]]
+ * (conferidas em novembro de 2026). Os subitens que são só orientação (como os
+ * exemplos de imagens para temas abstratos) aparecem como ajuda do item.
+ *
+ * Tipos de item:
+ *   'criterio'     — exigido; "não cumpre" entra na lista de itens não cumpridos;
+ *   'condicional'  — só vale em certos casos (aceita "não se aplica");
+ *   'recomendacao' — aconselhado pela página; não reprova, aparece à parte.
+ *
+ * A conversão de OQAD para OQAB vai num sentido só: cumprir os itens de AD
+ * correspondentes garante o item de AB (AD é mais exigente). Um item de AD não
+ * cumprido não reprova o de AB, que fica para avaliar.
+ *
+ * Funções puras (sem API): eadtools.checklist.*
+ */
+( function ( eadtools ) {
+'use strict';
+
+var OQAD = {
+	id: 'OQAD',
+	sigla: 'AD',
+	titulo: 'Artigo destacado',
+	pagina: 'Wikipédia:O que é um artigo em destaque?',
+	criterios: [
+		{
+			id: '1', titulo: 'Redação', ancora: 'Redação',
+			texto: 'Escrito de maneira clara e seguindo a norma culta do português',
+			itens: [
+				{ id: '1.1', texto: 'Adequado às normas do português — culto, formal e imparcial — e ao livro de estilo (normas de estilo para escrita), sem termos coloquiais ou informais' },
+				{ id: '1.1.2', tipo: 'condicional', texto: 'Se for técnico, bem redigido e acessível ao leitor leigo (WP:Torne os artigos técnicos acessíveis)' },
+				{ id: '1.2', tipo: 'condicional', texto: 'Na introdução, as variações linguísticas de palavras ou expressões são citadas' },
+				{ id: '1.3', texto: 'Linguagem enciclopédica dissertativo-objetiva, sem trechos narrativos mal empregados ou argumentativos' }
+			]
+		},
+		{
+			id: '2', titulo: 'Estabilidade', ancora: 'Estabilidade',
+			texto: 'O artigo deve ser estável',
+			itens: [
+				{ id: '2.1', texto: 'Não é objeto de disputas de conteúdo que comprometam outros critérios (vandalismos sem fundamento não contam)' }
+			]
+		},
+		{
+			id: '3', titulo: 'Imagens', ancora: 'Imagens',
+			texto: 'Contém ao menos uma imagem relacionada ao tema, sempre que possível e de acordo com a política de imagens',
+			ajuda: 'Temas abstratos: símbolos (3.1) ou expressões e cenas (3.2); biografados sem rosto: uma obra famosa, devidamente legendada (3.3). Exceções: artigos no plano das ideias sem como ilustrar e biografados sem rosto nem ilustração possível.',
+			itens: [
+				{ id: '3', tipo: 'condicional', texto: 'Há ao menos uma imagem relacionada ao tema, conforme a política de imagens (não se aplica só nas exceções do critério)' },
+				{ id: '3.4', texto: 'A imagem principal é estritamente ligada ao tema e não há imagens descontextualizadas' }
+			]
+		},
+		{
+			id: '4', titulo: 'Completo', ancora: 'Completo',
+			texto: 'Deve ser completo sobre o assunto em questão',
+			ajuda: 'Falha grave é falta de conteúdo que prejudica a informação (ex.: num país, faltar seções inteiras de clima ou economia). Faltar informações dentro dos tópicos, ou um ou dois tópicos, não é falha grave.',
+			itens: [
+				{ id: '4.1', texto: 'Aborda tudo o que é possível sobre o assunto, de modo objetivo e não resumido, sem falhas graves de conteúdo' },
+				{ id: '4.1t', rotulo: '4.1 (tamanho)', texto: 'O wikitexto tem até 190 kB (194 560 bytes); acima disso, o artigo deveria ser desmembrado (exceções são analisadas na candidatura)' }
+			]
+		},
+		{
+			id: '5', titulo: 'Wikificação', ancora: 'Wikificação',
+			texto: 'Deve ter uma wikificação perfeita, sem falhas',
+			ajuda: 'Exceções: negrito para destacar nomes importantes; cores em partes de tabelas.',
+			itens: [
+				{ id: '5.1', texto: 'Texto bem formatado, notas de rodapé ajustadas (ou com ref name) numa seção de notas e os demais casos de wikificação' },
+				{ id: '5.2', texto: 'Palavras estrangeiras em itálico' },
+				{ id: '5.3', texto: 'Uso comedido de negritos, sublinhados e cores' }
+			]
+		},
+		{
+			id: '6', titulo: 'Ligações internas', ancora: 'Ligações internas',
+			texto: 'Ligações internas conforme o guia de edição',
+			ajuda: 'Exceções: repetir ligações na infocaixa, imagem, texto e tabela; ligações azuis completivas, levemente ligadas ao tema.',
+			itens: [
+				{ id: '6.1', texto: 'Todas as palavras dignas de verbete e relevantes ao assunto estão ligadas, sem repetições' },
+				{ id: '6.2', texto: 'As ligações vermelhas que restam se justificam (avaliadas caso a caso)' },
+				{ id: '6.3', texto: 'A introdução não tem ligações vermelhas' }
+			]
+		},
+		{
+			id: '7', titulo: 'Verificabilidade', ancora: 'Verificabilidade',
+			texto: 'Deve ter todas as referências e/ou bibliografia necessárias para a verificação',
+			ajuda: 'Referências na introdução são desnecessárias se a informação estiver referenciada no corpo do texto (7.6.1).',
+			itens: [
+				{ id: '7.1', texto: 'Fontes secundárias e primárias conforme as regras; fontes terciárias só enciclopédicas' },
+				{ id: '7.2', texto: 'A bibliografia está ligada ao texto (ref, Harvnb ou citar livro), com as páginas específicas' },
+				{ id: '7.3', texto: 'Jornais, revistas, páginas da web e DOI aparecem junto às informações, na seção apropriada' },
+				{ id: '7.4', texto: 'As referências corroboram todas as informações, sem gerar parcialidade' },
+				{ id: '7.5', texto: 'Não há a mesma referência repetida (usa ref name; páginas diferentes de um livro não são repetição)' },
+				{ id: '7.6', texto: 'As fontes seguem as regras do livro de estilo (Cite as fontes)' },
+				{ id: '7.7', texto: 'O artigo usa uma só forma de referenciação' }
+			]
+		},
+		{
+			id: '8', titulo: 'Layout', ancora: 'Layout',
+			texto: "Deve ter um layout simples e limpo, encaixando 'redondo' o texto",
+			ajuda: 'Exceções: posição das imagens (gosto pessoal); galerias quando o tema as exige; infocaixas em temas abstratos, conceituais, artísticos e históricos (desaconselhadas).',
+			itens: [
+				{ id: '8.1', texto: 'Estrutura organizada e limpa (ordem cronológica; em biografias, vida pessoal separada da carreira)' },
+				{ id: '8.2', texto: 'Imagens, tabelas e caixas não invadem outras seções nem desestruturam a página' },
+				{ id: '8.3', tipo: 'condicional', texto: 'Tem infocaixa, se o tipo de artigo tem uso aceito (álbuns, fauna e flora, lugares, seleções, equipes, biografias…)' },
+				{ id: '8.4', texto: 'Não há seção de curiosidades (as informações estão incorporadas ao texto, com referências)' },
+				{ id: '8.5', tipo: 'recomendacao', texto: 'Usa as predefinições habituais: citações, artigos principais, desambiguações, portais e navcaixas' }
+			]
+		},
+		{
+			id: '9', titulo: 'Recandidatura', ancora: 'Recandidatura',
+			texto: 'Só para artigos que já foram candidatos e não foram eleitos',
+			recandidatura: true,
+			itens: [
+				{ id: '9.1', tipo: 'condicional', texto: 'O artigo mudou em conteúdo e forma conforme as sugestões da candidatura anterior' },
+				{ id: '9.2', tipo: 'condicional', texto: 'O proponente apresentou, na proposta, as mudanças relevantes que fez' },
+				{ id: '9.3', tipo: 'condicional', texto: 'Passaram ao menos trinta dias desde o fim da candidatura anterior' }
+			]
+		}
+	]
+};
+
+var OQAB = {
+	id: 'OQAB',
+	sigla: 'AB',
+	titulo: 'Artigo bom',
+	pagina: 'Wikipédia:O que é um artigo bom?',
+	criterios: [
+		{ id: '1', titulo: 'Redação', ancora: 'Redação', itens: [
+			{ id: '1', texto: 'Redação clara, interessante, com tom enciclopédico e sem erros gramaticais e ortográficos' }
+		] },
+		{ id: '2', titulo: 'Abrangência', ancora: 'Abrangência', itens: [
+			{ id: '2', texto: 'Trata de todos os aspectos importantes do tema, focado no tópico, sem detalhes desnecessários' }
+		] },
+		{ id: '3', titulo: 'Credibilidade', ancora: 'Credibilidade', itens: [
+			{ id: '3', texto: 'Informações corretas e alegações (sobretudo as controversas) sustentadas por fontes credíveis, com referências que permitam confirmá-las' }
+		] },
+		{ id: '4', titulo: 'Imparcialidade', ancora: 'Imparcialidade', itens: [
+			{ id: '4', texto: 'Apresenta o tema sem tomar partido (princípio da imparcialidade)' }
+		] },
+		{ id: '5', titulo: 'Estabilidade', ancora: 'Estabilidade', itens: [
+			{ id: '5', texto: 'O conteúdo não muda constantemente por disputas e guerras de edição' }
+		] },
+		{ id: '6', titulo: 'Estilo', ancora: 'Estilo', texto: 'Em concordância com o livro de estilo', itens: [
+			{ id: '6.1', texto: 'Uma pequena introdução que resume o conteúdo e prepara o leitor' },
+			{ id: '6.2', texto: 'Uma clara divisão em seções e subseções' },
+			{ id: '6.3', texto: 'Um sumário significativo, mas não excessivo' },
+			{ id: '6.4', texto: 'As referências estão formatadas' }
+		] },
+		{ id: '7', titulo: 'Ilustração', ancora: 'Ilustração',
+			ajuda: 'Sem imagem livre possível, excepcionalmente, conteúdo restrito; as exceções para a falta de ilustração são as mesmas dos artigos destacados.',
+			itens: [
+				{ id: '7', tipo: 'condicional', texto: 'Tem imagens livres, legendadas e relacionadas com o assunto' }
+			] },
+		{ id: '8', titulo: 'Tamanho', ancora: 'Tamanho', itens: [
+			{ id: '8', texto: 'Tamanho condizente com o assunto, sem pormenores fastidiosos, remetendo a artigos relacionados para aprofundar' }
+		] }
+	]
+};
+
+/**
+ * Item de OQAB → itens de OQAD que o garantem (todos cumpridos ou "não se aplica").
+ * Pela comparação de critérios (WP:DVB): AD 1 → AB 1 (e 4), AD 4 → AB 2 e 8,
+ * AD 7 → AB 3, AD 2 → AB 5, AD 5 e 8 → AB 6, AD 3 → AB 7.
+ */
+var CONVERSAO = {
+	'1': [ '1.1', '1.1.2', '1.2', '1.3' ],
+	'2': [ '4.1' ],
+	'3': [ '7.1', '7.2', '7.3', '7.4', '7.5', '7.6', '7.7' ],
+	'4': [ '1.1', '1.3' ],
+	'5': [ '2.1' ],
+	'6.1': [ '1.2', '8.1' ],
+	'6.2': [ '8.1' ],
+	'6.3': [ '8.1', '8.2' ],
+	'6.4': [ '5.1', '7.2', '7.6', '7.7' ],
+	'7': [ '3', '3.4' ],
+	'8': [ '4.1', '4.1t' ]
+};
+
+eadtools.criterios = { OQAD: OQAD, OQAB: OQAB, conversao: CONVERSAO };
+
+/** Respostas: 'sim' (cumpre), 'nao' (não cumpre), 'na' (não se aplica) ou ausente */
+eadtools.checklist = {
+
+	/** Todos os itens de uma lista de critérios, com o critério de cada um */
+	itens: function ( lista, opts ) {
+		var out = [];
+
+		lista.criterios.forEach( function ( c ) {
+			if ( c.recandidatura && !( opts && opts.recandidatura ) ) {
+				return;
+			}
+			c.itens.forEach( function ( i ) {
+				out.push( {
+					id: i.id,
+					rotulo: i.rotulo || i.id,
+					texto: i.texto,
+					tipo: i.tipo || 'criterio',
+					criterio: c
+				} );
+			} );
+		} );
+		return out;
+	},
+
+	/**
+	 * Resultado da checklist.
+	 * @param {Object} lista OQAD ou OQAB
+	 * @param {Object} respostas { id: 'sim'|'nao'|'na' }
+	 * @return {Object} { completa, faltam: [itens sem resposta], naoCumpridos, recomendacoes, cumpridos, aprovado }
+	 */
+	resultado: function ( lista, respostas, opts ) {
+		var r = { faltam: [], naoCumpridos: [], recomendacoes: [], cumpridos: [] };
+
+		eadtools.checklist.itens( lista, opts ).forEach( function ( i ) {
+			var v = respostas[ i.id ];
+
+			if ( !v ) {
+				// Recomendações sem resposta não impedem a conclusão
+				if ( i.tipo !== 'recomendacao' ) {
+					r.faltam.push( i );
+				}
+			} else if ( v === 'nao' ) {
+				( i.tipo === 'recomendacao' ? r.recomendacoes : r.naoCumpridos ).push( i );
+			} else if ( v === 'na' && i.tipo === 'criterio' ) {
+				// "Não se aplica" num critério exigido conta como resposta faltando
+				r.faltam.push( i );
+			} else {
+				r.cumpridos.push( i );
+			}
+		} );
+		r.completa = !r.faltam.length;
+		r.aprovado = r.completa && !r.naoCumpridos.length;
+		return r;
+	},
+
+	/**
+	 * Converte as respostas de OQAD em respostas de OQAB.
+	 * @return {Object} { respostas: { idAB: 'sim' }, origem: { idAB: [ids AD] }, pendentes: { idAB: [ids AD não cumpridos] } }
+	 */
+	converter: function ( respostasAD, anterioresAB ) {
+		var out = { respostas: {}, origem: {}, pendentes: {} };
+
+		Object.keys( CONVERSAO ).forEach( function ( ab ) {
+			var ad = CONVERSAO[ ab ],
+				ok = ad.every( function ( id ) {
+					return respostasAD[ id ] === 'sim' || respostasAD[ id ] === 'na';
+				} ),
+				// Ao menos um respondido de fato (só "não se aplica" não garante nada)
+				algum = ad.some( function ( id ) {
+					return respostasAD[ id ] === 'sim';
+				} ),
+				falhos = ad.filter( function ( id ) {
+					return respostasAD[ id ] === 'nao';
+				} );
+
+			if ( anterioresAB && anterioresAB[ ab ] ) {
+				out.respostas[ ab ] = anterioresAB[ ab ];
+			} else if ( ok && algum ) {
+				out.respostas[ ab ] = 'sim';
+				out.origem[ ab ] = ad;
+			}
+			if ( falhos.length ) {
+				out.pendentes[ ab ] = falhos;
+			}
+		} );
+		return out;
+	},
+
+	/**
+	 * Texto do comentário a partir do resultado (para a avaliação).
+	 * @param {Object} lista
+	 * @param {Object} res eadtools.checklist.resultado(…)
+	 * @param {Object} notas { idCriterio: 'observação' }
+	 */
+	comentario: function ( lista, res, notas ) {
+		var partes = [],
+			sigla = lista.id;
+
+		notas = notas || {};
+		if ( res.aprovado ) {
+			partes.push( 'Checklist de [[' + lista.pagina + '|' + sigla + ']]: todos os critérios cumpridos.' );
+		} else {
+			partes.push( 'Checklist de [[' + lista.pagina + '|' + sigla + ']]: não cumpre ' + res.naoCumpridos.map( function ( i ) {
+				return i.rotulo + ' (' + i.criterio.titulo.toLowerCase() + ')';
+			} ).join( ', ' ) + '.' );
+		}
+		Object.keys( notas ).forEach( function ( c ) {
+			var n = String( notas[ c ] || '' ).replace( /\s+/g, ' ' ).trim(),
+				crit = lista.criterios.filter( function ( x ) {
+					return x.id === c;
+				} )[ 0 ];
+
+			if ( n && crit ) {
+				partes.push( "'''" + sigla + ' ' + c + ' (' + crit.titulo + ")''': " + n );
+			}
+		} );
+		if ( res.recomendacoes.length ) {
+			partes.push( 'Recomendação: ' + res.recomendacoes.map( function ( i ) {
+				return i.rotulo;
+			} ).join( ', ' ) + '.' );
+		}
+		return partes.join( ' ' );
+	},
+
+	/** Números tirados do wikitexto do artigo (base dos indícios) */
+	estatisticas: function ( texto ) {
+		var wt = eadtools.wt,
+			t = String( texto || '' ),
+			semCom = wt.semComentarios( t ),
+			refs = semCom.match( /<ref\b[^>/]*>[\s\S]*?<\/ref\s*>/gi ) || [],
+			conteudos = {},
+			repetidas = 0;
+
+		refs.forEach( function ( r ) {
+			var corpo = r.replace( /^<ref\b[^>]*>/i, '' ).replace( /<\/ref\s*>$/i, '' ).replace( /\s+/g, ' ' ).trim();
+
+			if ( corpo ) {
+				conteudos[ corpo ] = ( conteudos[ corpo ] || 0 ) + 1;
+			}
+		} );
+		Object.keys( conteudos ).forEach( function ( k ) {
+			if ( conteudos[ k ] > 1 ) {
+				repetidas += conteudos[ k ] - 1;
+			}
+		} );
+		return {
+			bytes: typeof TextEncoder !== 'undefined' ? new TextEncoder().encode( t ).length : unescape( encodeURIComponent( t ) ).length,
+			refs: refs.length,
+			refsNomeadas: ( semCom.match( /<ref\s+name\s*=[^>]*\/>/gi ) || [] ).length,
+			repetidas: repetidas,
+			harv: ( semCom.match( /\{\{\s*(?:Harvnb|Harv|Sfn|Harvref)\b/gi ) || [] ).length,
+			imagens: ( semCom.match( /\[\[\s*(?:Ficheiro|Arquivo|File|Imagem|Image)\s*:/gi ) || [] ).length +
+				( /\|\s*(?:imagem|image|img|foto|capa)\s*=\s*[^|}\n]*\.(?:jpe?g|png|gif|svg|tiff?|webp)/i.test( semCom ) ? 1 : 0 ),
+			secoes: ( semCom.match( /^==[^=].*==\s*$/gm ) || [] ).length,
+			infocaixa: wt.predefinicoes( semCom ).some( function ( p ) {
+				return p.nivel === 0 && /^(?:Info|Infobox|Infocaixa)\b/i.test( p.nome );
+			} ),
+			curiosidades: /^==+\s*(?:Curiosidades?|Trivia|Fatos curiosos)\s*==+\s*$/im.test( semCom )
+		};
+	},
+
+	/**
+	 * Indícios automáticos para os itens de uma lista (não respondem por ninguém).
+	 * @param {Object} lista OQAD ou OQAB
+	 * @param {string} texto wikitexto do artigo
+	 * @param {Object} [extras] { vermelhasIntro: [títulos], reversoes: número }
+	 * @return {Object} { idItem: [ { estado: 'ok'|'aviso'|'talvez', texto } ] }
+	 */
+	indicios: function ( lista, texto, extras ) {
+		var e = eadtools.checklist.estatisticas( texto ),
+			ad = lista.id === 'OQAD',
+			out = {},
+			kb = Math.round( e.bytes / 1024 ),
+			grande = e.bytes > 194560;
+
+		extras = extras || {};
+		function add( idAD, idAB, estado, txt ) {
+			var id = ad ? idAD : idAB;
+
+			if ( id ) {
+				( out[ id ] = out[ id ] || [] ).push( { estado: estado, texto: txt } );
+			}
+		}
+
+		add( '4.1t', '8', grande ? 'aviso' : 'ok', 'Wikitexto com ' + kb + ' kB (o limite dos destacados é 190 kB).' );
+		add( '3', '7', e.imagens ? 'ok' : 'aviso', e.imagens ? e.imagens + ' imagem(ns) no wikitexto (confira licenças e legendas).' : 'Não há imagens no wikitexto.' );
+		add( '8.3', null, e.infocaixa ? 'ok' : 'talvez', e.infocaixa ? 'Há uma infocaixa.' : 'Não há infocaixa.' );
+		add( '8.4', null, e.curiosidades ? 'aviso' : 'ok', e.curiosidades ? 'Há uma seção de curiosidades.' : 'Não há seção de curiosidades.' );
+		add( null, '6.2', e.secoes ? 'ok' : 'aviso', e.secoes + ' seção(ões) de primeiro nível.' );
+		add( null, '6.3', e.secoes > 2 ? 'ok' : 'talvez', e.secoes > 2 ? 'O sumário aparece (' + e.secoes + ' seções).' : 'Com menos de quatro títulos, o sumário não aparece.' );
+		add( '7.4', '3', e.refs ? 'talvez' : 'aviso', e.refs + ' referência(s) e ' + e.refsNomeadas + ' reutilização(ões) por ref name.' );
+		add( '7.5', null, e.repetidas ? 'aviso' : 'ok', e.repetidas ? e.repetidas + ' referência(s) repetida(s) com o mesmo texto (poderiam usar ref name).' : 'Nenhuma referência repetida com o mesmo texto.' );
+		add( '7.7', '6.4', e.harv && e.refs > e.harv ? 'aviso' : 'talvez',
+			e.harv ? e.harv + ' Harvnb/Sfn junto de ' + e.refs + ' <ref>: confira se é uma só forma de referenciação.' : 'Referências por <ref> (' + e.refs + ').' );
+		if ( extras.vermelhasIntro ) {
+			add( '6.3', null, extras.vermelhasIntro.length ? 'aviso' : 'ok', extras.vermelhasIntro.length ?
+				'Ligações vermelhas na introdução: ' + extras.vermelhasIntro.slice( 0, 8 ).join( ', ' ) + ( extras.vermelhasIntro.length > 8 ? '…' : '' ) + '.' :
+				'Nenhuma ligação vermelha na introdução.' );
+		}
+		if ( typeof extras.reversoes === 'number' ) {
+			add( '2.1', '5', extras.reversoes > 2 ? 'aviso' : 'ok', extras.reversoes + ' edição(ões) revertida(s) ou desfeita(s) nos últimos 30 dias.' );
+		}
+		return out;
+	}
+};
+
+}( window.eadtools ) );
+
+/* ===== EADtools-avaliar.js ===== */
+/**
+ * EADtools — avaliação das candidaturas e checklist dos critérios
+ *
+ * Numa candidatura aberta, a faixa ganha:
+ * - "Avaliar…": apoio para destaque (só quando a indicação é para destaque),
+ *   apoio para bom, não apoio ou só um comentário, com o texto e a assinatura,
+ *   no fim da seção de comentários. Confere quem pode avaliar e oferece riscar
+ *   a avaliação anterior da mesma pessoa.
+ * - "Checklist…" (EAD): os itens de WP:OQAD um a um, com indícios tirados do
+ *   artigo; no fim, os itens não cumpridos. Daí, a checklist de WP:OQAB já com os
+ *   itens garantidos pelas respostas de OQAD, e "Usar na avaliação".
+ * O progresso da checklist fica salvo no navegador, por candidatura.
+ */
+/* global mw, $ */
+( function ( eadtools ) {
+'use strict';
+
+var wt = eadtools.wt,
+	datas = eadtools.datas,
+	tx = eadtools.texto,
+	CK = eadtools.checklist,
+	AV = eadtools.avaliacoes;
+
+function msg() {
+	return eadtools.msg.apply( null, arguments );
+}
+
+function nomesUsuario() {
+	return wt.nomesDeUsuario( mw.config.get( 'wgNamespaceIds' ) );
+}
+
+/* ------------------------------------------------------------------ *
+ * Avaliação (funções puras usadas pelo diálogo e pelos testes)
+ * ------------------------------------------------------------------ */
+
+eadtools.avaliacao = {
+
+	/** Opções permitidas: o apoio a destaque só quando a indicação não é para bom */
+	opcoes: function ( proc, cand, assuntos ) {
+		return ( AV.porProcesso[ proc.id ] || [] ).filter( function ( o ) {
+			if ( o === 'apoio' && cand.indicacao === 'bom' ) {
+				return false;
+			}
+			if ( o === 'mudar' ) {
+				return ( assuntos || [] ).some( function ( a ) {
+					var e = a.estatuto && eadtools.estatutos[ a.estatuto ];
+
+					return e && e.rebaixa;
+				} );
+			}
+			return true;
+		} );
+	},
+
+	/** Predefinição da opção ("Apoio para boa" nas listas) */
+	codigo: function ( opcao, proc ) {
+		var o = AV.opcoes[ opcao ];
+
+		return proc.familia === 'lista' && o.codigoLista ? o.codigoLista : o.codigo;
+	},
+
+	/** Linha gravada: predefinição, comentário e assinatura */
+	linha: function ( opcao, proc, comentario ) {
+		var c = String( comentario || '' ).replace( /\s*-*\s*~{3,5}\s*$/, '' ).replace( /\n{3,}/g, '\n\n' ).trim();
+
+		return eadtools.preencher( AV.linha, { codigo: eadtools.avaliacao.codigo( opcao, proc ), comentario: c } )
+			.replace( /^\s+/, '' ).replace( /\s{2,}~~~~$/, ' ~~~~' );
+	},
+
+	/** Resumo de edição */
+	resumo: function ( opcao, proc, riscou ) {
+		var o = AV.opcoes[ opcao ],
+			r = proc.familia === 'lista' && o.resumoLista ? o.resumoLista : o.resumo;
+
+		return ( riscou ? AV.resumoRisco : AV.resumo ).replace( '$1', r );
+	},
+
+	/** A última avaliação válida da pessoa (ou null) */
+	anterior: function ( cand, usuario ) {
+		var achada = null;
+
+		( cand.votos || [] ).forEach( function ( v ) {
+			if ( v.contado && v.usuario && usuario && wt.mesmoTitulo( v.usuario, usuario ) ) {
+				achada = v;
+			}
+		} );
+		return achada;
+	},
+
+	/**
+	 * Texto novo da candidatura com a avaliação (e, se pedido, a anterior riscada).
+	 * Relê a candidatura do texto recebido: as posições valem para a versão atual.
+	 */
+	aplicar: function ( texto, o ) {
+		var cand = eadtools.candidatura.ler( texto, { nomes: o.nomes } ),
+			ant = o.riscar ? eadtools.avaliacao.anterior( cand, o.usuario ) : null,
+			t = texto;
+
+		if ( !cand.aberta ) {
+			throw new Error( msg( 'aval-erro-encerrada' ) );
+		}
+		if ( ant ) {
+			t = tx.riscarAvaliacao( t, ant );
+		}
+		return {
+			texto: tx.inserirAvaliacao( t, eadtools.avaliacao.linha( o.opcao, o.proc, o.comentario ) ),
+			riscou: !!ant
+		};
+	}
+};
+
+/* ------------------------------------------------------------------ *
+ * Quem pode avaliar
+ * ------------------------------------------------------------------ */
+
+function elegibilidade( dados, $alvo ) {
+	var proc = dados.proc,
+		regra = AV.regras[ proc.id ],
+		usuario = mw.user.getName() || '',
+		$ul = $( '<ul class="eadtools-verificacoes"></ul>' ).appendTo( $alvo ),
+		estado = { bloqueado: false };
+
+	function item( texto, e ) {
+		return $( '<li></li>' ).append( eadtools.ui.mark( e ), ' ', eadtools.ui.t( texto ) ).appendTo( $ul );
+	}
+
+	if ( !usuario ) {
+		item( msg( 'ver-sem-sessao' ), 'talvez' );
+		estado.bloqueado = !eadtools.config.dryRun;
+		return estado;
+	}
+	if ( dados.cand.proponente && wt.mesmoTitulo( dados.cand.proponente, usuario ) ) {
+		item( msg( 'aval-e-proponente' ), 'aviso' );
+	}
+	if ( regra && regra.direito ) {
+		var ok = eadtools.can( regra.direito );
+
+		item( msg( 'aval-estendido' ), ok ? 'ok' : 'erro' );
+		if ( !ok ) {
+			estado.bloqueado = true;
+		}
+	}
+	if ( regra && regra.edicoes ) {
+		var $li = item( msg( 'aval-eld-buscando' ), 'talvez' );
+
+		eadtools.api.get( { action: 'query', list: 'users', ususers: usuario, usprop: 'editcount|registration', formatversion: 2 } ).then( function ( r ) {
+			var u = r && r.query && r.query.users && r.query.users[ 0 ],
+				reg = u && u.registration ? new Date( u.registration ) : null,
+				inicio = dados.cand.inicio || new Date(),
+				ok = u && u.editcount > regra.edicoes && reg && datas.dias( reg, inicio ) > regra.dias;
+
+			$li.empty().append( eadtools.ui.mark( ok ? 'ok' : 'aviso' ), ' ', eadtools.ui.t( msg( 'aval-eld', regra.edicoes, regra.dias, u && u.editcount !== undefined ? u.editcount : '?' ) ) );
+		}, function () {
+			$li.empty().append( eadtools.ui.mark( 'talvez' ), ' ', eadtools.ui.t( msg( 'aval-eld', regra.edicoes, regra.dias, '?' ) ) );
+		} );
+	}
+	if ( regra && regra.terco && dados.assuntos[ 0 ] && dados.assuntos[ 0 ].existe ) {
+		var $t = item( msg( 'aval-terco-buscando' ), 'talvez' );
+
+		eadtools.versoes( dados.assuntos[ 0 ].titulo ).then( function ( versoes ) {
+			var corte = dados.cand.inicio ? datas.somarDias( dados.cand.inicio, -30 ) : null,
+				c = eadtools.contribuicoes( versoes, corte ),
+				eu = c.porUsuario[ wt.titulo( usuario ) ],
+				parcela = eu && c.tamanho ? eu.bytes / c.tamanho : 0;
+
+			$t.empty().append( eadtools.ui.mark( parcela > 1 / 3 ? 'erro' : 'ok' ), ' ',
+				eadtools.ui.t( msg( parcela > 1 / 3 ? 'aval-terco-acima' : 'aval-terco-ok', Math.round( parcela * 100 ) ) + ( versoes.parcial ? ' ' + msg( 'ver-parcial' ) : '' ) ) );
+		} );
+	}
+	return estado;
+}
+
+/* ------------------------------------------------------------------ *
+ * Diálogo de avaliação
+ * ------------------------------------------------------------------ */
+
+/**
+ * @param {Object} det { proc, pagina, subpagina }
+ * @param {Object} [pre] { opcao, comentario } (vindos da checklist)
+ */
+eadtools.abrirAvaliacao = function ( det, pre ) {
+	var $carregando = eadtools.ui.dialog( { title: msg( 'aval-titulo', '' ), content: $( '<p></p>' ).text( msg( 'dlg-carregando' ) ), buttons: [] } );
+
+	eadtools.read( [ det.pagina ] ).then( function ( pags ) {
+		var p = pags[ det.pagina ];
+
+		if ( !p || !p.exists ) {
+			throw new Error( msg( 'erro-pagina-inexistente', det.pagina ) );
+		}
+		return eadtools.preparar( det, p.text );
+	} ).then( function ( dados ) {
+		eadtools.ui.close( $carregando );
+		formularioAvaliacao( det, dados, pre || {} );
+	}, function ( code, data ) {
+		eadtools.ui.close( $carregando );
+		eadtools.fail( code, data );
+	} );
+};
+
+function formularioAvaliacao( det, dados, pre ) {
+	var proc = dados.proc,
+		cand = dados.cand,
+		usuario = mw.user.getName() || '',
+		opcoes = eadtools.avaliacao.opcoes( proc, cand, dados.assuntos ),
+		$form = $( '<div class="eadtools-avaliar"></div>' ),
+		nome = eadtools.ui.id( 'aval' ),
+		radios = {},
+		ant = eadtools.avaliacao.anterior( cand, usuario ),
+		riscar = eadtools.ui.checkbox( msg( 'aval-riscar' ), true ),
+		vigiar = eadtools.ui.checkbox( msg( 'aval-vigiar' ), true ),
+		$coment = eadtools.ui.textarea( pre.comentario || '', 5 ),
+		$dlg,
+		estado;
+
+	if ( !cand.aberta ) {
+		$form.append( eadtools.ui.message( 'error', msg( 'aval-erro-encerrada' ) ) );
+	}
+	if ( eadtools.config.dryRun ) {
+		$form.append( eadtools.ui.message( 'highlight', msg( 'dlg-simulacao' ) ) );
+	}
+	$form.append( $( '<p class="eadtools-help"></p>' ).append(
+		eadtools.ui.t( msg( 'aval-indicacao', cand.indicacao ? msg( 'sit-indicacao-' + cand.indicacao ) : msg( 'sit-indicacao-indefinida' ) ) ),
+		' · ', eadtools.ui.link( proc.instrucoes, msg( 'dlg-instrucoes' ) ),
+		AV.checklist[ proc.id ] ? [ ' · ', eadtools.ui.link( eadtools.criterios.OQAD.pagina, 'WP:OQAD' ), ' · ', eadtools.ui.link( eadtools.criterios.OQAB.pagina, 'WP:OQAB' ) ] : null
+	) );
+
+	$form.append( $( '<h3></h3>' ).text( msg( 'aval-quem' ) ) );
+	estado = elegibilidade( dados, $form );
+
+	$form.append( $( '<h3></h3>' ).text( msg( 'aval-sua' ) ) );
+	var $op = $( '<div class="eadtools-resultados"></div>' ).appendTo( $form );
+
+	opcoes.forEach( function ( o ) {
+		var cb = eadtools.ui.checkbox( msg( 'aval-opcao-' + ( o === 'bom' && proc.familia === 'lista' ? 'boa' : o ) ), pre.opcao === o, 'radio', nome );
+
+		cb.$input.val( o ).on( 'change', atualizar );
+		// Quem não pode avaliar ainda pode comentar
+		if ( estado.bloqueado && o !== 'comentario' && !eadtools.config.dryRun ) {
+			cb.$input.prop( 'disabled', true );
+		}
+		radios[ o ] = cb;
+		$op.append( cb.$element );
+	} );
+	if ( estado.bloqueado ) {
+		$form.append( eadtools.ui.message( 'highlight', msg( 'aval-so-comentar' ) ) );
+	}
+	if ( ant ) {
+		$form.append( eadtools.ui.message( 'highlight', msg( 'aval-ja-avaliou', msg( 'voto-' + ant.tipo ), ant.data ? datas.data( ant.data ) : '?' ) ), riscar.$element );
+	}
+	$form.append( eadtools.ui.row( msg( 'aval-comentario' ), $coment, msg( 'aval-comentario-ajuda' ) ) );
+	if ( AV.checklist[ proc.id ] ) {
+		$form.append( $( '<p></p>' ).append( $( '<a href="#"></a>' ).text( msg( 'aval-abrir-checklist' ) ).on( 'click', function ( e ) {
+			e.preventDefault();
+			eadtools.ui.close( $dlg );
+			eadtools.abrirChecklist( det );
+		} ) ) );
+	}
+	$form.append( vigiar.$element );
+	$coment.on( 'input', atualizar );
+
+	function escolhida() {
+		var r = null;
+
+		Object.keys( radios ).forEach( function ( k ) {
+			if ( radios[ k ].isChecked() ) {
+				r = k;
+			}
+		} );
+		return r;
+	}
+
+	function opts() {
+		return {
+			opcao: escolhida(),
+			comentario: $coment.val(),
+			proc: proc,
+			usuario: usuario,
+			riscar: !!ant && riscar.isChecked(),
+			nomes: nomesUsuario()
+		};
+	}
+
+	function atualizar() {
+		var o = escolhida(),
+			ok = !!o && cand.aberta && ( o !== 'comentario' || !!$coment.val().trim() ) && ( !!usuario || eadtools.config.dryRun );
+
+		if ( $dlg ) {
+			$dlg.closest( '.ui-dialog' ).find( '.eadtools-btn-publicar, .eadtools-btn-previa' ).button( ok ? 'enable' : 'disable' );
+		}
+	}
+
+	/** A avaliação como etapa, para reaproveitar a prévia e a gravação do encerramento */
+	function passo() {
+		var o = opts();
+
+		return {
+			id: 'avaliacao',
+			titulo: det.pagina,
+			tipo: 'editar',
+			marcada: true,
+			rotulo: msg( 'aval-passo' ),
+			aplicar: function ( t ) {
+				var r = eadtools.avaliacao.aplicar( t, o );
+
+				return {
+					texto: r.texto,
+					resumo: eadtools.avaliacao.resumo( o.opcao, proc, r.riscou ),
+					watchlist: vigiar.isChecked() ? 'watch' : undefined
+				};
+			}
+		};
+	}
+
+	$dlg = eadtools.ui.dialog( {
+		title: msg( 'aval-titulo', dados.assuntos.length === 1 ? dados.assuntos[ 0 ].titulo : det.subpagina ),
+		content: $form,
+		width: 720,
+		buttons: [ {
+			text: msg( 'dlg-previa' ),
+			'class': 'eadtools-btn-previa',
+			click: function () {
+				eadtools.previa( [ passo() ], { agora: new Date(), assinatura: '~~~~', oldid: {}, paginas: {} } );
+			}
+		}, {
+			text: msg( 'aval-publicar' ),
+			'class': 'ui-priority-primary ui-button-blue eadtools-btn-publicar',
+			click: function () {
+				var p = passo();
+
+				eadtools.ui.setBusy( $dlg, true );
+				eadtools.edit( det.pagina, function ( t ) {
+					var r = p.aplicar( t );
+
+					return { text: r.texto, summary: r.resumo, watchlist: r.watchlist };
+				} ).then( function () {
+					mw.notify( msg( eadtools.config.dryRun ? 'aval-simulada' : 'aval-gravada' ), { title: msg( 'core-nome' ), type: 'success' } );
+					eadtools.ui.close( $dlg );
+					try {
+						mw.storage.remove( 'eadtools-checklist-' + det.pagina );
+					} catch ( e ) {}
+					if ( !eadtools.config.dryRun ) {
+						location.reload();
+					}
+				}, function ( code, data ) {
+					eadtools.ui.setBusy( $dlg, false );
+					eadtools.fail( code instanceof Error ? code.message : code, data );
+				} );
+			}
+		}, {
+			text: msg( 'dlg-cancelar' ),
+			click: function () {
+				eadtools.ui.close( $dlg );
+			}
+		} ]
+	} );
+	atualizar();
+	return $dlg;
+}
+
+/* ------------------------------------------------------------------ *
+ * Checklist
+ * ------------------------------------------------------------------ */
+
+/** Rola o diálogo até o elemento (sem scrollIntoView, não faz nada) */
+function rolarAte( $el ) {
+	if ( $el[ 0 ] && typeof $el[ 0 ].scrollIntoView === 'function' ) {
+		$el[ 0 ].scrollIntoView( { block: 'nearest' } );
+	}
+}
+
+function chaveChecklist( det ) {
+	return 'eadtools-checklist-' + det.pagina;
+}
+
+function lerProgresso( det ) {
+	try {
+		return JSON.parse( mw.storage.get( chaveChecklist( det ) ) || '{}' ) || {};
+	} catch ( e ) {
+		return {};
+	}
+}
+
+function salvarProgresso( det, prog ) {
+	try {
+		// Guardado por 30 dias
+		mw.storage.set( chaveChecklist( det ), JSON.stringify( prog ), 30 * 24 * 60 * 60 );
+	} catch ( e ) {}
+}
+
+/** Ligações vermelhas da introdução (action=parse da seção 0) e reversões recentes */
+function extrasDoArtigo( titulo ) {
+	var extras = {},
+		desde = new Date( Date.now() - 30 * 24 * 60 * 60 * 1000 ).toISOString();
+
+	return $.when(
+		eadtools.api.get( { action: 'parse', page: titulo, section: 0, prop: 'links', formatversion: 2 } ).then( function ( r ) {
+			extras.vermelhasIntro = ( ( r && r.parse && r.parse.links ) || [] ).filter( function ( l ) {
+				return l.ns === 0 && l.exists === false;
+			} ).map( function ( l ) {
+				return l.title;
+			} );
+		}, function () {
+			return $.Deferred().resolve().promise();
+		} ),
+		eadtools.api.get( { action: 'query', prop: 'revisions', titles: titulo, rvprop: 'tags|timestamp', rvlimit: 100, rvend: desde, formatversion: 2 } ).then( function ( r ) {
+			var p = r && r.query && r.query.pages && r.query.pages[ 0 ];
+
+			extras.reversoes = ( ( p && p.revisions ) || [] ).filter( function ( v ) {
+				return ( v.tags || [] ).some( function ( t ) {
+					return /^mw-(?:undo|rollback|manual-revert|reverted)$/.test( t );
+				} );
+			} ).length;
+		}, function () {
+			return $.Deferred().resolve().promise();
+		} )
+	).then( function () {
+		return extras;
+	} );
+}
+
+/**
+ * Abre a checklist. Sem lista indicada: OQAB quando a indicação é para bom; senão, OQAD.
+ * @param {Object} det
+ * @param {string} [qual] 'OQAD' ou 'OQAB'
+ */
+eadtools.abrirChecklist = function ( det, qual ) {
+	var $carregando = eadtools.ui.dialog( { title: msg( 'chk-titulo', '' ), content: $( '<p></p>' ).text( msg( 'dlg-carregando' ) ), buttons: [] } );
+
+	eadtools.read( [ det.pagina ] ).then( function ( pags ) {
+		var p = pags[ det.pagina ];
+
+		if ( !p || !p.exists ) {
+			throw new Error( msg( 'erro-pagina-inexistente', det.pagina ) );
+		}
+		return eadtools.preparar( det, p.text );
+	} ).then( function ( dados ) {
+		var a = dados.assuntos[ 0 ];
+
+		return ( a && a.existe ? extrasDoArtigo( a.titulo ) : $.Deferred().resolve( {} ).promise() ).then( function ( extras ) {
+			eadtools.ui.close( $carregando );
+			formularioChecklist( det, dados, qual || ( dados.cand.indicacao === 'bom' ? 'OQAB' : 'OQAD' ), extras );
+		} );
+	} ).then( null, function ( code, data ) {
+		eadtools.ui.close( $carregando );
+		eadtools.fail( code, data );
+	} );
+};
+
+function formularioChecklist( det, dados, qual, extras ) {
+	var lista = eadtools.criterios[ qual ],
+		a = dados.assuntos[ 0 ] || {},
+		prog = lerProgresso( det ),
+		recand = /\/\d+$/.test( det.subpagina ) || prog.recandidatura === true,
+		estado = prog[ qual ] || { respostas: {}, notas: {} },
+		indicios = CK.indicios( lista, a.texto || '', extras ),
+		conv = null,
+		$form = $( '<div class="eadtools-checklist"></div>' ),
+		$cont = $( '<div class="eadtools-contador eadtools-help"></div>' ),
+		$res = $( '<div class="eadtools-resultado-checklist"></div>' ),
+		$dlg;
+
+	// OQAB: os itens garantidos pelas respostas de OQAD vêm preenchidos. Só as
+	// respostas dadas aqui são gravadas; as convertidas acompanham a OQAD.
+	if ( qual === 'OQAB' && prog.OQAD && prog.OQAD.respostas ) {
+		conv = CK.converter( prog.OQAD.respostas, estado.respostas );
+	}
+	var atuais = $.extend( {}, conv ? conv.respostas : {}, estado.respostas );
+
+	function salvar() {
+		prog[ qual ] = estado;
+		prog.recandidatura = recand;
+		salvarProgresso( det, prog );
+	}
+
+	function contar() {
+		var itens = CK.itens( lista, { recandidatura: recand } ),
+			feitos = itens.filter( function ( i ) {
+				return atuais[ i.id ];
+			} ).length;
+
+		$cont.text( msg( 'chk-contador', feitos, itens.length ) );
+	}
+
+	$form.append( $( '<p class="eadtools-help"></p>' ).append(
+		eadtools.ui.t( msg( 'chk-intro', lista.titulo.toLowerCase() ) ), ' ',
+		eadtools.ui.link( lista.pagina, lista.id === 'OQAD' ? 'WP:OQAD' : 'WP:OQAB' ), ' · ',
+		a.titulo ? eadtools.ui.link( a.titulo, a.titulo ) : null
+	) );
+	if ( conv && Object.keys( conv.origem ).length ) {
+		$form.append( eadtools.ui.message( 'highlight', msg( 'chk-convertidos', Object.keys( conv.origem ).length ) ) );
+	}
+	var recCb = eadtools.ui.checkbox( msg( 'chk-recandidatura' ), recand );
+
+	if ( qual === 'OQAD' ) {
+		recCb.$input.on( 'change', function () {
+			recand = recCb.isChecked();
+			salvar();
+			eadtools.ui.close( $dlg );
+			formularioChecklist( det, dados, qual, extras );
+		} );
+		$form.append( recCb.$element );
+	}
+	$form.append( $cont );
+
+	lista.criterios.forEach( function ( c ) {
+		if ( c.recandidatura && !recand ) {
+			return;
+		}
+		var $c = $( '<fieldset class="eadtools-criterio"></fieldset>' ).appendTo( $form );
+
+		$c.append( $( '<legend></legend>' ).append(
+			eadtools.ui.link( lista.pagina + '#' + c.ancora, c.id + '. ' + c.titulo ),
+			c.texto ? eadtools.ui.t( ' — ' + c.texto ) : null
+		) );
+		if ( c.ajuda ) {
+			$c.append( $( '<p class="eadtools-help"></p>' ).text( c.ajuda ) );
+		}
+		c.itens.forEach( function ( i ) {
+			var tipo = i.tipo || 'criterio',
+				nomeGrupo = eadtools.ui.id( 'chk' ),
+				$item = $( '<div class="eadtools-item-checklist"></div>' ).appendTo( $c ),
+				valores = [ 'sim', 'nao' ].concat( tipo === 'criterio' ? [] : [ 'na' ] );
+
+			$item.append( $( '<div class="eadtools-item-texto"></div>' ).append(
+				$( '<b></b>' ).text( ( i.rotulo || i.id ) + ' ' ),
+				eadtools.ui.t( i.texto ),
+				tipo === 'recomendacao' ? $( '<span class="eadtools-etiqueta"></span>' ).text( msg( 'chk-recomendacao' ) ) : null
+			) );
+			var $resp = $( '<div class="eadtools-respostas"></div>' ).appendTo( $item );
+
+			valores.forEach( function ( v ) {
+				var cb = eadtools.ui.checkbox( msg( 'chk-resp-' + v ), atuais[ i.id ] === v, 'radio', nomeGrupo );
+
+				cb.$input.val( v ).on( 'change', function () {
+					estado.respostas[ i.id ] = atuais[ i.id ] = v;
+					salvar();
+					contar();
+				} );
+				$resp.append( cb.$element );
+			} );
+			if ( conv && conv.origem[ i.id ] && !estado.respostas[ i.id ] ) {
+				$item.append( $( '<div class="eadtools-help"></div>' ).text( msg( 'chk-de-oqad', conv.origem[ i.id ].join( ', ' ) ) ) );
+			}
+			if ( conv && conv.pendentes[ i.id ] ) {
+				$item.append( $( '<div class="eadtools-help"></div>' ).text( msg( 'chk-pendente-oqad', conv.pendentes[ i.id ].join( ', ' ) ) ) );
+			}
+			( indicios[ i.id ] || [] ).forEach( function ( x ) {
+				$item.append( $( '<div class="eadtools-indicio"></div>' ).append( eadtools.ui.mark( x.estado ), ' ', eadtools.ui.t( x.texto ) ) );
+			} );
+		} );
+		var $nota = eadtools.ui.textarea( estado.notas[ c.id ] || '', 1 ).attr( 'placeholder', msg( 'chk-nota' ) );
+
+		$nota.on( 'input', function () {
+			estado.notas[ c.id ] = $nota.val();
+			salvar();
+		} );
+		$c.append( $nota );
+	} );
+	$form.append( $res );
+	contar();
+
+	function concluir() {
+		var r = CK.resultado( lista, atuais, { recandidatura: recand } ),
+			podeBom = AV.porProcesso[ dados.proc.id ].indexOf( 'bom' ) !== -1,
+			botoes = [];
+
+		$res.empty();
+		if ( !r.completa ) {
+			$res.append( eadtools.ui.message( 'highlight', msg( 'chk-faltam', r.faltam.map( function ( i ) {
+				return i.rotulo;
+			} ).join( ', ' ) ) ) );
+			rolarAte( $res );
+			return;
+		}
+		if ( r.aprovado ) {
+			$res.append( eadtools.ui.message( 'highlight', msg( 'chk-todos', lista.titulo.toLowerCase() ) ) );
+		} else {
+			$res.append( eadtools.ui.message( 'error', $( '<div></div>' ).append(
+				$( '<p></p>' ).text( msg( 'chk-nao-cumpridos', lista.titulo.toLowerCase() ) ),
+				$( '<ul></ul>' ).append( r.naoCumpridos.map( function ( i ) {
+					return $( '<li></li>' ).text( i.rotulo + ' (' + i.criterio.titulo + '): ' + i.texto );
+				} ) )
+			) ) );
+		}
+		if ( r.recomendacoes.length ) {
+			$res.append( $( '<p class="eadtools-help"></p>' ).text( msg( 'chk-recomendacoes', r.recomendacoes.map( function ( i ) {
+				return i.rotulo;
+			} ).join( ', ' ) ) ) );
+		}
+		// Sugestão de avaliação: AD cumprido → apoio; AB cumprido → apoio para bom; senão, não apoio
+		var sugestao = r.aprovado ? ( qual === 'OQAD' ? 'apoio' : 'bom' ) : 'contra';
+
+		if ( sugestao === 'apoio' && dados.cand.indicacao === 'bom' ) {
+			sugestao = 'bom';
+		}
+		botoes.push( $( '<button type="button"></button>' ).text( msg( 'chk-usar' ) ).on( 'click', function () {
+			var comentario = CK.comentario( lista, r, estado.notas ),
+				rAD;
+
+			// Vindo de uma OQAD não cumprida, o comentário explica as duas: por que não destaque e o resultado para bom
+			if ( qual === 'OQAB' && prog.OQAD && prog.OQAD.respostas ) {
+				rAD = CK.resultado( eadtools.criterios.OQAD, prog.OQAD.respostas, { recandidatura: recand } );
+				if ( rAD.completa && !rAD.aprovado ) {
+					comentario = CK.comentario( eadtools.criterios.OQAD, rAD, prog.OQAD.notas ) + ' ' + comentario;
+				}
+			}
+			salvar();
+			eadtools.ui.close( $dlg );
+			eadtools.abrirAvaliacao( det, { opcao: sugestao, comentario: comentario } );
+		} ) );
+		if ( !r.aprovado && qual === 'OQAD' && podeBom ) {
+			botoes.push( $( '<button type="button"></button>' ).text( msg( 'chk-fazer-oqab' ) ).on( 'click', function () {
+				salvar();
+				eadtools.ui.close( $dlg );
+				formularioChecklist( det, dados, 'OQAB', extras );
+			} ) );
+		}
+		$res.append( $( '<div class="eadtools-acoes-checklist"></div>' ).append( botoes ) );
+		$res.find( 'button' ).button();
+		rolarAte( $res );
+	}
+
+	$dlg = eadtools.ui.dialog( {
+		title: msg( 'chk-titulo', lista.id ) + ( a.titulo ? ' — ' + a.titulo : '' ),
+		content: $form,
+		width: 860,
+		altura: 0.88,
+		buttons: [ {
+			text: msg( 'chk-concluir' ),
+			'class': 'ui-priority-primary ui-button-blue',
+			click: concluir
+		}, {
+			text: qual === 'OQAD' ? msg( 'chk-trocar-oqab' ) : msg( 'chk-trocar-oqad' ),
+			click: function () {
+				salvar();
+				eadtools.ui.close( $dlg );
+				formularioChecklist( det, dados, qual === 'OQAD' ? 'OQAB' : 'OQAD', extras );
+			}
+		}, {
+			text: msg( 'chk-limpar' ),
+			click: function () {
+				if ( window.confirm( msg( 'chk-limpar-confirma' ) ) ) {
+					estado = { respostas: {}, notas: {} };
+					salvar();
+					eadtools.ui.close( $dlg );
+					formularioChecklist( det, dados, qual, extras );
+				}
+			}
+		}, {
+			text: msg( 'core-fechar' ),
+			click: function () {
+				salvar();
+				eadtools.ui.close( $dlg );
+			}
+		} ]
+	} );
+	return $dlg;
+}
+
+/* ------------------------------------------------------------------ *
+ * Botões na faixa e no menu de ações
+ * ------------------------------------------------------------------ */
+
+eadtools.botoesFaixa = eadtools.botoesFaixa || [];
+
+eadtools.botoesFaixa.push( {
+	rotulo: msg( 'aval-botao' ),
+	classe: 'eadtools-botao-avaliar',
+	menu: { rotulo: msg( 'aval-menu' ), dica: msg( 'aval-menu-dica' ), id: 'ca-eadtools-avaliar' },
+	acao: function ( det ) {
+		eadtools.abrirAvaliacao( det );
+	}
+}, {
+	rotulo: msg( 'chk-botao' ),
+	classe: 'eadtools-botao-checklist',
+	menu: { rotulo: msg( 'chk-menu' ), dica: msg( 'chk-menu-dica' ), id: 'ca-eadtools-checklist' },
+	mostrar: function ( det ) {
+		return !!AV.checklist[ det.proc.id ];
+	},
+	acao: function ( det ) {
+		eadtools.abrirChecklist( det );
+	}
 } );
 
 }( window.eadtools ) );

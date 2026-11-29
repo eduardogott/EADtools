@@ -4,17 +4,18 @@
 |autor              = [[Usuário:Hyperxzy|Hyperxzy]]
 |estado             = beta
 |temas              = Todos
-|versão             = 0.1.0
+|versão             = 0.2.0
 |código             = [[Usuário:Hyperxzy/Scripts/EADtools-loader.js]]
 |github             = eduardogott/EADtools
 }}
-O '''EADtools''' ajuda a encerrar as candidaturas da [[Wikipédia:Escolha do artigo em destaque|Escolha do artigo em destaque]] (artigos destacados e bons), da [[Wikipédia:Escolha da lista em destaque|Escolha da lista em destaque]], da [[Wikipédia:Escolha do portal em destaque|Escolha do portal em destaque]], da [[Wikipédia:Escolha do tópico em destaque|Escolha do tópico em destaque]] e as [[Wikipédia:Revalidação|revalidações]].
+O '''EADtools''' ajuda a avaliar e a encerrar as candidaturas da [[Wikipédia:Escolha do artigo em destaque|Escolha do artigo em destaque]] (artigos destacados e bons), da [[Wikipédia:Escolha da lista em destaque|Escolha da lista em destaque]], da [[Wikipédia:Escolha do portal em destaque|Escolha do portal em destaque]], da [[Wikipédia:Escolha do tópico em destaque|Escolha do tópico em destaque]] e as [[Wikipédia:Revalidação|revalidações]].
 
 Numa candidatura aberta, ele:
 * '''resume a situação''': prazo mínimo, dias desde o último comentário, avaliações válidas (sem as riscadas, uma por pessoa), participação mínima e, nas revalidações, o quórum;
 * '''confere os critérios''' de quem encerra (autorrevisor, já candidatou um verbete aprovado, não é o proponente, não participou, contribuições à página) e de quem avaliou (autoconfirmado estendido, conteúdo acrescentado até um mês antes do início);
 * '''faz todas as etapas''' das instruções de cada processo, com uma caixa de seleção para cada uma: a página da candidatura, a página avaliada, a discussão, a lista de candidaturas, o repertório temático, os aleatórios, a NovoCD, as listagens anuais, a lista de espera da página principal, os resumos de apresentação, as listas de reprovadas e interrompidas, o arquivo da revalidação e o emblema no [[d:|Wikidata]];
-* '''mostra cada edição antes de gravar''' ("Revisar alterações") e, no fim, o registro com o diff de cada uma e as tarefas que continuam manuais.
+* '''mostra cada edição antes de gravar''' ("Revisar alterações") e, no fim, o registro com o diff de cada uma e as tarefas que continuam manuais;
+* '''ajuda a avaliar''': grava a sua avaliação (apoio para destaque, apoio para bom, não apoio ou comentário) no lugar certo e, nas candidaturas de artigos, tem uma '''checklist''' de [[WP:OQAD]] e [[WP:OQAB]].
 
 O EADtools não decide o resultado: quem encerra lê a discussão, determina o [[WP:C#Determinar o consenso|consenso]] e confirma. Os números e marcações do diálogo são um apoio.
 
@@ -33,7 +34,23 @@ Salve e recarregue a página. O script só é carregado nas páginas dos process
 
 == Como usar ==
 === A faixa ===
-No topo de cada candidatura aberta aparece uma faixa com o processo, o prazo mínimo, o último comentário e a contagem das avaliações, e o botão '''Encerrar…''' (também em '''Encerrar candidatura''', no menu de ações).
+No topo de cada candidatura aberta aparece uma faixa com o processo, o prazo mínimo, o último comentário e a contagem das avaliações, e os botões '''Avaliar…''', '''Checklist…''' (nas candidaturas de artigos) e '''Encerrar…''' (também no menu de ações).
+
+=== Avaliar ===
+O botão '''Avaliar…''' abre:
+# '''Quem avalia''': na EAD, se você é [[Wikipédia:Autoconfirmados estendidos|autoconfirmado estendido]] e uma estimativa do conteúdo que acrescentou ao artigo até um mês antes do início (acima de um terço, a avaliação não conta); na ELD, as edições e a idade da conta. Quem não cumpre um requisito ainda pode comentar.
+# '''Sua avaliação''': '''Apoiar para destaque''' (só quando a indicação não é para bom), '''Apoiar para bom''', '''Não apoiar''' ou '''Só comentar'''. Nas revalidações: '''Manter''', '''Mudar para bom''' (só para destacados) e '''Remover'''.
+# '''Comentário''', em wikitexto. A assinatura entra sozinha.
+# Se você já avaliou, o EADtools avisa e oferece '''riscar a avaliação anterior''' como pedem as instruções (<code><nowiki>{{subst:Apoio}} <s>comentário</s></nowiki></code>). Só conta a última avaliação de cada pessoa.
+
+'''Revisar alterações''' mostra o diff; '''Publicar''' grava a linha (por exemplo, <code><nowiki>{{Apoio|Apoio para bom}} comentário ~~~~</nowiki></code>) no fim dos comentários, antes da conclusão do consenso. As predefinições ficam sem <code>subst:</code>, para a contagem automática da lista de candidaturas.
+
+=== Checklist ===
+O botão '''Checklist…''' abre todos os itens de [[WP:OQAD]] (ou de [[WP:OQAB]], quando a indicação é para bom), critério por critério. Para cada item, marque '''cumpre''', '''não cumpre''' ou, nos itens que só valem em certos casos, '''não se aplica'''. Cada critério tem um campo de observação. Abaixo dos itens aparecem '''indícios automáticos''' tirados do artigo (tamanho do wikitexto, imagens, infocaixa, seção de curiosidades, referências repetidas, ligações vermelhas na introdução, reversões recentes): eles ajudam, mas não respondem por você.
+
+Em '''Ver resultado''', o EADtools diz o que falta responder, quais itens não foram cumpridos ou que todos foram. Sem o destaque, '''Fazer a checklist de artigo bom''' abre a de OQAB já com os itens garantidos pelas suas respostas: por exemplo, cumprir todo o critério 1 de OQAD (redação) preenche OQAB 1; o 4 (completo) preenche OQAB 2; o 7 (referências) preenche OQAB 3. Os itens de OQAB ligados a um item de OQAD não cumprido ficam para você avaliar, com o motivo.
+
+'''Usar na avaliação''' leva o resultado e as observações para o comentário da avaliação, com a opção sugerida marcada. As respostas ficam salvas no navegador por 30 dias, então dá para fazer a checklist aos poucos.
 
 === O diálogo ===
 # '''Situação''': processo, página avaliada (e o estatuto atual), indicação, proponente, prazo, último comentário, avaliações e participação mínima ou quórum. Cada linha tem uma marca: ✓ (cumprido), ⚠ (atenção) ou ✗ (não cumprido).
@@ -72,6 +89,8 @@ window.eadtoolsConfig = { dryRun: true };
 </syntaxhighlight>
 
 == Perguntas frequentes ==
+;A checklist decide se o artigo é destacado?
+:Não. Ela organiza a sua leitura dos critérios; a avaliação e o comentário são seus, e o consenso é determinado por quem encerra.
 ;O EADtools encerra sozinho?
 :Não. Ele só age quando você escolhe o resultado, confere as etapas e confirma.
 ;Posso desmarcar uma etapa?
@@ -84,6 +103,8 @@ window.eadtoolsConfig = { dryRun: true };
 == Limitações ==
 * A parcela de conteúdo de cada pessoa é uma estimativa pelas diferenças de tamanho entre versões; o critério exato é o do [https://xtools.wmcloud.org/articleinfo XTools].
 * Os grupos dos avaliadores são os atuais.
+* Na ELD, a conferência de quem avalia usa o total de edições e a data de registro; a regra conta as edições no domínio principal e a primeira edição.
+* A checklist existe só para artigos; listas, portais e tópicos ficam para uma próxima versão.
 * A busca por candidaturas aprovadas de quem encerra usa a busca da wiki e pode não encontrar candidaturas antigas.
 * Nas revalidações de várias páginas, as seções da lista de ex-destacados e do repertório dos bons ficam como tarefa manual.
 

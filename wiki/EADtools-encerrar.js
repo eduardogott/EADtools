@@ -9,6 +9,8 @@
 // [[Usuário:Hyperxzy/Scripts/EADtools-analise.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools-passos.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools-encerrar.js]]
+// [[Usuário:Hyperxzy/Scripts/EADtools-criterios.js]]
+// [[Usuário:Hyperxzy/Scripts/EADtools-avaliar.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools.css]]
 //<nowiki>
 ( function ( eadtools ) {
@@ -314,6 +316,8 @@ function resumoContagem( cand, proc ) {
 	return msg( 'faixa-contagem', c.apoio, c.bom, c.contra );
 }
 
+eadtools.botoesFaixa = eadtools.botoesFaixa || [];
+
 eadtools.faixa = function ( det, cand ) {
 	var agora = new Date(),
 		$f = $( '<div id="eadtools-faixa" class="eadtools-faixa"></div>' ),
@@ -341,8 +345,16 @@ eadtools.faixa = function ( det, cand ) {
 			eadtools.abrirPreferencias();
 		} )
 	);
+	eadtools.botoesFaixa.forEach( function ( b ) {
+		if ( !b.mostrar || b.mostrar( det, cand ) ) {
+			$( '<button type="button"></button>' ).addClass( 'eadtools-botao-faixa ' + ( b.classe || '' ) ).text( b.rotulo ).on( 'click', function () {
+				b.acao( det, cand );
+			} ).insertBefore( $f.find( '.eadtools-botao-encerrar' ) );
+		}
+	} );
 	$( '#eadtools-faixa' ).remove();
 	$( '#mw-content-text' ).first().prepend( $f );
+	$f.find( '.eadtools-botao-faixa' ).button();
 	$f.find( '.eadtools-botao-encerrar' ).button().addClass( 'ui-button-blue' );
 	return $f;
 };
@@ -1282,6 +1294,14 @@ eadtools.starters.push( function () {
 		$( link ).on( 'click', function ( e ) {
 			e.preventDefault();
 			eadtools.abrir( det );
+		} );
+		eadtools.botoesFaixa.forEach( function ( b ) {
+			if ( b.menu && ( !b.mostrar || b.mostrar( det, cand ) ) ) {
+				$( mw.util.addPortletLink( 'p-cactions', '#', b.menu.rotulo, b.menu.id, b.menu.dica ) ).on( 'click', function ( e ) {
+					e.preventDefault();
+					b.acao( det, cand );
+				} );
+			}
 		} );
 	}, function ( code, data ) {
 		eadtools.noteError( eadtools.errorText( code, data ) );

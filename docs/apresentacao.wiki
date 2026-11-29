@@ -1,5 +1,5 @@
-== EADtools: encerramento assistido de EAD, ELD, EPD, ETD e revalidações ==
-Olá a todos. Apresento o '''[[Usuário:Hyperxzy/EADtools|EADtools]]''' (versão {{VERSÃO-EADTOOLS}}), um script de usuário para ajudar quem encerra candidaturas de conteúdo destacado e revalidações.
+== EADtools: avaliação e encerramento assistidos de EAD, ELD, EPD, ETD e revalidações ==
+Olá a todos. Apresento o '''[[Usuário:Hyperxzy/EADtools|EADtools]]''' (versão {{VERSÃO-EADTOOLS}}), um script de usuário para ajudar quem avalia e quem encerra candidaturas de conteúdo destacado e revalidações.
 
 '''Por que mais um script?''' Encerrar uma candidatura aprovada pede uma dúzia de edições em páginas diferentes (a candidatura, o artigo, a discussão, a lista, o repertório, o aleatório, a NovoCD, a listagem, a lista de espera, o arquivo, o Wikidata…), cada uma com o seu formato. O [[Usuário:VítoR Valente/AEC|Assistente de Encerramento de Candidaturas]] já automatiza boa parte disso, e foi a referência de como os encerramentos estão sendo feitos. O EADtools é uma ferramenta independente, escrita com outro foco: '''ver cada edição antes de gravar''' e '''não perder edições de outras pessoas'''.
 
@@ -10,6 +10,10 @@ Olá a todos. Apresento o '''[[Usuário:Hyperxzy/EADtools|EADtools]]''' (versão
 * Inclui a página no repertório temático (na seção e no subtítulo escolhidos, em ordem alfabética), cria a página anual da listagem quando ela ainda não existe e já traz o resumo de apresentação a partir da introdução.
 * Trata revalidações de várias páginas de uma vez.
 * Grava uma página por vez, relendo a versão atual (com detecção de conflito); se a página da candidatura não puder ser gravada, nada mais é feito. No fim, lista as tarefas que continuam manuais, como o tempo de permanência na página principal.
+
+'''Para quem avalia'''
+* O botão '''Avaliar…''' grava a sua avaliação (apoio para destaque, apoio para bom, não apoio ou só comentário) no fim dos comentários, com a assinatura, e confere se você pode avaliar. Se você mudou de ideia, risca a avaliação anterior como pedem as instruções.
+* A '''Checklist…''' passa por todos os itens de [[WP:OQAD]], com indícios tirados do artigo, e diz quais não foram cumpridos. Daí, a checklist de [[WP:OQAB]] já vem preenchida com o que as suas respostas garantem (por exemplo, OQAD 1 → OQAB 1, OQAD 4 → OQAB 2, OQAD 7 → OQAB 3), e o resultado pode ir direto para o comentário.
 
 '''O que ele não faz''': decidir o resultado. Quem encerra lê a discussão, determina o consenso e confirma.
 

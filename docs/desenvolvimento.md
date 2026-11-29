@@ -13,6 +13,8 @@ Como o repositório está organizado e como gerar, testar e publicar o EADtools.
 | `src/EADtools-analise.js` | Funções puras: datas, predefinições e parâmetros, leitura da candidatura (prazo, votos, participantes) e todas as transformações de wikitexto |
 | `src/EADtools-passos.js` | As etapas de cada encerramento (`eadtools.passos.planejar`), sem acesso à API |
 | `src/EADtools-encerrar.js` | Detecção da candidatura, faixa, diálogo, verificações, prévia, execução e preferências |
+| `src/EADtools-criterios.js` | Critérios de WP:OQAD e WP:OQAB, conversão entre eles e a lógica pura da checklist (resultado, comentário, indícios) |
+| `src/EADtools-avaliar.js` | Diálogo de avaliação (apoio, apoio para bom, não apoio, comentário) e diálogo da checklist |
 | `src/EADtools.css` | Faixa, layout dos diálogos e modo escuro |
 | `ferramentas/` | Scripts em Node: verificar, gerar os arquivos da wiki, gerar o pacote de console, publicar na wiki e carregar no console a partir de um servidor local |
 | `tests/` | Testes em jsdom com API simulada; `tests/fixtures/` tem páginas reais (antes e depois de encerramentos de novembro de 2026) |
@@ -127,7 +129,7 @@ O carregador só age nas páginas do domínio Wikipédia que começam por `Escol
 2. Acrescente a definição em `MediaWiki:Gadgets-definition`, **nesta ordem**:
 
    ```
-   * EADtools[ResourceLoader|dependencies=jquery.ui,mediawiki.api,mediawiki.ForeignApi,mediawiki.util,mediawiki.user,mediawiki.storage,mediawiki.notification|namespaces=4]|EADtools-mensagens.js|EADtools-core.js|EADtools-processos.js|EADtools-analise.js|EADtools-passos.js|EADtools-encerrar.js|EADtools.css
+   * EADtools[ResourceLoader|dependencies=jquery.ui,mediawiki.api,mediawiki.ForeignApi,mediawiki.util,mediawiki.user,mediawiki.storage,mediawiki.notification|namespaces=4]|EADtools-mensagens.js|EADtools-core.js|EADtools-processos.js|EADtools-analise.js|EADtools-passos.js|EADtools-encerrar.js|EADtools-criterios.js|EADtools-avaliar.js|EADtools.css
    ```
 
 3. Crie `MediaWiki:Gadget-EADtools` com a descrição exibida nas preferências.

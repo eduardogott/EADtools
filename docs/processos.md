@@ -13,6 +13,7 @@ Fontes: [WP:EAD/Instruções](https://pt.wikipedia.org/wiki/Wikipédia:Escolha_d
 | Ao menos 2 avaliações favoráveis para aprovar | EAD | Contagem de `{{Apoio}}` e `{{Apoio\|Apoio para bom}}` válidos |
 | Quórum de 3 participantes, sem o proponente | Revalidação | Assinaturas distintas na seção de comentários |
 | Quem avalia é autoconfirmado estendido e não acrescentou mais de um terço do conteúdo até um mês antes do início | EAD | Direito `extendedconfirmed` (grupos atuais) e estimativa pelas diferenças de tamanho das versões |
+| Quem avalia tem mais de 300 edições no domínio principal e a primeira edição há mais de 90 dias, antes do início | ELD | Na avaliação, pelo total de edições e pela data de registro (aproximação) |
 | Quem encerra é autorrevisor, já candidatou um verbete aprovado, não é o proponente, não participou e não contribuiu significativamente | EAD (as demais pedem autorrevisor) | Direito `autopatrol`; busca nas categorias de candidaturas aprovadas; assinaturas; versões da página |
 
 **Avaliações válidas:** as predefinições (`{{Apoio}}`, `{{Não apoio}}`, `{{Contra}}`, `{{Manter}}`, `{{Remover}}`, `{{Mudar}}`) e as versões substituídas (a imagem *Symbol … vote.svg* com o texto em negrito). Não contam as riscadas (`<s>`, `<strike>`, `<del>`, inclusive a forma recomendada "`{{subst:Apoio}} <s>comentário</s>`"); de cada pessoa, conta a última. A conclusão é de quem encerra: os números são um apoio, não uma decisão.
@@ -87,3 +88,36 @@ O EADtools foi escrito do zero, mas o AEC é como boa parte dos encerramentos é
 - O EADtools não reorganiza a lista de espera para evitar temas seguidos nem pede o ajuste do tempo na página principal: as duas coisas ficam como tarefas manuais.
 - Nas listas de candidaturas reprovadas o formato da linha variou ao longo do tempo; o EADtools usa o das entradas feitas à mão mais recentes de cada página.
 - Na `{{Predefinição:AD aleatório}}` e equivalentes, o `{{Rand|N}}` sorteia de 0 a N−1; como a comunidade mantém N igual ao maior número, a entrada mais nova só entra no sorteio depois da próxima. O EADtools segue essa convenção.
+
+## Avaliação e checklist
+
+O botão **Avaliar…** grava uma linha no fim da seção de comentários, depois do último comentário e antes de "Conclusão do consenso" (ou do comentário `<!-- INSIRA {{Resultado…/2}} … -->`), como parágrafo próprio:
+
+| Opção | Linha gravada | Resumo | Onde aparece |
+|---|---|---|---|
+| Apoiar para destaque | `{{Apoio}} comentário ~~~~` | `Avaliação: apoio` | EAD, ELD, EPD, ETD; não aparece quando a indicação é para bom |
+| Apoiar para bom | `{{Apoio\|Apoio para bom}} comentário ~~~~` (`Apoio para boa` nas listas) | `Avaliação: apoio para bom` | EAD, ELD, ETD |
+| Não apoiar | `{{Não apoio}} comentário ~~~~` | `Avaliação: não apoio` | EAD, ELD, EPD, ETD |
+| Manter / Mudar para bom / Remover | `{{Manter}}`, `{{Mudar\|Mudar para bom}}`, `{{Remover}}` | `Avaliação: manter`… | Revalidação ("mudar" só para destacados) |
+| Só comentar | `{{Comentário}} comentário ~~~~` | `Avaliação: comentário` | todos |
+
+As predefinições ficam sem `subst:`, para o Módulo:ECD contar as avaliações na lista de candidaturas. Quem já avaliou pode riscar a avaliação anterior na mesma edição: `{{Apoio}} comentário` vira `{{subst:Apoio}} <s>comentário</s>`, como pedem as instruções; o resumo termina em "(a anterior foi riscada)".
+
+A **checklist** segue a numeração de [WP:OQAD](https://pt.wikipedia.org/wiki/Wikipédia:O_que_é_um_artigo_em_destaque%3F) (critérios 1 a 9; o 9 só nas recandidaturas) e de [WP:OQAB](https://pt.wikipedia.org/wiki/Wikipédia:O_que_é_um_artigo_bom%3F) (1 a 8), conferidas em novembro de 2026. A correspondência de destaque para bom vem da [comparação de critérios](https://pt.wikipedia.org/wiki/Wikipédia:Comparação_de_critérios_entre_artigos_destacados_e_bons):
+
+| OQAB | Garantido por (OQAD) |
+|---|---|
+| 1 Redação | 1.1, 1.1.2, 1.2, 1.3 |
+| 2 Abrangência | 4.1 |
+| 3 Credibilidade | 7.1 a 7.7 |
+| 4 Imparcialidade | 1.1, 1.3 |
+| 5 Estabilidade | 2.1 |
+| 6.1 Introdução | 1.2, 8.1 |
+| 6.2 Seções | 8.1 |
+| 6.3 Sumário | 8.1, 8.2 |
+| 6.4 Referências formatadas | 5.1, 7.2, 7.6, 7.7 |
+| 7 Ilustração | 3, 3.4 |
+| 8 Tamanho | 4.1, 4.1 (tamanho) |
+
+Um item de OQAB vem como "cumpre" quando todos os itens de OQAD da linha estão cumpridos ou não se aplicam (e ao menos um cumprido). Um item de OQAD não cumprido não reprova o de OQAB: ele fica para avaliar, com o motivo ao lado.
+

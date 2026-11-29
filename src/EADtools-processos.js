@@ -366,6 +366,42 @@ eadtools.processos = {
 	}
 };
 
+/* ------------------------------------------------------------------ *
+ * Avaliação das candidaturas: opções, predefinições (sem subst, para o
+ * Módulo:ECD contar) e regras de quem pode avaliar
+ * ------------------------------------------------------------------ */
+eadtools.avaliacoes = {
+	opcoes: {
+		apoio: { codigo: '{{Apoio}}', resumo: 'apoio' },
+		bom: { codigo: '{{Apoio|Apoio para bom}}', codigoLista: '{{Apoio|Apoio para boa}}', resumo: 'apoio para bom', resumoLista: 'apoio para boa' },
+		contra: { codigo: '{{Não apoio}}', resumo: 'não apoio' },
+		manter: { codigo: '{{Manter}}', resumo: 'manter' },
+		mudar: { codigo: '{{Mudar|Mudar para bom}}', resumo: 'mudar para bom' },
+		remover: { codigo: '{{Remover}}', resumo: 'remover' },
+		comentario: { codigo: '{{Comentário}}', resumo: 'comentário' }
+	},
+	// Opções de cada processo, na ordem do diálogo
+	porProcesso: {
+		EAD: [ 'apoio', 'bom', 'contra', 'comentario' ],
+		ELD: [ 'apoio', 'bom', 'contra', 'comentario' ],
+		EPD: [ 'apoio', 'contra', 'comentario' ],
+		ETD: [ 'apoio', 'bom', 'contra', 'comentario' ],
+		RAD: [ 'manter', 'mudar', 'remover', 'comentario' ]
+	},
+	// Quem pode avaliar (WP:EAD: autoconfirmado estendido; WP:ELD: mais de 300 edições no
+	// domínio principal e primeira edição há mais de 90 dias antes do início)
+	regras: {
+		EAD: { direito: 'extendedconfirmed', terco: true },
+		ELD: { edicoes: 300, dias: 90 }
+	},
+	// Linha gravada: $codigo, $comentario e a assinatura
+	linha: '$codigo $comentario ~~~~',
+	resumo: 'Avaliação: $1',
+	resumoRisco: 'Avaliação: $1 (a anterior foi riscada)',
+	// Lista de critérios da checklist por processo (só artigos, por enquanto)
+	checklist: { EAD: true }
+};
+
 /** Ordem de detecção pelo prefixo da página */
 eadtools.ordemProcessos = [ 'EAD', 'ELD', 'EPD', 'ETD', 'RAD' ];
 

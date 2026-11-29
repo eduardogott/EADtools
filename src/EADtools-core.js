@@ -9,7 +9,8 @@
  * o acesso à API (leitura em lote, edição com detecção de conflito, modo de
  * simulação), as preferências e os componentes de interface. A análise das
  * páginas fica em EADtools-analise.js; as etapas de cada encerramento, em
- * EADtools-passos.js; o diálogo, em EADtools-encerrar.js.
+ * EADtools-passos.js; o diálogo, em EADtools-encerrar.js; a avaliação e a checklist,
+ * em EADtools-criterios.js e EADtools-avaliar.js.
  *
  * Interface: somente o módulo nativo "jquery.ui" do MediaWiki (jQuery UI
  * 1.9.2: dialog, button, progressbar), controles nativos do HTML e classes
@@ -17,7 +18,7 @@
  * como no Ronda. Não usar APIs do jQuery UI 1.10+.
  *
  * Definição do gadget (MediaWiki:Gadgets-definition), nesta ordem:
- * * EADtools[ResourceLoader|dependencies=jquery.ui,mediawiki.api,mediawiki.ForeignApi,mediawiki.util,mediawiki.user,mediawiki.storage,mediawiki.notification]|EADtools-mensagens.js|EADtools-core.js|EADtools-processos.js|EADtools-analise.js|EADtools-passos.js|EADtools-encerrar.js|EADtools.css
+ * * EADtools[ResourceLoader|dependencies=jquery.ui,mediawiki.api,mediawiki.ForeignApi,mediawiki.util,mediawiki.user,mediawiki.storage,mediawiki.notification]|EADtools-mensagens.js|EADtools-core.js|EADtools-processos.js|EADtools-analise.js|EADtools-passos.js|EADtools-encerrar.js|EADtools-criterios.js|EADtools-avaliar.js|EADtools.css
  */
 /* global mw, $ */
 ( function () {
@@ -26,7 +27,7 @@
 var uid = 0,
 	api = new mw.Api( { parameters: { formatversion: 2 } } ),
 	eadtools = window.eadtools = {
-		version: '0.1.0',
+		version: '0.2.0',
 		api: api,
 		config: {
 			// Acrescentado ao fim de todo resumo de edição. Fixo: não vem das preferências.
@@ -260,7 +261,9 @@ eadtools.edit = function ( title, transform, novaTentativa ) {
 			text: r.text,
 			summary: r.summary,
 			nocreate: true,
-			minor: false
+			minor: false,
+			// A avaliação pode pedir para vigiar a candidatura
+			watchlist: r.watchlist || undefined
 		} );
 	} ).then( function ( res ) {
 		res = res || {};
@@ -565,9 +568,9 @@ eadtools.noteError = function ( text ) {
  * Atualize junto com eadtools.version.
  */
 eadtools.news = [
-	'Primeira versão: encerra EAD, ELD, EPD, ETD e revalidações com prévia de cada edição',
-	'Confere prazo, último comentário, avaliações e os critérios de quem encerra',
-	'Atualiza listas, listagens, aleatórios, NovoCD, arquivos e o emblema no Wikidata'
+	'Novo botão "Avaliar…": apoio para destaque, apoio para bom, não apoio ou comentário, com a assinatura no lugar certo',
+	'Nova checklist dos critérios de WP:OQAD e WP:OQAB, que passa as respostas de destaque para bom',
+	'Quem muda de avaliação pode riscar a anterior como pedem as instruções'
 ];
 
 /* ------------------------------------------------------------------ *

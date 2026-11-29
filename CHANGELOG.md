@@ -3,6 +3,17 @@
 O número da versão fica em `eadtools.version` (em `src/EADtools-core.js`) e no `package.json`, e aparece nas preferências e no console.
 Esquema: `0.MENOR.CORREÇÃO` até a versão 1.0, que será a primeira oferecida como gadget. Veja como subir a versão em [docs/desenvolvimento.md](docs/desenvolvimento.md#versões).
 
+## 0.2.0 — 29/11/2026
+Avaliação das candidaturas e checklist dos critérios.
+- **Avaliar…** (na faixa da candidatura e no menu de ações), em toda candidatura aberta: **Apoiar para destaque** (só quando a indicação não é para bom), **Apoiar para bom** e **Não apoiar**; nas revalidações, **Manter**, **Mudar para bom** (só para destacados) e **Remover**; e **Só comentar**. Campo de comentário em wikitexto; a linha gravada é `{{Apoio}} comentário ~~~~` (ou `{{Apoio|Apoio para bom}}`, `{{Não apoio}}`, `{{Comentário}}`; nas listas, `{{Apoio|Apoio para boa}}`), no fim da seção de comentários, antes da conclusão do consenso. As predefinições ficam sem `subst:`, para o Módulo:ECD contar.
+- **Quem avalia**: na EAD, confere o autoconfirmado estendido e estima a parcela do conteúdo do artigo acrescentada até um mês antes do início (acima de um terço, a avaliação não conta); na ELD, as edições e a idade da conta (aproximação). Quem não cumpre um requisito ainda pode comentar. Avisa quando quem avalia é o proponente.
+- **Mudança de avaliação**: quem já avaliou vê a avaliação anterior e pode riscá-la como pedem as instruções (`{{subst:…}}` e `<s>…</s>`); de cada pessoa, conta a última.
+- Prévia (diff) da avaliação antes de publicar, opção de vigiar a candidatura e modo de simulação.
+- **Checklist…** (nas candidaturas de artigos): todos os itens de [WP:OQAD](https://pt.wikipedia.org/wiki/WP:OQAD) (critérios 1 a 8 e, nas recandidaturas, o 9), com "cumpre", "não cumpre" e, nos itens condicionais, "não se aplica"; recomendações à parte; uma observação por critério. Indícios automáticos tirados do artigo: tamanho do wikitexto (limite de 190 kB), imagens, infocaixa, seção de curiosidades, referências repetidas, mistura de Harvnb/Sfn e `<ref>`, ligações vermelhas na introdução e edições revertidas nos últimos 30 dias.
+- **Resultado da checklist**: os itens que faltam responder, os não cumpridos (ou que todos foram cumpridos) e as recomendações não seguidas. Sem o destaque, a opção **Fazer a checklist de artigo bom**, que já vem com os itens de [WP:OQAB](https://pt.wikipedia.org/wiki/WP:OQAB) garantidos pelas respostas de OQAD (AD 1 → AB 1 e 4, AD 2 → AB 5, AD 3 → AB 7, AD 4 → AB 2 e 8, AD 5 e 8 → AB 6, AD 7 → AB 3) e mostra quais itens de OQAD não cumpridos pedem avaliar o de AB. Quando a indicação é para bom, a checklist abre direto em OQAB.
+- **Usar na avaliação**: leva o resultado da checklist (itens não cumpridos e observações) para o comentário, com a avaliação sugerida já marcada.
+- O progresso da checklist fica salvo no navegador por 30 dias, por candidatura.
+
 ## 0.1.0 — 28/11/2026
 Primeira versão.
 - **Encerramento assistido** das candidaturas da **Escolha do artigo em destaque** (artigo destacado, artigo bom, reprovada e interrompida), da **Escolha da lista em destaque** (lista destacada, lista boa), da **Escolha do portal em destaque**, da **Escolha do tópico em destaque** (tópico destacado e bom) e das **Revalidações** (mantido, rebaixado a bom, removido), inclusive as revalidações de várias páginas de uma vez.
