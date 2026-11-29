@@ -117,3 +117,28 @@ test( 'Erros de rede: mensagem legível, com o caso do limite de pedidos', () =>
 	assert.match( eadtools.errorText( 'http', { xhr: { status: 503 } } ), /HTTP 503/ );
 	assert.strictEqual( eadtools.errorText( 'editconflict', { error: { code: 'editconflict', info: 'Conflito' } } ), 'Conflito (editconflict)' );
 } );
+
+test( 'Gravação recusada por excesso de pedidos (429): uma nova tentativa, depois grava', async () => {
+	let recusas = 1;
+	const amb = criar( {
+		paginas: { X: 'texto' },
+		onPost: () => ( recusas-- > 0 ? { error: { code: 'http' } } : undefined )
+	} );
+	const e = amb.eadtools;
+	const original = e.wait;
+
+	e.wait = () => amb.$.Deferred().resolve().promise();
+	// O mock recusa com 'http' + xhr 429, como o mw.Api
+	amb.window.mw.Api.prototype.postWithToken = ( ( post ) => function ( t, p ) {
+		if ( recusas-- > 0 ) {
+			return amb.$.Deferred().reject( 'http', { xhr: { status: 429 } } ).promise();
+		}
+		return post.call( this, t, p );
+	} )( amb.window.mw.Api.prototype.postWithToken );
+	recusas = 1;
+	const r = await e.edit( 'X', () => ( { text: 'novo', summary: 's' } ) );
+
+	e.wait = original;
+	assert.strictEqual( r.nochange, false );
+	assert.strictEqual( amb.texto( 'X' ), 'novo' );
+} );

@@ -189,7 +189,7 @@ eadtools.getComNovaTentativa = function ( params ) {
 	} );
 };
 
-eadtools.edit = function ( title, transform ) {
+eadtools.edit = function ( title, transform, novaTentativa ) {
 	var NOCHANGE = 'eadtools-sem-alteracao';
 
 	return api.edit( title, function ( rev ) {
@@ -214,6 +214,11 @@ eadtools.edit = function ( title, transform ) {
 	}, function ( code, data ) {
 		if ( code === NOCHANGE ) {
 			return $.Deferred().resolve( { nochange: true, newrevid: null, oldrevid: null } ).promise();
+		}
+		if ( code === 'http' && data && data.xhr && data.xhr.status === 429 && !novaTentativa ) {
+			return eadtools.wait( 5000 ).then( function () {
+				return eadtools.edit( title, transform, true );
+			} );
 		}
 		return $.Deferred().reject( code, data ).promise();
 	} );
@@ -306,6 +311,7 @@ eadtools.ui.dialog = function ( opts ) {
 		narrow = $( window ).width() < width + 32;
 
 	$dlg.dialog( {
+		height: opts.altura ? Math.round( $( window ).height() * opts.altura ) : 'auto',
 		title: opts.title,
 		dialogClass: 'eadtools-dialog' + ( narrow ? ' eadtools-dialog-narrow' : '' ),
 		modal: true,

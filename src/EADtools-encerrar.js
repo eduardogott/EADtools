@@ -1036,7 +1036,7 @@ eadtools.simular = function ( passos, ctx ) {
 
 eadtools.previa = function ( passos, ctx ) {
 	var $c = $( '<div class="eadtools-previa"></div>' ).append( $( '<p></p>' ).text( msg( 'dlg-carregando' ) ) ),
-		$dlg = eadtools.ui.dialog( { title: msg( 'previa-titulo' ), content: $c, width: 1000 } );
+		$dlg = eadtools.ui.dialog( { title: msg( 'previa-titulo' ), content: $c, width: 1000, altura: 0.85 } );
 
 	mw.loader.using( 'mediawiki.diff.styles' ).always( function () {
 		eadtools.simular( passos, ctx ).then( function ( res ) {
