@@ -109,6 +109,7 @@ window.eadtoolsMessages = {
 	'ver-contribuicoes-nenhuma': 'não tem contribuições na página',
 	'ver-contribuicoes-algumas': 'tem $1 edição(ões) na página, com cerca de $2% do conteúdo (avalie se são significativas)',
 	'ver-contribuicoes-nao-aplica': 'contribuições na página: confira manualmente',
+	'ver-contribuicoes-contadas': 'tem $1 edição(ões) na página (avalie se são significativas)',
 	'ver-parcial': '(histórico lido em parte)',
 	'ver-sem-sessao': 'sem sessão iniciada: não há o que conferir',
 
@@ -308,7 +309,7 @@ var uid = 0,
 			// Pausa entre edições, em milissegundos (para não sobrecarregar a wiki)
 			pausa: 400,
 			// Limite de versões lidas para conferir as contribuições ao artigo
-			maxVersoes: 5000,
+			maxVersoes: 2000,
 			docPage: 'Usuário:Hyperxzy/EADtools',
 			reportPage: 'Usuário Discussão:Hyperxzy/EADtools',
 			github: 'https://github.com/eduardogott/EADtools'
@@ -446,7 +447,7 @@ eadtools.read = function ( titles ) {
 
 	return batches.reduce( function ( prev, batch ) {
 		return prev.then( function () {
-			return api.get( {
+			return eadtools.getComNovaTentativa( {
 				action: 'query',
 				prop: 'revisions|pageprops|info',
 				titles: batch.join( '|' ),
@@ -487,6 +488,21 @@ eadtools.read = function ( titles ) {
 			}
 		} );
 		return result;
+	} );
+};
+
+/**
+ * GET na API com uma nova tentativa, 5 segundos depois, se a wiki recusar por
+ * excesso de pedidos (HTTP 429).
+ */
+eadtools.getComNovaTentativa = function ( params ) {
+	return api.get( params ).then( null, function ( code, data ) {
+		if ( code === 'http' && data && data.xhr && data.xhr.status === 429 ) {
+			return eadtools.wait( 5000 ).then( function () {
+				return api.get( params );
+			} );
+		}
+		return $.Deferred().reject( code, data ).promise();
 	} );
 };
 
@@ -4677,7 +4693,7 @@ eadtools.versoes = function ( titulo ) {
 		d = $.Deferred();
 
 	( function pedir( cont ) {
-		eadtools.api.get( $.extend( {
+		eadtools.getComNovaTentativa( $.extend( {
 			action: 'query',
 			prop: 'revisions',
 			titles: titulo,
@@ -4690,7 +4706,10 @@ eadtools.versoes = function ( titulo ) {
 
 			todas = todas.concat( ( p && p.revisions ) || [] );
 			if ( r && r.continue && todas.length < eadtools.config.maxVersoes ) {
-				pedir( r.continue );
+				// Uma pausa curta entre as páginas do histórico, para não sobrecarregar a API
+				eadtools.wait( 250 ).then( function () {
+					pedir( r.continue );
+				} );
 			} else {
 				todas.parcial = !!( r && r.continue );
 				d.resolve( todas );
@@ -5070,6 +5089,16 @@ function tabelaAvaliadores( dados, $alvo, itemEncerrador ) {
 		} );
 		if ( !usuario ) {
 			itemEncerrador( 'contribuicoes', msg( 'ver-sem-sessao' ), 'talvez' );
+		} else if ( !eu && versoes.parcial ) {
+			// Histórico lido em parte: as edições de quem encerra são contadas direto (rvuser)
+			eadtools.getComNovaTentativa( { action: 'query', prop: 'revisions', titles: a.titulo, rvuser: usuario, rvprop: 'ids', rvlimit: 'max', formatversion: 2 } ).then( function ( r ) {
+				var pg = r && r.query && r.query.pages && r.query.pages[ 0 ],
+					n = ( ( pg && pg.revisions ) || [] ).length;
+
+				itemEncerrador( 'contribuicoes', n ? msg( 'ver-contribuicoes-contadas', n ) : msg( 'ver-contribuicoes-nenhuma' ), n ? 'aviso' : 'ok' );
+			}, function () {
+				itemEncerrador( 'contribuicoes', msg( 'ver-contribuicoes-nao-aplica' ), 'talvez' );
+			} );
 		} else if ( !eu ) {
 			itemEncerrador( 'contribuicoes', msg( 'ver-contribuicoes-nenhuma' ) + ( versoes.parcial ? ' ' + msg( 'ver-parcial' ) : '' ), 'ok' );
 		} else {

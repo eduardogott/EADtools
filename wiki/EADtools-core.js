@@ -27,7 +27,7 @@ var uid = 0,
 			wikidata: true,
 			wikidataApi: 'https://www.wikidata.org/w/api.php',
 			pausa: 400,
-			maxVersoes: 5000,
+			maxVersoes: 2000,
 			docPage: 'Usuário:Hyperxzy/EADtools',
 			reportPage: 'Usuário Discussão:Hyperxzy/EADtools',
 			github: 'https://github.com/eduardogott/EADtools'
@@ -134,7 +134,7 @@ eadtools.read = function ( titles ) {
 
 	return batches.reduce( function ( prev, batch ) {
 		return prev.then( function () {
-			return api.get( {
+			return eadtools.getComNovaTentativa( {
 				action: 'query',
 				prop: 'revisions|pageprops|info',
 				titles: batch.join( '|' ),
@@ -175,6 +175,17 @@ eadtools.read = function ( titles ) {
 			}
 		} );
 		return result;
+	} );
+};
+
+eadtools.getComNovaTentativa = function ( params ) {
+	return api.get( params ).then( null, function ( code, data ) {
+		if ( code === 'http' && data && data.xhr && data.xhr.status === 429 ) {
+			return eadtools.wait( 5000 ).then( function () {
+				return api.get( params );
+			} );
+		}
+		return $.Deferred().reject( code, data ).promise();
 	} );
 };
 

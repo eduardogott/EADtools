@@ -148,7 +148,7 @@ eadtools.versoes = function ( titulo ) {
 		d = $.Deferred();
 
 	( function pedir( cont ) {
-		eadtools.api.get( $.extend( {
+		eadtools.getComNovaTentativa( $.extend( {
 			action: 'query',
 			prop: 'revisions',
 			titles: titulo,
@@ -161,7 +161,9 @@ eadtools.versoes = function ( titulo ) {
 
 			todas = todas.concat( ( p && p.revisions ) || [] );
 			if ( r && r.continue && todas.length < eadtools.config.maxVersoes ) {
-				pedir( r.continue );
+				eadtools.wait( 250 ).then( function () {
+					pedir( r.continue );
+				} );
 			} else {
 				todas.parcial = !!( r && r.continue );
 				d.resolve( todas );
@@ -517,6 +519,15 @@ function tabelaAvaliadores( dados, $alvo, itemEncerrador ) {
 		} );
 		if ( !usuario ) {
 			itemEncerrador( 'contribuicoes', msg( 'ver-sem-sessao' ), 'talvez' );
+		} else if ( !eu && versoes.parcial ) {
+			eadtools.getComNovaTentativa( { action: 'query', prop: 'revisions', titles: a.titulo, rvuser: usuario, rvprop: 'ids', rvlimit: 'max', formatversion: 2 } ).then( function ( r ) {
+				var pg = r && r.query && r.query.pages && r.query.pages[ 0 ],
+					n = ( ( pg && pg.revisions ) || [] ).length;
+
+				itemEncerrador( 'contribuicoes', n ? msg( 'ver-contribuicoes-contadas', n ) : msg( 'ver-contribuicoes-nenhuma' ), n ? 'aviso' : 'ok' );
+			}, function () {
+				itemEncerrador( 'contribuicoes', msg( 'ver-contribuicoes-nao-aplica' ), 'talvez' );
+			} );
 		} else if ( !eu ) {
 			itemEncerrador( 'contribuicoes', msg( 'ver-contribuicoes-nenhuma' ) + ( versoes.parcial ? ' ' + msg( 'ver-parcial' ) : '' ), 'ok' );
 		} else {

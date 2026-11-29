@@ -61,7 +61,7 @@ window.eadtoolsConfig = {
 	wikidata: true,         // marcar por padrão a etapa do emblema no Wikidata
 	watchlist: 'nochange',  // 'preferences', 'watch', 'nochange' ou 'unwatch'
 	pausa: 400,             // milissegundos entre as edições
-	maxVersoes: 5000,       // versões lidas para conferir as contribuições
+	maxVersoes: 2000,       // versões lidas para conferir as contribuições (o resto é marcado como parcial)
 	messages: { 'faixa-encerrar': 'Fechar…' }  // trocar textos da interface
 };
 ```
@@ -95,6 +95,7 @@ Para mudar o formato de uma lista, altere o catálogo e acrescente um teste com 
 | Função | Uso |
 |---|---|
 | `eadtools.read( títulos )` | Lê várias páginas (texto, versão, `pageprops`), em lotes de 50 |
+| `eadtools.getComNovaTentativa( params )` | GET com uma nova tentativa depois de 5 s se a wiki responder 429 |
 | `eadtools.edit( título, transform )` | Edita com `mw.Api#edit`; `transform( texto )` → `{ text, summary }` ou `null` |
 | `eadtools.create( título, texto, resumo )` | Cria com `createonly` |
 | `eadtools.post( params )` | POST com token, sufixo do resumo, etiqueta, vigilância e `assert=user` |

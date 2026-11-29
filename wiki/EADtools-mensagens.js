@@ -86,6 +86,7 @@ window.eadtoolsMessages = {
 	'ver-contribuicoes-nenhuma': 'não tem contribuições na página',
 	'ver-contribuicoes-algumas': 'tem $1 edição(ões) na página, com cerca de $2% do conteúdo (avalie se são significativas)',
 	'ver-contribuicoes-nao-aplica': 'contribuições na página: confira manualmente',
+	'ver-contribuicoes-contadas': 'tem $1 edição(ões) na página (avalie se são significativas)',
 	'ver-parcial': '(histórico lido em parte)',
 	'ver-sem-sessao': 'sem sessão iniciada: não há o que conferir',
 

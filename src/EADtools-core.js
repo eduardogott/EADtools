@@ -43,7 +43,7 @@ var uid = 0,
 			// Pausa entre edições, em milissegundos (para não sobrecarregar a wiki)
 			pausa: 400,
 			// Limite de versões lidas para conferir as contribuições ao artigo
-			maxVersoes: 5000,
+			maxVersoes: 2000,
 			docPage: 'Usuário:Hyperxzy/EADtools',
 			reportPage: 'Usuário Discussão:Hyperxzy/EADtools',
 			github: 'https://github.com/eduardogott/EADtools'
@@ -181,7 +181,7 @@ eadtools.read = function ( titles ) {
 
 	return batches.reduce( function ( prev, batch ) {
 		return prev.then( function () {
-			return api.get( {
+			return eadtools.getComNovaTentativa( {
 				action: 'query',
 				prop: 'revisions|pageprops|info',
 				titles: batch.join( '|' ),
@@ -222,6 +222,21 @@ eadtools.read = function ( titles ) {
 			}
 		} );
 		return result;
+	} );
+};
+
+/**
+ * GET na API com uma nova tentativa, 5 segundos depois, se a wiki recusar por
+ * excesso de pedidos (HTTP 429).
+ */
+eadtools.getComNovaTentativa = function ( params ) {
+	return api.get( params ).then( null, function ( code, data ) {
+		if ( code === 'http' && data && data.xhr && data.xhr.status === 429 ) {
+			return eadtools.wait( 5000 ).then( function () {
+				return api.get( params );
+			} );
+		}
+		return $.Deferred().reject( code, data ).promise();
 	} );
 };
 
