@@ -1,0 +1,90 @@
+Esta página lista o que o [[Usuário:Hyperxzy/EADtools|EADtools]] faz em cada encerramento (versão {{VERSÃO-EADTOOLS}}). Todas as etapas aparecem no diálogo com uma caixa de seleção e podem ser conferidas antes, em "Revisar alterações". As regras vêm das instruções de cada processo: [[Wikipédia:Escolha do artigo em destaque/Instruções|EAD]], [[Wikipédia:Escolha da lista em destaque/Instruções|ELD]], [[Wikipédia:Escolha do portal em destaque/Instruções|EPD]], [[Wikipédia:Escolha do tópico em destaque/Instruções|ETD]] e [[Wikipédia:Revalidação/Instruções|Revalidação]].
+
+<small>Página gerada a partir do [https://github.com/eduardogott/EADtools/blob/main/docs/etapas.wiki repositório]; edições feitas aqui são substituídas na próxima atualização.</small>
+
+== Antes de encerrar ==
+{| class="wikitable"
+! Regra !! Onde vale !! O que o EADtools mostra
+|-
+| Prazo mínimo (40 dias no EAD, 30 nos demais) || todos || A data da página. Antes do prazo, só a interrupção fica disponível
+|-
+| Sem comentários novos há 15 dias para o encerramento inconclusivo || EAD || A data da última assinatura
+|-
+| Ao menos 2 avaliações favoráveis para aprovar || EAD || A contagem de <code><nowiki>{{Apoio}}</nowiki></code> e <code><nowiki>{{Apoio|Apoio para bom}}</nowiki></code> válidos
+|-
+| Quórum de 3 participantes, sem o proponente || Revalidação || As pessoas que assinaram na discussão
+|-
+| Quem avalia: autoconfirmado estendido, sem ter acrescentado mais de um terço do conteúdo até um mês antes do início || EAD || O grupo atual e uma estimativa pelas versões
+|-
+| Quem encerra: autorrevisor, já candidatou um verbete aprovado, não é o proponente, não participou, sem contribuições significativas || EAD (nas demais, autorrevisor) || Cada critério com ✓, ⚠ ou ✗
+|}
+Avaliações riscadas (<code><nowiki><s>…</s></nowiki></code>) não contam, e de cada pessoa conta a última.
+
+== Promoção (destacado ou bom) ==
+{| class="wikitable"
+! Página !! O que muda
+|-
+| Candidatura || <code><nowiki>{{EAD não concluída}}</nowiki></code> vira <code><nowiki>{{Resultado EAD|data=…|tipo=1}}</nowiki></code> (<code>tipo=2</code> para bom; <code>Resultado ELD</code>, <code>Resultado EPD</code>, <code>Resultado ETD</code>); a conclusão assinada em "Conclusão do consenso"; <code><nowiki>{{Resultado EAD/2}}</nowiki></code> no fim
+|-
+| Página avaliada || Sai a marca de candidatura (e <code><nowiki>{{Artigo bom}}</nowiki></code>, se virou destacado); entra <code><nowiki>{{Artigo destacado}}</nowiki></code>, <code><nowiki>{{Artigo bom}}</nowiki></code>, <code><nowiki>{{Lista destacada}}</nowiki></code>, <code><nowiki>{{Lista boa}}</nowiki></code> ou <code><nowiki>{{Portal destacado}}</nowiki></code> no fim
+|-
+| Discussão || <code><nowiki>{{Destacado|data=…|oldid=…}}</nowiki></code> ou <code><nowiki>{{Bom|…}}</nowiki></code>; se já houver <code><nowiki>{{História do artigo}}</nowiki></code>, uma ação nova e o estatuto; se houver uma caixa <code><nowiki>{{Bom}}</nowiki></code> anterior, as duas viram uma <code><nowiki>{{História do artigo}}</nowiki></code>
+|-
+| Lista de candidaturas || Sai a linha da candidatura
+|-
+| Repertório temático (Artigos destacados/Conteúdo e equivalentes) || A página entra na seção e no subtítulo escolhidos, em ordem alfabética; na promoção de bom a destacado, sai do repertório dos bons
+|-
+| Aleatórios (AD, bom, lista destacada, lista boa, portal) || Entrada nova com o número seguinte e o <code><nowiki>{{Rand}}</nowiki></code> atualizado; na promoção de bom a destacado, sai do aleatório dos bons
+|-
+| [[Predefinição:NovoCD]] || No topo do bloco, tirando o excedente do fim
+|-
+| Listagem anual || Linha nova com a numeração seguida; no ano novo, a página do ano é criada. Na lista de espera dos destacados, a próxima semana livre (editável)
+|-
+| [[Predefinição:Em destaque/listagem]] || O número da lista de espera (artigos destacados)
+|-
+| Resumo de apresentação (…/arquivo/…) || Criado com a introdução resumida e a imagem; nos destacados, com os três anteriores da NovoCD
+|-
+| Listagem dos bons || Na promoção de bom a destacado, a coluna "Elevado ou rebaixado de destaque"
+|-
+| Wikidata || Emblema de artigo destacado (Q17437796), artigo bom (Q17437798), lista destacada (Q17506997), lista boa (Q51759403) ou portal destacado (Q17580674); os outros emblemas ficam
+|-
+| Tópicos || A página do tópico é criada com a caixa da proposta; a discussão dela recebe <code><nowiki>{{Destacado}}</nowiki></code> ou <code><nowiki>{{Bom}}</nowiki></code>; sai <code><nowiki>{{CTD}}</nowiki></code>/<code><nowiki>{{CTB}}</nowiki></code> das páginas do tópico
+|}
+'''Tarefas manuais''': tempo de permanência na página principal (diferença de numeração: menos de 15, pedir 7 dias; mais de 30 com 7 dias, pedir 5); dois temas seguidos na lista de espera; completar o resumo de apresentação, se for o caso; nos tópicos, <code>TDnome</code>/<code>TBnome</code> nas discussões das páginas.
+
+== Reprovação e interrupção ==
+{| class="wikitable"
+! Página !! Reprovada !! Interrompida
+|-
+| Candidatura || <code><nowiki>{{Resultado EAD|data=…}}</nowiki></code> (no EPD, <code>tipo=2</code>), conclusão e fecho || O mesmo, com <code><nowiki>{{Candidatura interrompida|motivo|~~~~}}</nowiki></code>; disponível a qualquer momento
+|-
+| Página avaliada || colspan="2" | Sai a marca de candidatura
+|-
+| Discussão || colspan="2" | <code><nowiki>{{História do artigo}}</nowiki></code> com o resultado <code>falhado</code> (estatuto ExEAD, ExEAB, ExELD ou ExELB, ou o que a página já tinha); nos portais, só sai a marca
+|-
+| Lista de candidaturas || colspan="2" | Sai a linha
+|-
+| Registro || Candidaturas reprovadas (do ano no EAD e na ELD) || Candidaturas interrompidas
+|}
+
+== Revalidação ==
+Vale para uma página ou para várias (<code><nowiki>{{Artigo|…}}</nowiki></code> antes do proponente).
+{| class="wikitable"
+! !! Mantido !! Rebaixado a bom !! Removido
+|-
+| Revalidação || <code><nowiki>{{Resultado RAD|…|tipo=1}}</nowiki></code> || <code>tipo=2</code> || <code>tipo=</code>
+|-
+| Página || Sai <code><nowiki>{{Revalidação de …}}</nowiki></code> || A predefinição de estatuto passa a ser a de bom || Sai a predefinição de estatuto
+|-
+| Discussão || colspan="3" | <code><nowiki>{{História do artigo}}</nowiki></code>: RAD (RLD nas listas) com mantido, rebaixado a bom ou removido, e o estatuto novo; nos portais, <code><nowiki>{{Ex-destacado}}</nowiki></code> na remoção
+|-
+| Repertório e aleatório || — || Saem dos destacados e entram nos bons || Saem
+|-
+| Ex-destacados || — || colspan="2" | Entra na lista de ex-destacados
+|-
+| Wikidata || — || Emblema de bom || Sem emblema
+|-
+| Listagem original || colspan="3" | Coluna "Revalidação": <code><nowiki>[[Wikipédia:Revalidação/…|Sim]]</nowiki></code> (com <code><nowiki>{{Ícone|REB}}</nowiki></code> quando o estatuto muda)
+|-
+| Arquivo || colspan="3" | [[Wikipédia:Revalidação/arquivo]]/ano, na seção do resultado (o ano novo entra no índice)
+|}

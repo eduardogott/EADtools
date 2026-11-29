@@ -1,0 +1,276 @@
+/* @target Usuário:Hyperxzy/Scripts/EADtools-loader.js */
+/* EADtools — estilo */
+/* Documentação: [[Usuário:Hyperxzy/EADtools]] */
+/* Código-fonte: https://github.com/eduardogott/EADtools */
+/* [[Usuário:Hyperxzy/Scripts/EADtools-loader.js]] */
+/* [[Usuário:Hyperxzy/Scripts/EADtools-mensagens.js]] */
+/* [[Usuário:Hyperxzy/Scripts/EADtools-core.js]] */
+/* [[Usuário:Hyperxzy/Scripts/EADtools-processos.js]] */
+/* [[Usuário:Hyperxzy/Scripts/EADtools-analise.js]] */
+/* [[Usuário:Hyperxzy/Scripts/EADtools-passos.js]] */
+/* [[Usuário:Hyperxzy/Scripts/EADtools-encerrar.js]] */
+/* [[Usuário:Hyperxzy/Scripts/EADtools.css]] */
+/* <nowiki> */
+.eadtools-faixa {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+	margin: 0 0 1em;
+	padding: 6px 10px;
+	border: 1px solid var( --border-color-base, #a2a9b1 );
+	border-left: 4px solid var( --border-color-progressive, #36c );
+	border-radius: 2px;
+	background: var( --background-color-neutral-subtle, #f8f9fa );
+	color: var( --color-base, #202122 );
+	font-size: 0.9em;
+	line-height: 1.5;
+}
+
+.eadtools-marca {
+	font-weight: bold;
+	color: var( --color-progressive, #36c );
+}
+
+.eadtools-faixa-texto {
+	flex: 1 1 20em;
+}
+
+.eadtools-faixa .ui-button {
+	font-size: 0.95em;
+}
+
+.eadtools-faixa-prefs {
+	font-size: 0.9em;
+}
+
+.eadtools-simulacao {
+	padding: 0 6px;
+	font-size: 0.85em;
+}
+
+.eadtools-form {
+	font-size: 0.92em;
+	line-height: 1.45;
+}
+
+.eadtools-form h3 {
+	margin: 1em 0 0.4em;
+	padding: 0;
+	font-size: 1.05em;
+	font-weight: bold;
+	border: 0;
+}
+
+.eadtools-form h3:first-child {
+	margin-top: 0;
+}
+
+.eadtools-row {
+	margin: 0.5em 0;
+}
+
+.eadtools-row > label {
+	display: block;
+	font-weight: bold;
+	margin-bottom: 2px;
+}
+
+.eadtools-input {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 3px 5px;
+	font-family: inherit;
+	font-size: inherit;
+	color: var( --color-base, #202122 );
+	background: var( --background-color-base, #fff );
+}
+
+textarea.eadtools-input {
+	font-family: monospace, monospace;
+	font-size: 0.95em;
+}
+
+.eadtools-help {
+	color: var( --color-subtle, #54595d );
+	font-size: 0.9em;
+	margin: 2px 0 0;
+}
+
+.eadtools-check {
+	margin: 3px 0;
+}
+
+.eadtools-check input {
+	margin-right: 5px;
+	vertical-align: middle;
+}
+
+.eadtools-msg {
+	margin: 0.5em 0;
+	padding: 0.4em 0.6em 0.4em 2em;
+	position: relative;
+}
+
+.eadtools-msg .ui-icon {
+	position: absolute;
+	left: 0.5em;
+	top: 0.5em;
+}
+
+.eadtools-situacao,
+.eadtools-avaliadores {
+	width: 100%;
+	margin: 0;
+	font-size: 0.95em;
+}
+
+.eadtools-situacao th {
+	width: 13em;
+	text-align: left;
+}
+
+.eadtools-avaliadores-caixa {
+	max-height: 14em;
+	overflow: auto;
+}
+
+.eadtools-verificacoes,
+.eadtools-lista-etapas,
+.eadtools-log {
+	margin: 0.3em 0 0.3em 0.2em;
+	padding: 0;
+	list-style: none;
+}
+
+.eadtools-verificacoes li,
+.eadtools-lista-etapas li,
+.eadtools-log li {
+	margin: 2px 0;
+}
+
+.eadtools-lista-etapas li input {
+	margin-right: 5px;
+	vertical-align: middle;
+}
+
+.eadtools-manual {
+	color: var( --color-subtle, #54595d );
+}
+
+.eadtools-etiqueta {
+	display: inline-block;
+	padding: 0 5px;
+	border-radius: 2px;
+	font-size: 0.85em;
+	background: var( --background-color-warning-subtle, #fef6e7 );
+	color: var( --color-base, #202122 );
+	border: 1px solid var( --border-color-warning, #fc3 );
+}
+
+.eadtools-mark {
+	display: inline-block;
+	width: 1.2em;
+	text-align: center;
+	font-weight: bold;
+}
+
+.eadtools-mark-ok {
+	color: var( --color-success, #14866d );
+}
+
+.eadtools-mark-erro {
+	color: var( --color-error, #d33 );
+}
+
+.eadtools-mark-aviso {
+	color: var( --color-warning, #a66200 );
+}
+
+.eadtools-mark-talvez {
+	color: var( --color-subtle, #54595d );
+}
+
+.eadtools-resultados .eadtools-check {
+	display: inline-block;
+	margin-right: 1.2em;
+}
+
+.eadtools-campos {
+	margin-top: 0.5em;
+}
+
+.eadtools-progresso {
+	height: 1em;
+	margin: 0.5em 0;
+}
+
+.eadtools-previa-pagina {
+	margin-bottom: 1.2em;
+	padding-bottom: 0.6em;
+	border-bottom: 1px solid var( --border-color-subtle, #c8ccd1 );
+}
+
+.eadtools-previa-pagina h4 {
+	margin: 0 0 0.3em;
+	font-size: 1em;
+}
+
+.eadtools-diff {
+	width: 100%;
+	font-size: 0.85em;
+}
+
+.eadtools-pre {
+	max-height: 20em;
+	overflow: auto;
+	white-space: pre-wrap;
+	font-size: 0.85em;
+}
+
+.eadtools-dialog-narrow .eadtools-situacao th {
+	width: auto;
+}
+
+@media screen and ( max-width: 600px ) {
+	.eadtools-faixa {
+		font-size: 0.85em;
+	}
+
+	.eadtools-resultados .eadtools-check {
+		display: block;
+	}
+}
+
+@media screen {
+	html.skin-theme-clientpref-night .eadtools-dialog.ui-dialog,
+	html.skin-theme-clientpref-night .eadtools-dialog .ui-dialog-content,
+	html.skin-theme-clientpref-night .eadtools-dialog .ui-dialog-buttonpane {
+		background: var( --background-color-base, #101418 );
+		color: var( --color-base, #eaecf0 );
+		border-color: var( --border-color-base, #72777d );
+	}
+
+	html.skin-theme-clientpref-night .eadtools-dialog .ui-dialog-titlebar {
+		background: var( --background-color-neutral, #27292d );
+		color: var( --color-emphasized, #f8f9fa );
+		border-color: var( --border-color-base, #72777d );
+	}
+}
+
+@media screen and ( prefers-color-scheme: dark ) {
+	html.skin-theme-clientpref-os .eadtools-dialog.ui-dialog,
+	html.skin-theme-clientpref-os .eadtools-dialog .ui-dialog-content,
+	html.skin-theme-clientpref-os .eadtools-dialog .ui-dialog-buttonpane {
+		background: var( --background-color-base, #101418 );
+		color: var( --color-base, #eaecf0 );
+		border-color: var( --border-color-base, #72777d );
+	}
+
+	html.skin-theme-clientpref-os .eadtools-dialog .ui-dialog-titlebar {
+		background: var( --background-color-neutral, #27292d );
+		color: var( --color-emphasized, #f8f9fa );
+		border-color: var( --border-color-base, #72777d );
+	}
+}
+/* </nowiki> */

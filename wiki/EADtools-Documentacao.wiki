@@ -1,0 +1,94 @@
+{{Info/Script de usuário
+|nome               = EADtools
+|descrição          = Encerramento assistido das escolhas de<br/>conteúdo destacado e das revalidações
+|autor              = [[Usuário:Hyperxzy|Hyperxzy]]
+|estado             = beta
+|temas              = Todos
+|versão             = [[/Changelog#0.1.0|0.1.0]]
+|código             = [[Usuário:Hyperxzy/Scripts/EADtools-loader.js]]
+|github             = eduardogott/EADtools
+}}
+O '''EADtools''' ajuda a encerrar as candidaturas da [[Wikipédia:Escolha do artigo em destaque|Escolha do artigo em destaque]] (artigos destacados e bons), da [[Wikipédia:Escolha da lista em destaque|Escolha da lista em destaque]], da [[Wikipédia:Escolha do portal em destaque|Escolha do portal em destaque]], da [[Wikipédia:Escolha do tópico em destaque|Escolha do tópico em destaque]] e as [[Wikipédia:Revalidação|revalidações]].
+
+Numa candidatura aberta, ele:
+* '''resume a situação''': prazo mínimo, dias desde o último comentário, avaliações válidas (sem as riscadas, uma por pessoa), participação mínima e, nas revalidações, o quórum;
+* '''confere os critérios''' de quem encerra (autorrevisor, já candidatou um verbete aprovado, não é o proponente, não participou, contribuições à página) e de quem avaliou (autoconfirmado estendido, conteúdo acrescentado até um mês antes do início);
+* '''faz todas as etapas''' das instruções de cada processo, com uma caixa de seleção para cada uma: a página da candidatura, a página avaliada, a discussão, a lista de candidaturas, o repertório temático, os aleatórios, a NovoCD, as listagens anuais, a lista de espera da página principal, os resumos de apresentação, as listas de reprovadas e interrompidas, o arquivo da revalidação e o emblema no [[d:|Wikidata]];
+* '''mostra cada edição antes de gravar''' ("Revisar alterações") e, no fim, o registro com o diff de cada uma e as tarefas que continuam manuais.
+
+O EADtools não decide o resultado: quem encerra lê a discussão, determina o [[WP:C#Determinar o consenso|consenso]] e confirma. Os números e marcações do diálogo são um apoio.
+
+A lista completa do que cada encerramento faz está em '''[[/Etapas]]'''.
+
+== Instalação e primeiros passos ==
+Adicione a linha abaixo à sua [[Especial:Minha página/common.js|common.js]]:
+
+<syntaxhighlight lang="javascript" copy>
+importScript('Usuário:Hyperxzy/Scripts/EADtools-loader.js') // Ligação: [[Usuário:Hyperxzy/Scripts/EADtools-loader.js]]
+</syntaxhighlight>
+
+Salve e recarregue a página. O script só é carregado nas páginas dos processos (subpáginas de ''Escolha do artigo/da lista/do portal/do tópico em destaque'' e de ''Revalidação''), então não pesa nas demais.
+
+'''Para experimentar sem gravar nada''', abra uma candidatura aberta (por exemplo, uma da [[Wikipédia:Escolha do artigo em destaque/Lista|lista de candidaturas]]), clique em '''preferências''' na faixa do EADtools e marque '''Modo de simulação'''. A faixa passa a mostrar "Simulação": o diálogo funciona por inteiro, mas nenhuma edição é enviada, e cada uma aparece no console do navegador (F12). Desmarque quando estiver pronto.
+
+== Como usar ==
+=== A faixa ===
+No topo de cada candidatura aberta aparece uma faixa com o processo, o prazo mínimo, o último comentário e a contagem das avaliações, e o botão '''Encerrar…''' (também em '''Encerrar candidatura''', no menu de ações).
+
+=== O diálogo ===
+# '''Situação''': processo, página avaliada (e o estatuto atual), indicação, proponente, prazo, último comentário, avaliações e participação mínima ou quórum. Cada linha tem uma marca: ✓ (cumprido), ⚠ (atenção) ou ✗ (não cumprido).
+# '''Quem encerra''': os critérios da seção [[Wikipédia:Escolha do artigo em destaque#Quem pode encerrar?|Quem pode encerrar?]], conferidos na hora.
+# '''Avaliadores''': para cada pessoa que comentou, a avaliação que conta, se é autoconfirmada estendida e uma estimativa do conteúdo que acrescentou à página até um mês antes do início.
+# '''Resultado''': só os permitidos. Antes do prazo mínimo, só '''Interrompida'''. Uma indicação para bom não pode virar destacado, e uma página que já é boa não é promovida a boa de novo.
+# '''Campos''' do resultado escolhido:
+#* '''Conclusão do consenso''': já vem com um texto sugerido; a assinatura é acrescentada.
+#* '''Motivo da interrupção''', nas interrupções.
+#* '''Como o título aparece nas listas''': por exemplo <code><nowiki>"[[Canção]]"</nowiki></code> ou <code><nowiki>[[Filme|''Filme'']]</nowiki></code>.
+#* '''Seção''' e '''subtítulo''' do repertório (no EAD, a seção vem do tema da candidatura). A página entra em ordem alfabética. Sem seção, a inclusão fica como tarefa manual.
+#* '''Semana na página principal''' (artigos destacados): a próxima data livre da lista de espera, que pode ser trocada.
+#* '''Resumo''' e '''imagem''' do resumo de apresentação: o resumo já vem da introdução, sem referências e predefinições.
+#* '''Atualizar o emblema no Wikidata'''.
+# '''Etapas''': tudo o que será feito, com caixa de seleção (a da candidatura não pode ser desmarcada). As tarefas manuais aparecem marcadas como ''manual''.
+# '''Revisar alterações''' mostra o diff de cada página. '''Encerrar''' só fica disponível depois de marcar "Li a discussão inteira, determinei o consenso e cumpro os critérios para encerrar".
+
+=== Durante e depois ===
+As páginas são gravadas uma a uma. Cada gravação relê a versão atual da página, então uma edição feita por outra pessoa no meio do caminho não é perdida. Se a página da candidatura não puder ser gravada (por exemplo, porque alguém acabou de encerrá-la), nada mais é feito.
+
+No fim, o registro mostra cada etapa (com o diff), os avisos e as '''tarefas manuais''' que sobram, por exemplo:
+* conferir o tempo de permanência na página principal (o EADtools mostra a diferença de numeração e o que pedir em [[Wikipédia:Pedidos/Páginas protegidas]]);
+* conferir se a lista de espera ficou com dois artigos seguidos do mesmo tema;
+* completar o resumo de apresentação, se ficou sem texto ou imagem;
+* trocar o emblema no Wikidata à mão, se o navegador bloqueou o acesso (o link vem pronto).
+
+== Preferências ==
+O link '''preferências''' na faixa abre as opções, salvas na sua conta:
+* '''Modo de simulação''';
+* '''Atualizar o emblema no Wikidata por padrão''';
+* '''Páginas editadas''': seguir as preferências do MediaWiki, vigiar, não mudar (padrão) ou deixar de vigiar.
+
+Também é possível usar, antes da linha de instalação:
+<syntaxhighlight lang="javascript">
+window.eadtoolsConfig = { dryRun: true };
+</syntaxhighlight>
+
+== Perguntas frequentes ==
+;O EADtools encerra sozinho?
+:Não. Ele só age quando você escolhe o resultado, confere as etapas e confirma.
+;Posso desmarcar uma etapa?
+:Sim, todas menos a da página da candidatura. As desmarcadas ficam para você fazer à mão.
+;E se uma lista da comunidade mudar de formato?
+:A etapa avisa quando não encontra o que procura (por exemplo, "a seção não foi encontrada") e não muda nada nessa página. Avise na [[Usuário Discussão:Hyperxzy/EADtools|página de discussão]].
+;Qual a diferença para o Assistente de Encerramento de Candidaturas?
+:O EADtools é uma ferramenta independente, escrita do zero. Ele mostra cada edição antes de gravar, tem modo de simulação, detecta conflitos de edição, inclui a página no repertório temático e trata revalidações de várias páginas.
+
+== Limitações ==
+* A parcela de conteúdo de cada pessoa é uma estimativa pelas diferenças de tamanho entre versões; o critério exato é o do [https://xtools.wmcloud.org/articleinfo XTools].
+* Os grupos dos avaliadores são os atuais.
+* A busca por candidaturas aprovadas de quem encerra usa a busca da wiki e pode não encontrar candidaturas antigas.
+* Nas revalidações de várias páginas, as seções da lista de ex-destacados e do repertório dos bons ficam como tarefa manual.
+
+== Relatar problemas ==
+Use a [[Usuário Discussão:Hyperxzy/EADtools|página de discussão]] (o diálogo tem o link "relatar um problema") ou o [https://github.com/eduardogott/EADtools/issues GitHub]. Diga a candidatura, o resultado escolhido e o que apareceu no registro.
+
+== Créditos ==
+Desenvolvido por [[Usuário:Hyperxzy|Hyperxzy]]. A estrutura e as ferramentas seguem o [[Usuário:Little Sunshine/Ronda|Ronda]]; o comportamento de cada etapa foi conferido nas instruções dos processos e nos encerramentos recentes, inclusive os feitos com o [[Usuário:VítoR Valente/AEC|Assistente de Encerramento de Candidaturas]]. Código sob a licença MIT; esta página, sob a CC BY-SA 4.0.

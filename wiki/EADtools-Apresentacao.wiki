@@ -1,0 +1,22 @@
+== EADtools: encerramento assistido de EAD, ELD, EPD, ETD e revalidações ==
+Olá a todos. Apresento o '''[[Usuário:Hyperxzy/EADtools|EADtools]]''' (versão 0.1.0), um script de usuário para ajudar quem encerra candidaturas de conteúdo destacado e revalidações.
+
+'''Por que mais um script?''' Encerrar uma candidatura aprovada pede uma dúzia de edições em páginas diferentes (a candidatura, o artigo, a discussão, a lista, o repertório, o aleatório, a NovoCD, a listagem, a lista de espera, o arquivo, o Wikidata…), cada uma com o seu formato. O [[Usuário:VítoR Valente/AEC|Assistente de Encerramento de Candidaturas]] já automatiza boa parte disso, e foi a referência de como os encerramentos estão sendo feitos. O EADtools é uma ferramenta independente, escrita com outro foco: '''ver cada edição antes de gravar''' e '''não perder edições de outras pessoas'''.
+
+'''O que ele faz'''
+* Mostra a situação da candidatura: prazo mínimo, último comentário, avaliações válidas (sem as riscadas, uma por pessoa), participação mínima e, nas revalidações, o quórum.
+* Confere os critérios de [[Wikipédia:Escolha do artigo em destaque#Quem pode encerrar?|quem pode encerrar]] e de quem avaliou (autoconfirmado estendido, estimativa do conteúdo acrescentado).
+* Faz as etapas das instruções de cada processo, cada uma com caixa de seleção, e mostra o '''diff de cada página''' antes de gravar ("Revisar alterações"). A lista completa está em [[Usuário:Hyperxzy/EADtools/Etapas]].
+* Inclui a página no repertório temático (na seção e no subtítulo escolhidos, em ordem alfabética), cria a página anual da listagem quando ela ainda não existe e já traz o resumo de apresentação a partir da introdução.
+* Trata revalidações de várias páginas de uma vez.
+* Grava uma página por vez, relendo a versão atual (com detecção de conflito); se a página da candidatura não puder ser gravada, nada mais é feito. No fim, lista as tarefas que continuam manuais, como o tempo de permanência na página principal.
+
+'''O que ele não faz''': decidir o resultado. Quem encerra lê a discussão, determina o consenso e confirma.
+
+'''Como testar sem risco''': depois de instalar, abra uma candidatura aberta, clique em ''preferências'' na faixa do EADtools e marque '''Modo de simulação'''. O diálogo funciona por inteiro, mas nenhuma edição é enviada.
+
+<syntaxhighlight lang="javascript" copy>
+importScript('Usuário:Hyperxzy/Scripts/EADtools-loader.js')
+</syntaxhighlight>
+
+O código está no [https://github.com/eduardogott/EADtools GitHub] (licença MIT), com testes que comparam o resultado com encerramentos reais de novembro de 2026. Sugestões, críticas e relatos de erro são muito bem-vindos em [[Usuário Discussão:Hyperxzy/EADtools]] ou aqui. ~~~~

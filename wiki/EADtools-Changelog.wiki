@@ -1,0 +1,16 @@
+Histórico de versões do [[Usuário:Hyperxzy/EADtools|EADtools]]. Cada versão tem uma âncora com o próprio número, por exemplo <code><nowiki>[[/Changelog#0.1.0]]</nowiki></code>.
+
+<small>Página gerada automaticamente a partir do [https://github.com/eduardogott/EADtools/blob/main/CHANGELOG.md CHANGELOG.md] do repositório; edições feitas aqui são substituídas na próxima atualização.</small>
+
+== <span id="0.1.0"></span>0.1.0 — 28/11/2026 ==
+Primeira versão.
+* '''Encerramento assistido''' das candidaturas da '''Escolha do artigo em destaque''' (artigo destacado, artigo bom, reprovada e interrompida), da '''Escolha da lista em destaque''' (lista destacada, lista boa), da '''Escolha do portal em destaque''', da '''Escolha do tópico em destaque''' (tópico destacado e bom) e das '''Revalidações''' (mantido, rebaixado a bom, removido), inclusive as revalidações de várias páginas de uma vez.
+* '''Faixa no topo''' de cada candidatura aberta: prazo mínimo, último comentário e contagem das avaliações, com o botão '''Encerrar…''' (também no menu de ações).
+* '''Situação da candidatura''': indicação, proponente, prazo, dias sem comentários (para o encerramento inconclusivo), avaliações válidas (sem as riscadas, uma por pessoa), participação mínima e, nas revalidações, o quórum.
+* '''Quem encerra''': confere o estatuto de autorrevisor, se a pessoa é a proponente ou participou da avaliação, se já candidatou algum verbete aprovado e quanto contribuiu para a página.
+* '''Avaliadores''': para cada participante, a avaliação, o grupo de autoconfirmado estendido e uma estimativa do conteúdo acrescentado até um mês antes do início.
+* '''Etapas''' de cada resultado, todas com caixa de seleção, seguindo as instruções de cada processo: página da candidatura, página avaliada, discussão (<nowiki>{{</nowiki>Destacado<nowiki>}}</nowiki>, <nowiki>{{</nowiki>Bom<nowiki>}}</nowiki> ou <nowiki>{{</nowiki>História do artigo<nowiki>}}</nowiki>), lista de candidaturas, repertório temático (com a seção e o subtítulo escolhidos e em ordem alfabética), predefinições de aleatórios (com o <nowiki>{{</nowiki>Rand<nowiki>}}</nowiki> conferido), NovoCD, listagens anuais (com a página do ano nova quando falta), lista de espera da página principal e Em destaque/listagem, resumos de apresentação (com a introdução já resumida), listas de reprovadas e interrompidas, arquivo da revalidação e emblema no Wikidata.
+* '''Revisar alterações''': o diff de cada página antes de gravar.
+* '''Gravação segura''': cada edição relê a versão atual e detecta conflitos; uma falha na página da candidatura interrompe as demais etapas; no fim, o registro com o diff de cada edição e as '''tarefas manuais''' que sobram (por exemplo, o tempo de permanência na página principal).
+* '''Modo de simulação''' (preferências ou <code><nowiki>window.eadtoolsConfig = { dryRun: true }</nowiki></code>): nada é gravado; cada escrita aparece no console.
+* Emblemas do Wikidata conferidos na lista oficial (<code><nowiki>wbavailablebadges</nowiki></code>): lista boa é Q51759403 e portal destacado é Q17580674. Os demais emblemas do sitelink ficam como estão.
