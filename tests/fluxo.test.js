@@ -361,3 +361,26 @@ test( 'Faixa: só em candidatura aberta, com prazo, último comentário e contag
 	assert.strictEqual( amb.eadtools.detectar( 'Wikipédia:Revalidação/arquivo/2025' ), null );
 	assert.strictEqual( amb.eadtools.detectar( 'Wikipédia:Revalidação/Elegias de Duino' ).proc.id, 'RAD' );
 } );
+
+test( 'Prévia: simula as etapas marcadas sobre o texto atual e mostra o diff de cada página', async () => {
+	const caso = fixture( 'encerramento-tales.json' );
+	const amb = criar( { paginas: Object.assign( antesDe( caso ), {
+		'Tales of Magic and Mystery': '{{Candidato a bom}}\nTexto.',
+		'Wikipédia:Escolha do artigo em destaque/Lista': '{{#invoke:ECD|linha|Tales of Magic and Mystery}}'
+	} ) } );
+	const e = amb.eadtools;
+	const pagina = 'Wikipédia:Escolha do artigo em destaque/Tales of Magic and Mystery';
+	const dados = await e.preparar( e.detectar( pagina ), amb.texto( pagina ) );
+	const passos = e.passos.planejar( dados, { resultado: 'reprovada', agora: new Date( '2026-11-28T15:04:00Z' ), conclusao: 'Sem consenso.' } );
+	const ctx = { agora: new Date( '2026-11-28T15:04:00Z' ), assinatura: '~~~~', oldid: {}, paginas: {} };
+	const sim = await e.simular( passos, ctx );
+
+	assert.strictEqual( sim.length, 5 );
+	assert.ok( sim.every( ( r ) => !r.erro && r.depois !== r.antes ), 'todas as páginas mudam' );
+	assert.strictEqual( amb.edicoes().length, 0, 'a prévia não grava' );
+
+	e.previa( passos, ctx );
+	await amb.ate( () => amb.$( '.eadtools-previa-pagina table.diff' ).length === 5 );
+	assert.strictEqual( amb.$( '.eadtools-previa-pagina' ).length, 5 );
+	assert.match( amb.$( '.eadtools-previa' ).text(), /Resumo: Encerramento da candidatura: candidatura reprovada \(via \[\[Usuário:Hyperxzy\/EADtools\|EADtools\]\] #EADtools\)/ );
+} );
