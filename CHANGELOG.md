@@ -14,6 +14,7 @@ Primeira versão.
 - **Revisar alterações**: o diff de cada página antes de gravar.
 - **Gravação segura**: cada edição relê a versão atual e detecta conflitos; uma falha na página da candidatura interrompe as demais etapas; no fim, o registro com o diff de cada edição e as **tarefas manuais** que sobram (por exemplo, o tempo de permanência na página principal).
 - **Modo de simulação** (preferências ou `window.eadtoolsConfig = { dryRun: true }`): nada é gravado; cada escrita aparece no console.
+- Leituras gentis com a API: nova tentativa depois de 5 segundos quando a wiki recusa por excesso de pedidos (HTTP 429), com mensagem clara se a recusa continuar.
 - Emblemas do Wikidata conferidos na lista oficial (`wbavailablebadges`): lista boa é Q51759403 e portal destacado é Q17580674. Os demais emblemas do sitelink ficam como estão.
 
 ## Repositório — 28/11/2026
