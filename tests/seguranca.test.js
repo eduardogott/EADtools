@@ -109,3 +109,11 @@ test( 'Páginas avaliadas: portal sem "Portal:" na EPD e tópico na revalidaçã
 	assert.deepStrictEqual( puro( eadtools.assuntosDe( det( 'Wikipédia:Escolha do tópico em destaque/Couraçados da Grécia' ), cand( [ 'Couraçados da Grécia' ] ) ) ),
 		[ { titulo: 'Wikipédia:Tópicos destacados/Couraçados da Grécia', nome: 'Couraçados da Grécia' } ] );
 } );
+
+test( 'Erros de rede: mensagem legível, com o caso do limite de pedidos', () => {
+	const { eadtools } = criar();
+
+	assert.match( eadtools.errorText( 'http', { xhr: { status: 429 } } ), /excesso de pedidos \(HTTP 429\)/ );
+	assert.match( eadtools.errorText( 'http', { xhr: { status: 503 } } ), /HTTP 503/ );
+	assert.strictEqual( eadtools.errorText( 'editconflict', { error: { code: 'editconflict', info: 'Conflito' } } ), 'Conflito (editconflict)' );
+} );

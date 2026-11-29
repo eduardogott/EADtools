@@ -35,6 +35,8 @@ window.eadtoolsMessages = {
 	'core-fechar': 'Fechar',
 	'core-simulacao': 'Simulação',
 	'core-erro-desconhecido': 'erro desconhecido',
+	'core-erro-http': 'a wiki não respondeu (HTTP $1); tente de novo',
+	'core-erro-429': 'a wiki recusou por excesso de pedidos (HTTP 429); espere um minuto e tente de novo',
 
 	/* ---------------- Faixa e menu ---------------- */
 	'faixa-prazo-passou': 'prazo mínimo terminou em $1 ($2)',
@@ -541,6 +543,12 @@ eadtools.create = function ( title, text, summary ) {
 
 /** Mensagem de erro legível a partir da resposta da API */
 eadtools.errorText = function ( code, data ) {
+	// Falha de rede ou HTTP (mw.Api rejeita com "http" e o xhr)
+	if ( code === 'http' ) {
+		var status = data && data.xhr && data.xhr.status;
+
+		return status === 429 ? eadtools.msg( 'core-erro-429' ) : eadtools.msg( 'core-erro-http', status || '?' );
+	}
 	if ( data && data.error && data.error.info ) {
 		return data.error.info + ' (' + ( data.error.code || code ) + ')';
 	}

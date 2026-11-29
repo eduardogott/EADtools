@@ -16,6 +16,8 @@ window.eadtoolsMessages = {
 	'core-fechar': 'Fechar',
 	'core-simulacao': 'Simulação',
 	'core-erro-desconhecido': 'erro desconhecido',
+	'core-erro-http': 'a wiki não respondeu (HTTP $1); tente de novo',
+	'core-erro-429': 'a wiki recusou por excesso de pedidos (HTTP 429); espere um minuto e tente de novo',
 
 	'faixa-prazo-passou': 'prazo mínimo terminou em $1 ($2)',
 	'faixa-prazo-falta': 'prazo mínimo termina em $1 (faltam $2)',

@@ -222,6 +222,11 @@ eadtools.create = function ( title, text, summary ) {
 };
 
 eadtools.errorText = function ( code, data ) {
+	if ( code === 'http' ) {
+		var status = data && data.xhr && data.xhr.status;
+
+		return status === 429 ? eadtools.msg( 'core-erro-429' ) : eadtools.msg( 'core-erro-http', status || '?' );
+	}
 	if ( data && data.error && data.error.info ) {
 		return data.error.info + ' (' + ( data.error.code || code ) + ')';
 	}
