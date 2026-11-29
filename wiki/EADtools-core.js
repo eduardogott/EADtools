@@ -9,6 +9,8 @@
 // [[Usuário:Hyperxzy/Scripts/EADtools-analise.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools-passos.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools-encerrar.js]]
+// [[Usuário:Hyperxzy/Scripts/EADtools-criterios.js]]
+// [[Usuário:Hyperxzy/Scripts/EADtools-avaliar.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools.css]]
 //<nowiki>
 ( function () {
@@ -17,7 +19,7 @@
 var uid = 0,
 	api = new mw.Api( { parameters: { formatversion: 2 } } ),
 	eadtools = window.eadtools = {
-		version: '0.1.0',
+		version: '0.2.0',
 		api: api,
 		config: {
 			summarySuffix: ' (via [[Usuário:Hyperxzy/EADtools|EADtools]] #EADtools)',
@@ -202,7 +204,8 @@ eadtools.edit = function ( title, transform, novaTentativa ) {
 			text: r.text,
 			summary: r.summary,
 			nocreate: true,
-			minor: false
+			minor: false,
+			watchlist: r.watchlist || undefined
 		} );
 	} ).then( function ( res ) {
 		res = res || {};
@@ -459,9 +462,9 @@ eadtools.noteError = function ( text ) {
 };
 
 eadtools.news = [
-	'Primeira versão: encerra EAD, ELD, EPD, ETD e revalidações com prévia de cada edição',
-	'Confere prazo, último comentário, avaliações e os critérios de quem encerra',
-	'Atualiza listas, listagens, aleatórios, NovoCD, arquivos e o emblema no Wikidata'
+	'Novo botão "Avaliar…": apoio para destaque, apoio para bom, não apoio ou comentário, com a assinatura no lugar certo',
+	'Nova checklist dos critérios de WP:OQAD e WP:OQAB, que passa as respostas de destaque para bom',
+	'Quem muda de avaliação pode riscar a anterior como pedem as instruções'
 ];
 
 eadtools.starters = [];

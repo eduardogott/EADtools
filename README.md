@@ -1,10 +1,12 @@
 # EADtools
 
-Versão **0.1.0** — veja o [histórico de versões](CHANGELOG.md).
+Versão **0.2.0** — veja o [histórico de versões](CHANGELOG.md).
 
 Encerramento assistido das escolhas de conteúdo destacado da **Wikipédia em português**: **EAD** (artigos destacados e bons), **ELD** (listas), **EPD** (portais), **ETD** (tópicos) e **Revalidação**. Numa candidatura aberta, o EADtools resume a situação (prazo, último comentário, avaliações válidas), confere os critérios de quem encerra e de quem avaliou e faz, com prévia de cada edição, todas as etapas que as instruções de cada processo pedem: a página da candidatura, a página avaliada, a discussão, as listas, as listagens anuais, os aleatórios, a NovoCD, os resumos de apresentação e o emblema no Wikidata.
 
-**Estado:** primeira versão, para uso como script de usuário na pt.wiki. Nada foi publicado na wiki ainda.
+Para quem **avalia**, o botão **Avaliar…** grava a avaliação (apoio para destaque, apoio para bom, não apoio ou comentário) no lugar certo, confere quem pode avaliar e risca a avaliação anterior quando a pessoa muda de ideia; a **Checklist…** percorre os critérios de [WP:OQAD](https://pt.wikipedia.org/wiki/WP:OQAD), diz quais itens não foram cumpridos e passa as respostas para a checklist de [WP:OQAB](https://pt.wikipedia.org/wiki/WP:OQAB).
+
+**Estado:** beta, para uso como script de usuário na pt.wiki. Nada foi publicado na wiki ainda.
 
 ## Usar
 
@@ -31,7 +33,7 @@ O código fica em `src/`; as pastas `wiki/` (o conteúdo de cada página da wiki
 |---|---|
 | [docs/desenvolvimento.md](docs/desenvolvimento.md) | Estrutura, comandos, testes, versões, integração contínua e publicação na wiki |
 | [docs/referencia.md](docs/referencia.md) | Princípios, módulos, etapas, configuração, mensagens e API interna |
-| [docs/processos.md](docs/processos.md) | O que cada encerramento faz, página por página, com as fontes das instruções |
+| [docs/processos.md](docs/processos.md) | O que cada encerramento faz, página por página, com as fontes das instruções; regras da avaliação e da checklist |
 | [docs/roteiro.md](docs/roteiro.md) | O que já foi feito, o que falta e as decisões para a 1.0 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Como relatar erros e enviar alterações |
 

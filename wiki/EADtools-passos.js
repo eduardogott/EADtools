@@ -9,6 +9,8 @@
 // [[Usuário:Hyperxzy/Scripts/EADtools-analise.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools-passos.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools-encerrar.js]]
+// [[Usuário:Hyperxzy/Scripts/EADtools-criterios.js]]
+// [[Usuário:Hyperxzy/Scripts/EADtools-avaliar.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools.css]]
 //<nowiki>
 ( function ( eadtools ) {

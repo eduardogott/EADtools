@@ -759,6 +759,9 @@ var candidatura = eadtools.candidatura = {
 				tipo: v.tipo,
 				usuario: ass ? ass.usuario : null,
 				data: ass ? ass.data : null,
+				// Posição da marca no texto inteiro (para riscar a avaliação depois)
+				inicio: iniComent + v.inicio,
+				fim: iniComent + v.fim,
 				// Riscado: dentro de <s>…</s> ou com o comentário riscado logo depois ("{{subst:Apoio}} <s>…")
 				riscado: riscado( v.inicio ) || /^[\s,.;:'"—–-]*<(?:s|strike|del)\b/i.test( trecho.slice( v.fim, v.fim + 40 ) )
 			};
@@ -2023,6 +2026,70 @@ var texto = eadtools.texto = {
 		}
 		return ( o.imagem ? '[[Ficheiro:' + o.imagem + '|miniatura|direita|' + ( o.legenda || '' ) + ']]\n' : '' ) +
 			resumo + " ('''[[" + o.titulo + "|leia mais...]]''') " + rodapeCat;
+	},
+
+	/* ---------------- Avaliação ---------------- */
+
+	/**
+	 * Insere uma avaliação no fim da seção de comentários (antes de "Conclusão do
+	 * consenso" ou do comentário "INSIRA {{Resultado…/2}}"), num parágrafo novo.
+	 */
+	inserirAvaliacao: function ( t, linha ) {
+		var linhas = t.split( '\n' ),
+			masc = wt.mascara( t ).split( '\n' ),
+			alvo = -1,
+			i;
+
+		for ( i = 0; i < masc.length; i++ ) {
+			if ( RE_CONCLUSAO.test( masc[ i ] ) ) {
+				alvo = i;
+				break;
+			}
+		}
+		if ( alvo < 0 ) {
+			for ( i = linhas.length - 1; i >= 0; i-- ) {
+				if ( /<!--[^>]*INSIRA[^>]*Resultado[^>]*\/2/i.test( linhas[ i ] ) ) {
+					alvo = i;
+					break;
+				}
+			}
+		}
+		if ( alvo < 0 ) {
+			return t.replace( /\s+$/, '' ) + '\n\n' + linha + '\n';
+		}
+		// Depois da última linha com conteúdo antes do alvo, com uma linha vazia antes e depois
+		var ult = alvo - 1;
+
+		while ( ult >= 0 && !linhas[ ult ].trim() ) {
+			ult--;
+		}
+		linhas.splice( ult + 1, alvo - ult - 1, '', linha, '' );
+		return linhas.join( '\n' );
+	},
+
+	/**
+	 * Risca uma avaliação como pedem as instruções: a predefinição passa a
+	 * {{subst:…}} e o comentário da mesma linha fica entre <s> e </s>.
+	 * @param {Object} voto { inicio, fim } (de eadtools.candidatura.ler)
+	 */
+	riscarAvaliacao: function ( t, voto ) {
+		var iniLinha = t.lastIndexOf( '\n', voto.inicio - 1 ) + 1,
+			fimLinha = t.indexOf( '\n', voto.fim ),
+			marca = t.slice( voto.inicio, voto.fim ),
+			resto;
+
+		if ( fimLinha < 0 ) {
+			fimLinha = t.length;
+		}
+		resto = t.slice( voto.fim, fimLinha );
+		if ( /^\{\{/.test( marca ) && !/^\{\{\s*(?:safe)?subst:/i.test( marca ) ) {
+			marca = marca.replace( /^\{\{\s*/, '{{subst:' );
+		}
+		// Já riscada: nada a fazer
+		if ( /^\s*<(?:s|strike|del)\b/i.test( resto ) ) {
+			return t;
+		}
+		return t.slice( 0, voto.inicio ) + marca + ( resto.trim() ? ' <s>' + resto.trim() + '</s>' : '' ) + t.slice( fimLinha );
 	},
 
 	/* ---------------- Tópicos ---------------- */

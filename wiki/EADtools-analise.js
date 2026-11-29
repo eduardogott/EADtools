@@ -9,6 +9,8 @@
 // [[Usuário:Hyperxzy/Scripts/EADtools-analise.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools-passos.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools-encerrar.js]]
+// [[Usuário:Hyperxzy/Scripts/EADtools-criterios.js]]
+// [[Usuário:Hyperxzy/Scripts/EADtools-avaliar.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools.css]]
 //<nowiki>
 ( function ( eadtools ) {
@@ -666,6 +668,8 @@ var candidatura = eadtools.candidatura = {
 				tipo: v.tipo,
 				usuario: ass ? ass.usuario : null,
 				data: ass ? ass.data : null,
+				inicio: iniComent + v.inicio,
+				fim: iniComent + v.fim,
 				riscado: riscado( v.inicio ) || /^[\s,.;:'"—–-]*<(?:s|strike|del)\b/i.test( trecho.slice( v.fim, v.fim + 40 ) )
 			};
 
@@ -1786,6 +1790,57 @@ var texto = eadtools.texto = {
 		}
 		return ( o.imagem ? '[[Ficheiro:' + o.imagem + '|miniatura|direita|' + ( o.legenda || '' ) + ']]\n' : '' ) +
 			resumo + " ('''[[" + o.titulo + "|leia mais...]]''') " + rodapeCat;
+	},
+
+	inserirAvaliacao: function ( t, linha ) {
+		var linhas = t.split( '\n' ),
+			masc = wt.mascara( t ).split( '\n' ),
+			alvo = -1,
+			i;
+
+		for ( i = 0; i < masc.length; i++ ) {
+			if ( RE_CONCLUSAO.test( masc[ i ] ) ) {
+				alvo = i;
+				break;
+			}
+		}
+		if ( alvo < 0 ) {
+			for ( i = linhas.length - 1; i >= 0; i-- ) {
+				if ( /<!--[^>]*INSIRA[^>]*Resultado[^>]*\/2/i.test( linhas[ i ] ) ) {
+					alvo = i;
+					break;
+				}
+			}
+		}
+		if ( alvo < 0 ) {
+			return t.replace( /\s+$/, '' ) + '\n\n' + linha + '\n';
+		}
+		var ult = alvo - 1;
+
+		while ( ult >= 0 && !linhas[ ult ].trim() ) {
+			ult--;
+		}
+		linhas.splice( ult + 1, alvo - ult - 1, '', linha, '' );
+		return linhas.join( '\n' );
+	},
+
+	riscarAvaliacao: function ( t, voto ) {
+		var iniLinha = t.lastIndexOf( '\n', voto.inicio - 1 ) + 1,
+			fimLinha = t.indexOf( '\n', voto.fim ),
+			marca = t.slice( voto.inicio, voto.fim ),
+			resto;
+
+		if ( fimLinha < 0 ) {
+			fimLinha = t.length;
+		}
+		resto = t.slice( voto.fim, fimLinha );
+		if ( /^\{\{/.test( marca ) && !/^\{\{\s*(?:safe)?subst:/i.test( marca ) ) {
+			marca = marca.replace( /^\{\{\s*/, '{{subst:' );
+		}
+		if ( /^\s*<(?:s|strike|del)\b/i.test( resto ) ) {
+			return t;
+		}
+		return t.slice( 0, voto.inicio ) + marca + ( resto.trim() ? ' <s>' + resto.trim() + '</s>' : '' ) + t.slice( fimLinha );
 	},
 
 	paginaTopico: function ( caixa, estatuto ) {

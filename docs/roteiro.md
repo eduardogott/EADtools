@@ -15,6 +15,13 @@
 - [x] Emblemas do Wikidata conferidos na lista oficial
 - [x] Testes de regressão com encerramentos reais
 
+## Feito na 0.2
+
+- [x] Avaliação das candidaturas: apoio para destaque (só quando a indicação permite), apoio para bom, não apoio, manter/mudar/remover nas revalidações e só comentário
+- [x] Conferência de quem pode avaliar (EAD: autoconfirmado estendido e um terço do conteúdo; ELD: edições e idade da conta)
+- [x] Riscar a avaliação anterior ao mudar de ideia
+- [x] Checklist de WP:OQAD e WP:OQAB, com indícios automáticos, conversão de AD para AB e uso do resultado na avaliação
+
 ## A fazer
 
 - [ ] Testar numa conta com sessão iniciada, em simulação, nas candidaturas abertas de cada processo, antes da primeira gravação de verdade
@@ -27,6 +34,10 @@
 - [ ] "Desfazer" depois do encerramento (como no Ronda), a partir do registro de edições
 - [ ] Usar o XTools para a parcela de autoria, quando a API estiver acessível pelo navegador
 - [ ] Criar a etiqueta `eadtools` em Especial:Etiquetas e ligá-la (`config.tag`)
+- [ ] Checklists das listas (WP:OQLD e WP:OQLB), dos portais e dos tópicos
+- [ ] Checklist na revalidação (o artigo ainda cumpre OQAD?), com "Manter", "Mudar para bom" ou "Remover" sugerido
+- [ ] Exportar a checklist como tabela de wikitexto (por exemplo, para a discussão do artigo)
+- [ ] Indícios mais finos: referências sem data de acesso, ligações mortas (`{{Ligação inativa}}`), seções sem referências, predefinições de manutenção no artigo
 
 ## Decisões
 
@@ -41,3 +52,5 @@
 | Formato das linhas | O das entradas mais recentes feitas à mão em cada página |
 | `{{Rand}}` | Segue a convenção da comunidade (igual ao maior número) |
 | Versão 1.0 | Primeira oferecida como gadget, depois de encerramentos reais sem correções |
+| Avaliação | Predefinições sem `subst:` (o Módulo:ECD conta `{{Apoio}}`); a linha entra no fim dos comentários, como parágrafo próprio, com a assinatura `~~~~` |
+| Checklist | Os itens seguem a numeração de WP:OQAD e WP:OQAB; a conversão só vai de destaque para bom; os indícios automáticos nunca respondem um item |

@@ -52,6 +52,8 @@ const FILES = {
 	'EADtools-analise.js': 'EADtools — análise e transformação de wikitexto',
 	'EADtools-passos.js': 'EADtools — etapas de cada encerramento',
 	'EADtools-encerrar.js': 'EADtools — diálogo de encerramento',
+	'EADtools-criterios.js': 'EADtools — critérios WP:OQAD e WP:OQAB e a lógica da checklist',
+	'EADtools-avaliar.js': 'EADtools — avaliação das candidaturas e checklist',
 	'EADtools.css': 'EADtools — estilo'
 };
 

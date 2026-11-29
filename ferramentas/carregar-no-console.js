@@ -22,7 +22,9 @@
 			'EADtools-processos.js',
 			'EADtools-analise.js',
 			'EADtools-passos.js',
-			'EADtools-encerrar.js'
+			'EADtools-encerrar.js',
+			'EADtools-criterios.js',
+			'EADtools-avaliar.js'
 		];
 
 	function url( file ) {

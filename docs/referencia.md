@@ -14,7 +14,7 @@ Como o EADtools funciona por dentro: princípios, fluxo, etapas, configuração,
 
 ## Fluxo
 
-1. **Detecção** (`eadtools.detectar`). Na leitura de uma subpágina de `Wikipédia:Escolha do artigo/da lista/do portal/do tópico em destaque/` ou `Wikipédia:Revalidação/` (exceto `Lista`, `Listagem…`, `Candidaturas…`, `Instruções`, `arquivo/…` e semelhantes), o EADtools lê o wikitexto. Se houver `{{EAD não concluída}}` (ou `{{EPD não concluída}}`), mostra a faixa e o item **Encerrar candidatura** no menu de ações.
+1. **Detecção** (`eadtools.detectar`). Na leitura de uma subpágina de `Wikipédia:Escolha do artigo/da lista/do portal/do tópico em destaque/` ou `Wikipédia:Revalidação/` (exceto `Lista`, `Listagem…`, `Candidaturas…`, `Instruções`, `arquivo/…` e semelhantes), o EADtools lê o wikitexto. Se houver `{{EAD não concluída}}` (ou `{{EPD não concluída}}`), mostra a faixa (**Avaliar…**, **Checklist…** e **Encerrar…**) e os mesmos itens no menu de ações.
 2. **Preparação** (`eadtools.preparar`). Lê a candidatura (`eadtools.candidatura.ler`), as páginas avaliadas e as discussões, a lista de candidaturas (para o tema) e, nos tópicos, as páginas com `{{CTD}}`/`{{CTB}}`.
 3. **Diálogo.** Situação, quem encerra, avaliadores, resultados possíveis (`eadtools.passos.resultadosPossiveis`), campos do resultado e a lista de etapas (`eadtools.passos.planejar`), refeita a cada mudança.
 4. **Prévia** (`eadtools.previa`, sobre `eadtools.simular`). Lê as páginas, aplica as etapas marcadas e pede o diff (`action=compare`, com `topst` para mostrar a assinatura).
@@ -70,7 +70,7 @@ O sufixo do resumo e a etiqueta (`summarySuffix`, `tag`) são fixos.
 
 ## Mensagens de interface
 
-Os textos da interface ficam em `src/EADtools-mensagens.js`, num objeto `chave: texto` com prefixos por parte (`core-`, `faixa-`, `dlg-`, `sit-`, `ver-`, `av-`, `campo-`, `passo-`, `aviso-`, `erro-`, `manual-`, `previa-`, `exec-`, `pref-`). O código chama `eadtools.msg( 'chave', parâmetros… )`.
+Os textos da interface ficam em `src/EADtools-mensagens.js`, num objeto `chave: texto` com prefixos por parte (`core-`, `faixa-`, `dlg-`, `sit-`, `ver-`, `av-`, `campo-`, `passo-`, `aviso-`, `erro-`, `manual-`, `previa-`, `exec-`, `pref-`, `aval-` para a avaliação, `chk-` para a checklist). O código chama `eadtools.msg( 'chave', parâmetros… )`.
 
 - `$1`, `$2`… são os parâmetros; `{{PLURAL:$1|singular|plural}}` escolhe a forma pelo número.
 - Uma chave que não existe aparece como `⧼chave⧽`, com aviso no console; o `npm run verificar` acusa antes.
@@ -102,8 +102,37 @@ Para mudar o formato de uma lista, altere o catálogo e acrescente um teste com 
 | `eadtools.wikidataApi()` | `mw.ForeignApi` do Wikidata (simulada no modo de simulação) |
 | `eadtools.datas` | `data`, `dataCurta`, `hora`, `dataHora`, `ler`, `lerDiaMes`, `assinaturas`, `somarDias`, `dias` |
 | `eadtools.wt` | `titulo`, `mascara`, `predefinicoes`, `encontrar`, `parametros`, `remover`, `trocar`, `seguro`, `ligacao`, `destinos`, `resumoIntroducao`, `primeiraImagem` |
-| `eadtools.texto` | `fecharCandidatura`, `registrarNaDiscussao`, `removerDaLista`, `secoes`, `inserirNoRepertorio`, `removerDoRepertorio`, `registrar`, `registrarRevalidacao`, `indiceRevalidacao`, `novaPaginaAnual`, `tabela`, `inserirLinhaTabela`, `atualizarColuna`, `adicionarAleatorio`, `removerAleatorio`, `adicionarPortalAleatorio`, `adicionarNovoCD`, `adicionarEmDestaque`, `paginaArquivo`, `paginaTopico` |
+| `eadtools.texto` | `inserirAvaliacao`, `riscarAvaliacao`, `fecharCandidatura`, `registrarNaDiscussao`, `removerDaLista`, `secoes`, `inserirNoRepertorio`, `removerDoRepertorio`, `registrar`, `registrarRevalidacao`, `indiceRevalidacao`, `novaPaginaAnual`, `tabela`, `inserirLinhaTabela`, `atualizarColuna`, `adicionarAleatorio`, `removerAleatorio`, `adicionarPortalAleatorio`, `adicionarNovoCD`, `adicionarEmDestaque`, `paginaArquivo`, `paginaTopico` |
 | `eadtools.passos` | `planejar`, `resultadosPossiveis`, `situacaoEspera` |
 | `eadtools.ui` | `dialog`, `row`, `text`, `textarea`, `select`, `checkbox`, `message`, `link`, `mark`, `t` |
 
 O EADtools expõe `window.eadtools` e dispara o hook `eadtools.ready` com ele.
+
+## Avaliação
+
+`src/EADtools-avaliar.js` acrescenta à faixa (por `eadtools.botoesFaixa`, que também põe os itens no menu de ações) o **Avaliar…** e, nas candidaturas de artigos, o **Checklist…**.
+
+| Função | Uso |
+|---|---|
+| `eadtools.avaliacao.opcoes( proc, cand, assuntos )` | Opções do diálogo: as de `eadtools.avaliacoes.porProcesso`, sem o apoio a destaque quando a indicação é para bom e sem "mudar" quando nenhuma página pode ser rebaixada |
+| `eadtools.avaliacao.linha( opcao, proc, comentario )` | Linha gravada: `{{Apoio}} comentário ~~~~` (tira uma assinatura que a pessoa tenha posto no fim) |
+| `eadtools.avaliacao.anterior( cand, usuario )` | A última avaliação válida da pessoa, ou `null` |
+| `eadtools.avaliacao.aplicar( texto, { opcao, comentario, proc, usuario, riscar, nomes } )` | Relê a candidatura, risca a anterior (se pedido) e insere a nova; devolve `{ texto, riscou }`. Lança erro se a candidatura já foi encerrada |
+| `eadtools.texto.inserirAvaliacao( texto, linha )` | Insere a linha depois do último comentário, antes de "Conclusão do consenso" (ou do comentário `INSIRA {{Resultado…/2}}`, ou no fim), com uma linha vazia antes e depois |
+| `eadtools.texto.riscarAvaliacao( texto, voto )` | `{{Apoio}}` → `{{subst:Apoio}}` e o resto da linha entre `<s>` e `</s>`; nada muda se já estiver riscada |
+| `eadtools.abrirAvaliacao( det, { opcao, comentario } )` | Abre o diálogo (com a opção e o comentário já preenchidos, quando vêm da checklist) |
+
+O catálogo fica em `eadtools.avaliacoes` (`src/EADtools-processos.js`): o código e o resumo de cada opção, as opções por processo, as regras de quem avalia (`EAD`: `extendedconfirmed` e um terço do conteúdo; `ELD`: 300 edições e 90 dias) e os resumos (`Avaliação: apoio`, `Avaliação: não apoio (a anterior foi riscada)`).
+
+## Checklist
+
+`src/EADtools-criterios.js` guarda os critérios e a lógica pura; `src/EADtools-avaliar.js`, o diálogo.
+
+- `eadtools.criterios.OQAD` e `.OQAB`: `{ id, sigla, titulo, pagina, criterios: [ { id, titulo, ancora, texto, ajuda, recandidatura, itens: [ { id, rotulo, texto, tipo } ] } ] }`. Tipos: `criterio` (exigido), `condicional` (aceita "não se aplica") e `recomendacao` (não reprova).
+- `eadtools.criterios.conversao`: item de OQAB → itens de OQAD que o garantem.
+- `eadtools.checklist.itens( lista, { recandidatura } )`, `.resultado( lista, respostas )` → `{ completa, aprovado, faltam, naoCumpridos, recomendacoes, cumpridos }` (respostas `sim`, `nao`, `na`; `na` num item exigido conta como sem resposta).
+- `eadtools.checklist.converter( respostasAD, respostasAB )` → `{ respostas, origem, pendentes }`: um item de AB vem como "cumpre" quando todos os itens de AD correspondentes estão cumpridos ou não se aplicam (e ao menos um cumprido). As respostas já dadas em AB ficam. A conversão só vai de AD para AB: AD é mais exigente.
+- `eadtools.checklist.comentario( lista, resultado, notas )`: texto para o comentário da avaliação.
+- `eadtools.checklist.estatisticas( texto )` e `.indicios( lista, texto, { vermelhasIntro, reversoes } )`: indícios automáticos por item (tamanho, imagens, infocaixa, curiosidades, referências, ligações vermelhas na introdução, reversões).
+
+O progresso fica em `mw.storage`, na chave `eadtools-checklist-<candidatura>` (30 dias): `{ OQAD: { respostas, notas }, OQAB: { respostas, notas }, recandidatura }`. As respostas convertidas não são gravadas: acompanham a OQAD.

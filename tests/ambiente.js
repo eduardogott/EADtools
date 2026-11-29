@@ -14,7 +14,8 @@ const path = require( 'path' );
 const { JSDOM, VirtualConsole } = require( 'jsdom' );
 
 const SRC = path.join( __dirname, '..', 'src' );
-const ARQUIVOS = [ 'EADtools-mensagens.js', 'EADtools-core.js', 'EADtools-processos.js', 'EADtools-analise.js', 'EADtools-passos.js', 'EADtools-encerrar.js' ];
+const ARQUIVOS = [ 'EADtools-mensagens.js', 'EADtools-core.js', 'EADtools-processos.js', 'EADtools-analise.js', 'EADtools-passos.js', 'EADtools-encerrar.js',
+	'EADtools-criterios.js', 'EADtools-avaliar.js' ];
 
 function silencioso() {
 	const vc = new VirtualConsole();

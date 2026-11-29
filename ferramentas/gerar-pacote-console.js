@@ -19,7 +19,9 @@ const files = [
 	'EADtools-processos.js',
 	'EADtools-analise.js',
 	'EADtools-passos.js',
-	'EADtools-encerrar.js'
+	'EADtools-encerrar.js',
+	'EADtools-criterios.js',
+	'EADtools-avaliar.js'
 ];
 const deps = [
 	'jquery.ui',
