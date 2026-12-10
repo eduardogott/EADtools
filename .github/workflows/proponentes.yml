@@ -1,0 +1,71 @@
+# Atualiza a lista de proponentes de candidaturas aprovadas, usada na conferência
+# "candidatou ao menos um verbete aprovado" de quem encerra:
+# 1. gera dados/proponentes.json (npm run proponentes) a partir das categorias de aprovadas;
+# 2. se mudou, grava o arquivo (e a cópia em wiki/) no main, num commit do robô;
+# 3. publica só a página Usuário:Hyperxzy/Scripts/EADtools-proponentes.json, com a
+#    senha de robô dos segredos WIKI_BOT_USER e WIKI_BOT_PASSWORD (sem eles, pula),
+#    no ambiente "wiki" (se ele exigir aprovação, a publicação espera por ela).
+# Roda todo dia 1.º de cada mês e pelo "Run workflow".
+name: Proponentes
+
+on:
+  schedule:
+    - cron: '23 3 1 * *'
+  workflow_dispatch:
+    inputs:
+      simular:
+        description: 'Só simular a publicação (gera e mostra o que mudaria, sem gravar nada)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: proponentes
+  cancel-in-progress: false
+
+jobs:
+  proponentes:
+    runs-on: ubuntu-latest
+    environment: wiki
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Gerar a lista
+        run: node ferramentas/gerar-proponentes.js
+
+      - name: Commitar dados/proponentes.json
+        if: ${{ !inputs.simular }}
+        run: |
+          mkdir -p wiki
+          cp dados/proponentes.json wiki/EADtools-proponentes.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/proponentes.json wiki/EADtools-proponentes.json
+          if git diff --cached --quiet; then
+            echo "Lista sem alterações."
+          else
+            git commit -m "Atualiza a lista de proponentes [skip ci]"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Publicar na wiki
+        env:
+          WIKI_BOT_USER: ${{ secrets.WIKI_BOT_USER }}
+          WIKI_BOT_PASSWORD: ${{ secrets.WIKI_BOT_PASSWORD }}
+          DRY_RUN: ${{ inputs.simular || false }}
+          PUBLICAR_SOMENTE: EADtools-proponentes.json
+        run: |
+          mkdir -p wiki
+          cp dados/proponentes.json wiki/EADtools-proponentes.json
+          total=$(node -e "const d=require('./dados/proponentes.json');console.log(Object.keys(d.proponentes).length)")
+          export WIKI_SUMMARY="Atualização da lista de proponentes do EADtools ($total proponentes)"
+          node ferramentas/publicar-wiki.js
