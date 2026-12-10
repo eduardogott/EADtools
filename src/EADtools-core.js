@@ -47,6 +47,8 @@ var uid = 0,
 			// Limite de versões lidas para conferir as contribuições ao artigo
 			maxVersoes: 2000,
 			docPage: 'Usuário:Hyperxzy/EADtools',
+			// Lista pronta de proponentes de candidaturas aprovadas (ferramentas/gerar-proponentes.js)
+			proponentesPage: 'Usuário:Hyperxzy/Scripts/EADtools-proponentes.json',
 			reportPage: 'Usuário Discussão:Hyperxzy/EADtools',
 			github: 'https://github.com/eduardogott/EADtools'
 		}

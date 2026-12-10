@@ -17,7 +17,8 @@ Como o repositório está organizado e como gerar, testar e publicar o EADtools.
 | `src/EADtools-avaliar.js` | Diálogo de avaliação (apoio, apoio para bom, não apoio, comentário) e diálogo da checklist |
 | `src/EADtools-abrir.js` | Abertura de candidaturas: "Candidatar…" no artigo, verificações, etapas (arquivar, criar, lista, aviso, discussão) e diálogo |
 | `src/EADtools.css` | Faixa, layout dos diálogos e modo escuro |
-| `ferramentas/` | Scripts em Node: verificar, gerar os arquivos da wiki, gerar o pacote de console, publicar na wiki e carregar no console a partir de um servidor local |
+| `ferramentas/` | Scripts em Node: verificar, gerar os arquivos da wiki, gerar o pacote de console, publicar na wiki, carregar no console a partir de um servidor local e gerar a lista de proponentes |
+| `dados/proponentes.json` | Lista de proponentes de candidaturas aprovadas, gerada por `npm run proponentes` e publicada como `Usuário:Hyperxzy/Scripts/EADtools-proponentes.json` (veja [Lista de proponentes](#lista-de-proponentes)) |
 | `tests/` | Testes em jsdom com API simulada; `tests/fixtures/` tem páginas reais (antes e depois de encerramentos de novembro de 2026) |
 | `wiki/` | **Gerado.** Conteúdo exato de cada página em `Usuário:Hyperxzy/Scripts/` (sem comentários, com o cabeçalho) e das páginas de documentação |
 | `dist/EADtools-console.js` | **Gerado.** Pacote único para colar no console |
@@ -43,6 +44,7 @@ npm install
 | `npm run console` | Gera `dist/EADtools-console.js` |
 | `npm run construir` | Verifica, testa e gera (`verificar`, `test`, `wiki` e `console`, nessa ordem) |
 | `npm run publicar` | Publica na wiki as páginas de `wiki/` que mudaram (veja [Publicar](#publicar-na-wiki)) |
+| `npm run proponentes` | Lê na wiki as candidaturas aprovadas e grava `dados/proponentes.json` (veja [Lista de proponentes](#lista-de-proponentes)) |
 
 O gerador da wiki tira os comentários com um analisador de JavaScript (não toca em strings nem em expressões regulares), acrescenta o cabeçalho (`@target` para o carregador, descrição, ligação para a documentação e o código-fonte, ligações para todos os arquivos, `<nowiki>`; no CSS, as mesmas linhas como comentários de CSS) e confere se o resultado continua válido. Para outro prefixo de páginas, use a variável `EADTOOLS_BASE`; para outra página de documentação, `EADTOOLS_DOC_PAGE`.
 
@@ -70,6 +72,16 @@ Dicas:
 - Sem sessão iniciada, o diálogo abre e a simulação funciona, mas as verificações de quem encerra ficam como "sem sessão".
 - O botão **Revisar alterações** mostra o diff de cada página: é a forma mais rápida de conferir uma mudança.
 - Para gravar de verdade, troque `dryRun: true` por `dryRun: false` no início do pacote, só numa candidatura que você vai mesmo encerrar.
+
+## Lista de proponentes
+
+Ao encerrar, o EADtools confere se quem encerra "candidatou ao menos um verbete aprovado". A busca da wiki (`insource:` nas categorias de aprovadas) falha com frequência e não acha candidaturas antigas, por isso o EADtools lê antes uma lista pronta, `Usuário:Hyperxzy/Scripts/EADtools-proponentes.json`; se a pessoa não estiver nela, usa a busca. A mensagem do diálogo diz a data da lista.
+
+Para atualizar (de tempos em tempos, por exemplo uma vez por mês):
+
+1. `npm run proponentes`: lê os membros de `eadtools.paginas.categoriasAprovadas` e o proponente de cada candidatura (com `eadtools.candidatura.ler`), com pausa entre os lotes e nova tentativa quando a wiki pede para esperar. Leva alguns minutos.
+2. Confira o diff de `dados/proponentes.json`. As candidaturas sem proponente identificado ficam em `semProponente`; quem faltar pode ser acrescentado à mão em `manuais` (`{ "Usuário": [ "página" ] }`), que o gerador mantém.
+3. Faça o commit no `main` (por pull request). O Actions copia o arquivo para `wiki/EADtools-proponentes.json`, e a publicação o grava na wiki como as demais páginas. Por ser uma subpágina `.json` de usuário, só o dono da conta (e administradores de interface) pode editá-la.
 
 ## Versões
 

@@ -116,7 +116,7 @@ window.eadtoolsConfig = { dryRun: true };
 * Os grupos dos avaliadores são os atuais.
 * Na ELD, a conferência de quem avalia usa o total de edições e a data de registro; a regra conta as edições no domínio principal e a primeira edição.
 * A checklist existe só para artigos; listas, portais e tópicos ficam para uma próxima versão.
-* A busca por candidaturas aprovadas de quem encerra usa a busca da wiki e pode não encontrar candidaturas antigas.
+* A conferência "candidatou ao menos um verbete aprovado" usa uma [[Usuário:Hyperxzy/Scripts/EADtools-proponentes.json|lista de proponentes]] atualizada de tempos em tempos (o diálogo mostra a data) e, para quem não está nela, a busca da wiki, que pode não encontrar candidaturas antigas.
 * Nas revalidações de várias páginas, as seções da lista de ex-destacados e do repertório dos bons ficam como tarefa manual.
 
 == Relatar problemas ==

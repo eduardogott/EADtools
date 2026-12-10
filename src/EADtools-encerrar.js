@@ -225,14 +225,81 @@ eadtools.contribuicoes = function ( versoes, ate ) {
 	return { porUsuario: porUsuario, tamanho: tamanho };
 };
 
-/** O usuário propôs alguma candidatura aprovada? (busca nas categorias de aprovadas) */
+/**
+ * Lista pronta de proponentes de candidaturas aprovadas (gerada por
+ * ferramentas/gerar-proponentes.js e publicada em eadtools.config.proponentesPage).
+ * Resolve com { atualizado, proponentes: { usuário: [ páginas ] } } ou null
+ * (página ausente ou inválida). Lida uma vez por carregamento.
+ */
+eadtools.listaProponentes = function () {
+	if ( !eadtools.listaProponentesPromessa ) {
+		eadtools.listaProponentesPromessa = eadtools.read( [ eadtools.config.proponentesPage ] ).then( function ( pags ) {
+			var p = pags[ eadtools.config.proponentesPage ];
+
+			return p && p.exists ? eadtools.lerListaProponentes( p.text ) : null;
+		}, function () {
+			return $.Deferred().resolve( null ).promise();
+		} );
+	}
+	return eadtools.listaProponentesPromessa;
+};
+
+/** JSON da lista → { atualizado, proponentes } com os nomes normalizados (os "manuais" somados), ou null */
+eadtools.lerListaProponentes = function ( texto ) {
+	var dados,
+		out = {};
+
+	try {
+		dados = JSON.parse( texto );
+	} catch ( e ) {
+		return null;
+	}
+	if ( !dados || typeof dados.proponentes !== 'object' ) {
+		return null;
+	}
+	[ dados.proponentes, dados.manuais || {} ].forEach( function ( grupo ) {
+		Object.keys( grupo ).forEach( function ( u ) {
+			var k = wt.titulo( u ),
+				v = grupo[ u ];
+
+			out[ k ] = ( out[ k ] || [] ).concat( Array.isArray( v ) ? v : [ v ] );
+		} );
+	} );
+	return { atualizado: dados.atualizado || null, proponentes: out };
+};
+
+/**
+ * O usuário propôs alguma candidatura aprovada? Primeiro na lista pronta de
+ * proponentes; se não estiver lá, na busca das categorias de aprovadas.
+ * Resolve com { pagina, fonte: 'lista'|'busca'|'guardada', atualizado }, null
+ * (não encontrado; { lista } diz se a lista foi lida) ou undefined (a busca falhou).
+ */
 eadtools.propostasAprovadas = function ( usuario ) {
 	var chave = 'eadtools-aprovada-' + usuario,
 		guardada = mw.storage.get( chave );
 
 	if ( guardada ) {
-		return $.Deferred().resolve( guardada ).promise();
+		return $.Deferred().resolve( { pagina: guardada, fonte: 'guardada' } ).promise();
 	}
+	return eadtools.listaProponentes().then( function ( lista ) {
+		var naLista = lista && lista.proponentes[ wt.titulo( usuario ) ];
+
+		if ( naLista && naLista.length ) {
+			return { pagina: naLista[ 0 ], fonte: 'lista', atualizado: lista.atualizado };
+		}
+		return buscarAprovada( usuario ).then( function ( pagina ) {
+			if ( pagina ) {
+				mw.storage.set( chave, pagina, 30 * 24 * 60 * 60 );
+				return { pagina: pagina, fonte: 'busca' };
+			}
+			// Sem a lista, como antes: null (nada) ou undefined (a busca falhou)
+			return lista ? { nenhuma: true, lista: lista, buscaFalhou: pagina === undefined } : pagina;
+		} );
+	} );
+};
+
+/** Busca nas categorias de candidaturas aprovadas: título, null (nada) ou undefined (falha) */
+function buscarAprovada( usuario ) {
 	return eadtools.api.get( {
 		action: 'query',
 		list: 'search',
@@ -264,15 +331,12 @@ eadtools.propostasAprovadas = function ( usuario ) {
 				}
 				return false;
 			} );
-			if ( achada ) {
-				mw.storage.set( chave, achada, 30 * 24 * 60 * 60 );
-			}
 			return achada;
 		} );
 	}, function () {
-		return undefined;
+		return $.Deferred().resolve( undefined ).promise();
 	} );
-};
+}
 
 /* ------------------------------------------------------------------ *
  * Preparação dos dados da candidatura
@@ -483,11 +547,17 @@ function verificacoesEncerrador( dados, $alvo ) {
 		item( 'aprovada', msg( 'ver-sem-sessao' ), 'talvez' );
 		return item;
 	}
-	eadtools.propostasAprovadas( usuario ).then( function ( achada ) {
-		if ( achada ) {
-			item( 'aprovada', $( '<span></span>' ).append( eadtools.ui.t( msg( 'ver-aprovada-sim' ) ), ' ', eadtools.ui.link( achada, wt.titulo( achada ).replace( /^Wikipédia:Escolha d[oa] \S+ em destaque\//, '' ) ) ), 'ok' );
+	eadtools.propostasAprovadas( usuario ).then( function ( r ) {
+		if ( r && r.pagina ) {
+			item( 'aprovada', $( '<span></span>' ).append(
+				eadtools.ui.t( msg( 'ver-aprovada-sim' ) ), ' ',
+				eadtools.ui.link( r.pagina, wt.titulo( r.pagina ).replace( /^Wikipédia:Escolha d[oa] \S+ em destaque\//, '' ) ),
+				r.fonte === 'lista' ? eadtools.ui.t( ' ' + msg( 'ver-aprovada-da-lista', r.atualizado || '?' ) ) : null
+			), 'ok' );
+		} else if ( r && r.lista ) {
+			item( 'aprovada', msg( r.buscaFalhou ? 'ver-aprovada-nao-lista-erro' : 'ver-aprovada-nao-lista', r.lista.atualizado || '?' ), 'aviso' );
 		} else {
-			item( 'aprovada', msg( achada === undefined ? 'ver-aprovada-erro' : 'ver-aprovada-nao' ), 'aviso' );
+			item( 'aprovada', msg( r === undefined ? 'ver-aprovada-erro' : 'ver-aprovada-nao' ), 'aviso' );
 		}
 	} );
 	return item;

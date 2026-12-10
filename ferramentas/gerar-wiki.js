@@ -130,6 +130,17 @@ Object.keys( FILES ).forEach( ( f ) => {
 	console.log( f.padEnd( 24 ) + String( code.length ).padStart( 7 ) + ' → ' + text.length );
 } );
 
+// Lista de proponentes (dados/proponentes.json, de gerar-proponentes.js): JSON puro, sem cabeçalho
+const proponentes = path.join( root, 'dados', 'proponentes.json' );
+
+if ( fs.existsSync( proponentes ) ) {
+	const texto = fs.readFileSync( proponentes, 'utf8' );
+
+	JSON.parse( texto );
+	fs.writeFileSync( path.join( out, 'EADtools-proponentes.json' ), texto );
+	console.log( 'dados/proponentes.json → EADtools-proponentes.json' );
+}
+
 // Versão
 const version = ( function () {
 	const m = /version:\s*'([^']+)'/.exec( fs.readFileSync( path.join( dir, 'EADtools-core.js' ), 'utf8' ) );

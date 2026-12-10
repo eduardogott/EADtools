@@ -15,7 +15,8 @@
 		"wiki": "node ferramentas/gerar-wiki.js",
 		"console": "node ferramentas/gerar-pacote-console.js",
 		"construir": "npm run verificar && npm test && npm run wiki && npm run console",
-		"publicar": "node ferramentas/publicar-wiki.js"
+		"publicar": "node ferramentas/publicar-wiki.js",
+		"proponentes": "node ferramentas/gerar-proponentes.js"
 	},
 	"devDependencies": {
 		"acorn": "^8.11.0",

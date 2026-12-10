@@ -62,6 +62,7 @@ window.eadtoolsConfig = {
 	watchlist: 'nochange',  // 'preferences', 'watch', 'nochange' ou 'unwatch'
 	pausa: 400,             // milissegundos entre as edições
 	maxVersoes: 2000,       // versões lidas para conferir as contribuições (o resto é marcado como parcial)
+	proponentesPage: 'Usuário:Hyperxzy/Scripts/EADtools-proponentes.json',  // lista pronta de proponentes de aprovadas
 	messages: { 'faixa-encerrar': 'Fechar…' }  // trocar textos da interface
 };
 ```
