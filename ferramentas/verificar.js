@@ -60,7 +60,7 @@ global.window = {};
 // eslint-disable-next-line no-eval
 eval( fs.readFileSync( path.join( src, 'EADtools-mensagens.js' ), 'utf8' ) );
 const mensagens = global.window.eadtoolsMessages || {};
-const PREFIXOS = /^(?:core|faixa|menu|dlg|sit|ver|av|campo|etapa|previa|exec|pref|passo|aviso|erro|manual|voto|wikidata|aval|chk)-/;
+const PREFIXOS = /^(?:core|faixa|menu|dlg|sit|ver|av|campo|etapa|previa|exec|pref|passo|aviso|erro|manual|voto|wikidata|aval|chk|abr)-/;
 // Chaves montadas com sufixo no código: prefixo → sufixos possíveis
 const DINAMICAS = {
 	'exec-': [ 'gravada', 'sem-mudanca', 'pulada' ],
@@ -68,7 +68,9 @@ const DINAMICAS = {
 	'sit-indicacao-': [ 'destacado', 'bom' ],
 	'voto-': [ 'apoio', 'bom', 'contra', 'manter', 'remover', 'mudar' ],
 	'aval-opcao-': [ 'apoio', 'bom', 'boa', 'contra', 'manter', 'mudar', 'remover', 'comentario' ],
-	'chk-resp-': [ 'sim', 'nao', 'na' ]
+	'chk-resp-': [ 'sim', 'nao', 'na' ],
+	'abr-indicacao-': [ 'destacado', 'bom' ],
+	'abr-resultado-': [ 'destacado', 'bom', 'reprovada', 'interrompida', 'desconhecido' ]
 };
 let usadas = 0;
 
@@ -101,7 +103,7 @@ global.window = { eadtools: { version: versao } };
 // eslint-disable-next-line no-eval
 eval( fs.readFileSync( path.join( src, 'EADtools-processos.js' ), 'utf8' ) );
 const resumos = global.window.eadtools.resumos || {};
-const passos = fs.readFileSync( path.join( src, 'EADtools-passos.js' ), 'utf8' );
+const passos = [ 'EADtools-passos.js', 'EADtools-abrir.js' ].map( ( f ) => fs.readFileSync( path.join( src, f ), 'utf8' ) ).join( '\n' );
 const reResumo = /\bresumo\(\s*(?:[^'),]*\?\s*)?'([a-zA-Z]+)'(?:\s*:\s*'([a-zA-Z]+)')?/g;
 let r;
 

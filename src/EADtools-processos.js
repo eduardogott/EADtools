@@ -402,6 +402,33 @@ eadtools.avaliacoes = {
 	checklist: { EAD: true }
 };
 
+/* ------------------------------------------------------------------ *
+ * Abertura de candidaturas (WP:EAD, "Como apresentar uma candidatura" e
+ * "Recandidatura de um artigo"): modelo oficial, aviso no artigo, linha da
+ * lista de candidaturas e arquivamento da candidatura anterior
+ * ------------------------------------------------------------------ */
+eadtools.aberturas = {
+	EAD: {
+		processo: 'EAD',
+		// Modelo que a caixa "Criar proposta" da lista pré-carrega
+		modelo: 'Predefinição:EAD/Nova votação',
+		indicacoes: [ 'destacado', 'bom' ],
+		// Texto do campo "Indicação para:" do modelo
+		textoIndicacao: { destacado: 'artigo destacado', bom: 'artigo bom' },
+		// Aviso no topo do artigo
+		aviso: { destacado: 'Candidato a destaque', bom: 'Candidato a bom' },
+		// Estatuto atual do artigo (predefinição no artigo) e as indicações que ele ainda permite
+		estatutos: { 'Artigo destacado': [], 'Artigo bom': [ 'destacado' ] },
+		// Linha na tabela do tema, no fim, antes de {{fim}}
+		linhaLista: '{{#invoke:ECD|linha|$titulo}}',
+		marcaLista: '<!-- Liste as candidaturas abaixo desta linha -->',
+		// Recandidatura: só um mês depois do fim da anterior; ela vai para "/N", o primeiro número livre
+		mesesRecandidatura: 1,
+		maxArquivos: 30,
+		criterios: { destacado: 'Wikipédia:O que é um artigo em destaque?', bom: 'Wikipédia:O que é um artigo bom?' }
+	}
+};
+
 /** Ordem de detecção pelo prefixo da página */
 eadtools.ordemProcessos = [ 'EAD', 'ELD', 'EPD', 'ETD', 'RAD' ];
 
@@ -462,7 +489,13 @@ eadtools.resumos = {
 	registro: 'Registro: [[$1]] ($2)',
 	topico: 'Criação do tópico $1 ([[$2|consenso]])',
 	membro: 'Remoção da marcação do tópico candidato "$1" ([[$2|consenso]])',
-	wikidata: 'Emblema na ptwiki: $1 ([[:pt:$2|encerramento]]) #EADtools'
+	wikidata: 'Emblema na ptwiki: $1 ([[:pt:$2|encerramento]]) #EADtools',
+	// Abertura de candidaturas (EADtools-abrir.js)
+	abertura: 'Nova candidatura: [[$1]] a $2',
+	aberturaLista: 'Nova candidatura: [[$1|$2]] ($3)',
+	aberturaAviso: 'Candidato a $1 ([[$2|candidatura]])',
+	aberturaArquivo: 'Arquivamento da candidatura anterior, antes da nova candidatura',
+	aberturaDiscussao: 'Ligação para a candidatura anterior, arquivada em [[$1]]'
 };
 
 /** Rótulos dos resultados (no texto dos resumos e do comentário de conclusão) */

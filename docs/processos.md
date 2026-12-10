@@ -89,6 +89,32 @@ O EADtools foi escrito do zero, mas o AEC é como boa parte dos encerramentos é
 - Nas listas de candidaturas reprovadas o formato da linha variou ao longo do tempo; o EADtools usa o das entradas feitas à mão mais recentes de cada página.
 - Na `{{Predefinição:AD aleatório}}` e equivalentes, o `{{Rand|N}}` sorteia de 0 a N−1; como a comunidade mantém N igual ao maior número, a entrada mais nova só entra no sorteio depois da próxima. O EADtools segue essa convenção.
 
+## Abertura de candidaturas (EAD)
+
+Fonte: [WP:EAD/Instruções](https://pt.wikipedia.org/wiki/Wikipédia:Escolha_do_artigo_em_destaque/Instruções), seções "Como apresentar uma candidatura" e "Recandidatura de um artigo", conferidas em dezembro de 2026. Configuração em `eadtools.aberturas` ([`src/EADtools-processos.js`](../src/EADtools-processos.js)); código em [`src/EADtools-abrir.js`](../src/EADtools-abrir.js).
+
+| Regra | Como o EADtools confere |
+|---|---|
+| Só autorrevisores apresentam candidaturas | Direito `autopatrol`. Sem ele, o diálogo mostra o erro e só grava no modo de simulação |
+| O artigo cumpre todos os critérios (AD ou AB) | Confirmação "Li os critérios e o artigo cumpre todos eles", com links para WP:OQAD e WP:OQAB |
+| Uma candidatura anterior é arquivada antes: "…/NOMEDOARTIGO" vai para "…/NOMEDOARTIGO/1" (ou o primeiro número livre) | Lê o título e `/1` a `/30`; a etapa de arquivamento move a página (com a discussão) e é essencial |
+| Recandidatura só um mês depois do fim da anterior | Fim: a data do `{{Resultado EAD\|data=…}}` ou, sem ela, a última assinatura da página; mês de calendário (31/1 → 28/2) |
+| Recandidatura depois de reprovação deve dizer como cada problema foi corrigido | Aviso no diálogo |
+| Um artigo bom pode ser candidatado a destaque; um destacado, não | `{{Artigo bom}}`/`{{Artigo destacado}}` no artigo |
+
+| Etapa | Página | O que muda |
+|---|---|---|
+| Arquivar (só na recandidatura) | `Wikipédia:Escolha do artigo em destaque/Título` | Movida para `…/Título/N`, com a discussão, deixando um redirecionamento |
+| Candidatura (essencial) | `Wikipédia:Escolha do artigo em destaque/Título` | O modelo `Predefinição:EAD/Nova votação` como a caixa "Criar proposta" o pré-carrega (sem `<noinclude>`, com o conteúdo de `<includeonly>`): `{{EAD não concluída|{{subst:#time:Ymd|+40 days}}…}}`, o título do artigo no lugar de `{{subst:#titleparts:{{subst:PAGENAME}}|1|2}}`, "Indicação para: artigo destacado" ou "artigo bom", a categoria adicional com `sim` e os motivos com `~~~~` no lugar da linha da assinatura. A substituição na gravação preenche o prazo e a assinatura. Só cria sobre título livre, redirecionamento ou a página que a etapa anterior acabou de mover. Vigiada |
+| Lista | `Wikipédia:Escolha do artigo em destaque/Lista` | `{{#invoke:ECD\|linha\|Título}}` no fim da tabela do tema (antes do `{{fim}}` depois da marca `<!-- Liste as candidaturas abaixo desta linha -->`) |
+| Aviso | O artigo | `{{Candidato a destaque}}` ou `{{Candidato a bom}}` na primeira linha |
+| Discussão (só na recandidatura, quando há ligações) | `Discussão:Título` | As ligações para o título exato da candidatura (como o `ação1ligação` da `{{História do artigo}}`) passam para `…/Título/N` |
+| Páginas afluentes | — | Tarefa manual: conferir as outras páginas que ligavam à candidatura anterior |
+
+Resumos: `Nova candidatura: [[Título]] a artigo destacado`, `Nova candidatura: [[Wikipédia:…/Título|Título]] (Tema)`, `Candidato a artigo destacado ([[Wikipédia:…/Título|candidatura]])`, `Arquivamento da candidatura anterior, antes da nova candidatura` e `Ligação para a candidatura anterior, arquivada em [[…/Título/1]]`, todos com o sufixo do EADtools.
+
+**Diferenças em relação ao [AAC](https://pt.wikipedia.org/wiki/Usuário:Heylenny/AAC.js)** (Assistente de Abertura de Candidaturas, de Heylenny), que serviu de inspiração: o EADtools arquiva a candidatura anterior em vez de recusar, confere o prazo de um mês e o estatuto atual, lê os temas e as categorias adicionais das próprias páginas, mostra o diff de cada edição antes de gravar, usa a interface e os resumos do EADtools e grava com detecção de conflito.
+
 ## Avaliação e checklist
 
 O botão **Avaliar…** grava uma linha no fim da seção de comentários, depois do último comentário e antes de "Conclusão do consenso" (ou do comentário `<!-- INSIRA {{Resultado…/2}} … -->`), como parágrafo próprio:

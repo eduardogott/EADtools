@@ -15,6 +15,7 @@ Como o repositório está organizado e como gerar, testar e publicar o EADtools.
 | `src/EADtools-encerrar.js` | Detecção da candidatura, faixa, diálogo, verificações, prévia, execução e preferências |
 | `src/EADtools-criterios.js` | Critérios de WP:OQAD e WP:OQAB, conversão entre eles e a lógica pura da checklist (resultado, comentário, indícios) |
 | `src/EADtools-avaliar.js` | Diálogo de avaliação (apoio, apoio para bom, não apoio, comentário) e diálogo da checklist |
+| `src/EADtools-abrir.js` | Abertura de candidaturas: "Candidatar…" no artigo, verificações, etapas (arquivar, criar, lista, aviso, discussão) e diálogo |
 | `src/EADtools.css` | Faixa, layout dos diálogos e modo escuro |
 | `ferramentas/` | Scripts em Node: verificar, gerar os arquivos da wiki, gerar o pacote de console, publicar na wiki e carregar no console a partir de um servidor local |
 | `tests/` | Testes em jsdom com API simulada; `tests/fixtures/` tem páginas reais (antes e depois de encerramentos de novembro de 2026) |
@@ -52,6 +53,7 @@ O gerador da wiki tira os comentários com um analisador de JavaScript (não toc
 | `tests/regressao.test.js` | Três encerramentos reais (artigo destacado, artigo bom e reprovada): cada etapa, aplicada ao texto de antes, tem de dar exatamente o texto de depois de cada página |
 | `tests/analise.test.js` | Datas, predefinições, leitura da candidatura (votos riscados, apoio para bom, voto substituído, o último de cada pessoa), encerramento da página, discussão, listas de candidaturas, repertórios, registros de reprovadas e interrompidas de cada processo, arquivo da revalidação, listagens, aleatórios e NovoCD, com páginas reais |
 | `tests/fluxo.test.js` | Preparar → planejar → gravar em cada processo (EAD, ELD, EPD, ETD, revalidação), simulação, falha da etapa essencial, Wikidata sem sessão, o diálogo inteiro e a faixa |
+| `tests/abertura.test.js` | Abertura de candidaturas com o modelo e a lista reais: temas, linha na tabela, página da candidatura, aviso, candidatura anterior e prazo, ligações da discussão, candidatura nova e recandidatura de ponta a ponta, verificações, etapa essencial, simulação e o diálogo |
 | `tests/seguranca.test.js` | Conteúdo da wiki não vira HTML no diálogo; títulos com caracteres de expressão regular; assinatura repetida; candidatura já encerrada |
 
 As bases de `tests/fixtures/` são recortadas nos trechos iguais entre antes e depois (com um comentário `<!-- [recortado: N linhas] -->` no lugar), mantendo títulos de seção e de tabela.
@@ -129,7 +131,9 @@ O carregador só age nas páginas do domínio Wikipédia que começam por `Escol
 2. Acrescente a definição em `MediaWiki:Gadgets-definition`, **nesta ordem**:
 
    ```
-   * EADtools[ResourceLoader|dependencies=jquery.ui,mediawiki.api,mediawiki.ForeignApi,mediawiki.util,mediawiki.user,mediawiki.storage,mediawiki.notification|namespaces=4]|EADtools-mensagens.js|EADtools-core.js|EADtools-processos.js|EADtools-analise.js|EADtools-passos.js|EADtools-encerrar.js|EADtools-criterios.js|EADtools-avaliar.js|EADtools.css
+   * EADtools[ResourceLoader|dependencies=jquery.ui,mediawiki.api,mediawiki.ForeignApi,mediawiki.util,mediawiki.user,mediawiki.storage,mediawiki.notification|namespaces=4]|EADtools-mensagens.js|EADtools-core.js|EADtools-processos.js|EADtools-analise.js|EADtools-passos.js|EADtools-encerrar.js|EADtools-criterios.js|EADtools-avaliar.js|EADtools-abrir.js|EADtools.css
    ```
+
+   Para o "Candidatar…" nos artigos, o gadget também precisa do domínio principal (`namespaces=0,4`).
 
 3. Crie `MediaWiki:Gadget-EADtools` com a descrição exibida nas preferências.

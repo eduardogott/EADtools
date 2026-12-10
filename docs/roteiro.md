@@ -22,7 +22,14 @@
 - [x] Riscar a avaliação anterior ao mudar de ideia
 - [x] Checklist de WP:OQAD e WP:OQAB, com indícios automáticos, conversão de AD para AB e uso do resultado na avaliação
 
+## Feito na 0.3
+
+- [x] Abertura de candidaturas à EAD pelo menu de ações do artigo (inspirada no AAC de Heylenny), com verificações, arquivamento da candidatura anterior, prazo de recandidatura, prévia e simulação
+
 ## A fazer
+
+- [ ] Abertura de candidaturas também na ELD, EPD e ETD, e de revalidações
+- [ ] Checklist antes de propor (hoje ela abre na página da candidatura)
 
 - [ ] Testar numa conta com sessão iniciada, em simulação, nas candidaturas abertas de cada processo, antes da primeira gravação de verdade
 - [ ] Painel nas listas de candidaturas com as que já passaram do prazo (a partir de `Categoria:!EADs a encerrar`)

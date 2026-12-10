@@ -1019,10 +1019,22 @@ eadtools.simular = function ( passos, ctx ) {
 	} );
 	return eadtools.read( titulos ).then( function ( pags ) {
 		ctx.paginas = pags;
+		ctx.movidas = {};
 		return marcadas.map( function ( p ) {
-			var info = pags[ p.titulo ] || { exists: false, text: '' },
+			// Página movida por uma etapa anterior: o título fica livre para a página nova
+			var info = ctx.movidas[ wt.titulo( p.titulo ) ] && p.tipo !== 'mover' ? { exists: false, text: '' } : ( pags[ p.titulo ] || { exists: false, text: '' } ),
 				out = { passo: p, antes: info.exists ? info.text : '', nova: !info.exists, avisos: [] };
 
+			if ( p.tipo === 'mover' ) {
+				ctx.movidas[ wt.titulo( p.titulo ) ] = p.destino;
+				out.mover = true;
+				out.depois = out.antes;
+				out.avisos.push( msg( 'previa-mover', p.titulo, p.destino ) );
+				if ( !info.exists ) {
+					out.erro = msg( 'erro-pagina-inexistente', p.titulo );
+				}
+				return out;
+			}
 			try {
 				if ( p.tipo === 'editar' && !info.exists ) {
 					throw new Error( msg( 'erro-pagina-inexistente', p.titulo ) );
@@ -1072,6 +1084,9 @@ eadtools.previa = function ( passos, ctx ) {
 					} );
 					if ( r.erro ) {
 						$sec.append( eadtools.ui.message( 'error', r.erro ) );
+						return null;
+					}
+					if ( r.mover ) {
 						return null;
 					}
 					if ( r.depois === r.antes ) {
@@ -1129,7 +1144,7 @@ eadtools.executarEdicao = function ( p, ctx ) {
 			if ( !r || !r.texto ) {
 				return { estado: 'sem-mudanca', avisos: ( r && r.avisos ) || [], info: info };
 			}
-			return eadtools.create( p.titulo, r.texto, r.resumo ).then( function ( x ) {
+			return eadtools.create( p.titulo, r.texto, r.resumo, r.watchlist ).then( function ( x ) {
 				return { estado: 'gravada', newrevid: x.newrevid, avisos: r.avisos || [], info: info, criada: true };
 			} );
 		}
@@ -1137,7 +1152,7 @@ eadtools.executarEdicao = function ( p, ctx ) {
 			var r = p.aplicar( conteudo, ctx, info );
 
 			avisos = ( r && r.avisos ) || [];
-			return r && r.texto !== conteudo ? { text: r.texto, summary: r.resumo } : null;
+			return r && r.texto !== conteudo ? { text: r.texto, summary: r.resumo, watchlist: r.watchlist } : null;
 		} ).then( function ( x ) {
 			return { estado: x.nochange ? 'sem-mudanca' : 'gravada', newrevid: x.newrevid, avisos: avisos, info: info };
 		} );
@@ -1146,6 +1161,32 @@ eadtools.executarEdicao = function ( p, ctx ) {
 			p.depois( res, ctx, res.info );
 		}
 		return res;
+	} );
+};
+
+/**
+ * Move uma página (com a discussão), deixando o redirecionamento. Resolve com
+ * { estado, avisos } ou rejeita com a mensagem. Etapa: { titulo, destino, resumo }.
+ */
+eadtools.executarMover = function ( p, ctx ) {
+	return eadtools.read( [ p.titulo, p.destino ] ).then( function ( pags ) {
+		if ( !pags[ p.titulo ].exists ) {
+			return $.Deferred().reject( msg( 'erro-pagina-inexistente', p.titulo ) ).promise();
+		}
+		if ( pags[ p.destino ].exists ) {
+			return $.Deferred().reject( msg( 'erro-destino-existe', p.destino ) ).promise();
+		}
+		return eadtools.post( {
+			action: 'move',
+			from: p.titulo,
+			to: p.destino,
+			reason: eadtools.withSuffix( p.resumo || '' ),
+			movetalk: 1
+		} ).then( function () {
+			ctx.movidas = ctx.movidas || {};
+			ctx.movidas[ wt.titulo( p.titulo ) ] = p.destino;
+			return { estado: 'gravada', avisos: [] };
+		} );
 	} );
 };
 
@@ -1223,14 +1264,16 @@ eadtools.executar = function ( passos, ctx, $log, $progresso ) {
 		}
 		p.paginaCandidatura = ctx.dados && ctx.dados.pagina;
 		try {
-			promessa = p.tipo === 'wikidata' ? eadtools.executarWikidata( p ) : eadtools.executarEdicao( p, ctx );
+			promessa = p.tipo === 'wikidata' ? eadtools.executarWikidata( p ) :
+				( p.tipo === 'mover' ? eadtools.executarMover( p, ctx ) : eadtools.executarEdicao( p, ctx ) );
 		} catch ( e ) {
 			promessa = $.Deferred().reject( e.message || String( e ) ).promise();
 		}
 		promessa.then( function ( r ) {
 			var texto = p.rotulo + ( p.titulo && p.tipo !== 'wikidata' ? ' — ' + p.titulo : '' );
 
-			log( r.estado, texto + ': ' + msg( 'exec-' + r.estado ), r.estado === 'gravada' && p.tipo !== 'wikidata' ? $( '<span></span>' ).append( ' (', linkVersao( p.titulo, r.newrevid ), ')' ) : null );
+			log( r.estado, texto + ': ' + msg( 'exec-' + r.estado ), r.estado === 'gravada' && p.tipo !== 'wikidata' ?
+				$( '<span></span>' ).append( ' (', p.tipo === 'mover' ? eadtools.ui.link( p.destino, '↗' ) : linkVersao( p.titulo, r.newrevid ), ')' ) : null );
 			( r.avisos || [] ).forEach( function ( x ) {
 				log( 'pulada', x );
 			} );

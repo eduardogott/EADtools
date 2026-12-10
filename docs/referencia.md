@@ -124,6 +124,23 @@ O EADtools expõe `window.eadtools` e dispara o hook `eadtools.ready` com ele.
 
 O catálogo fica em `eadtools.avaliacoes` (`src/EADtools-processos.js`): o código e o resumo de cada opção, as opções por processo, as regras de quem avalia (`EAD`: `extendedconfirmed` e um terço do conteúdo; `ELD`: 300 edições e 90 dias) e os resumos (`Avaliação: apoio`, `Avaliação: não apoio (a anterior foi riscada)`).
 
+## Abertura
+
+`src/EADtools-abrir.js` põe **Candidatar…** no menu de ações dos artigos (domínio principal, leitura da versão atual, sem redirecionamento) para quem tem `autopatrol` (ou no modo de simulação). O catálogo fica em `eadtools.aberturas.EAD` (`src/EADtools-processos.js`): modelo, texto de cada indicação, avisos, estatutos que ainda permitem indicação, linha e marca da lista, meses para recandidatar e quantos `/N` procurar.
+
+| Função (`eadtools.abertura`) | Uso |
+|---|---|
+| `temas( lista )`, `secoes( lista )`, `listados( lista )`, `temaListado( lista, título )` | Temas (seções `==` com a marca da tabela), seções com posição, títulos já listados e o tema em que um título está |
+| `inserirNaLista( lista, tema, título )` | A linha no fim da tabela do tema; erro se o título já estiver listado ou o tema não existir |
+| `categoriasExtras( modelo )`, `modeloLimpo( modelo )`, `paginaCandidatura( modelo, { titulo, indicacao, justificativa, categoria } )` | O texto da página da candidatura a partir do modelo oficial (erro se o modelo mudar) |
+| `temAviso( texto )`, `inserirAviso( texto, indicacao )`, `estatuto( texto )`, `indicacoesPermitidas( estatuto )` | Aviso e estatuto do artigo |
+| `anterior( texto )`, `liberadaEm( fim )`, `numeroArquivo( pagina, pags )`, `atualizarLigacoes( texto, pagina, destino )` | Candidaturas anteriores: resultado e fim, data em que se pode recandidatar, número para arquivar e ligações na discussão |
+| `titulosParaLer( título )`, `dados( título, pags )`, `verificar( dados, { agora, podePropor } )`, `planejar( dados, { indicacao, tema, justificativa, categoria } )` | Leitura de uma vez, dados, verificações (`{ id, estado, texto, bloqueia }`) e etapas |
+
+As etapas usam o mesmo formato e a mesma prévia e execução do encerramento. A abertura acrescentou o tipo `mover` (`{ titulo, destino, resumo }`, gravado por `eadtools.executarMover` com `movetalk`); na prévia, o título movido é tratado como página nova, e `ctx.movidas` diz às etapas seguintes o que foi movido. `eadtools.create( título, texto, resumo, watchlist )` aceita a vigilância, e o `aplicar` de uma etapa pode devolver `watchlist`.
+
+`eadtools.abrirCandidatura( título )` abre o diálogo.
+
 ## Checklist
 
 `src/EADtools-criterios.js` guarda os critérios e a lógica pura; `src/EADtools-avaliar.js`, o diálogo.

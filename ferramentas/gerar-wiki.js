@@ -54,6 +54,7 @@ const FILES = {
 	'EADtools-encerrar.js': 'EADtools — diálogo de encerramento',
 	'EADtools-criterios.js': 'EADtools — critérios WP:OQAD e WP:OQAB e a lógica da checklist',
 	'EADtools-avaliar.js': 'EADtools — avaliação das candidaturas e checklist',
+	'EADtools-abrir.js': 'EADtools — abertura de candidaturas',
 	'EADtools.css': 'EADtools — estilo'
 };
 
