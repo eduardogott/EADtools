@@ -1,6 +1,7 @@
 /**
  * EADtools — pacote para o console (gerado por gerar-pacote-console.js).
- * Abra uma candidatura (ex.: Wikipédia:Escolha do artigo em destaque/…), cole este
+ * Abra uma candidatura (ex.: Wikipédia:Escolha do artigo em destaque/…) ou um artigo
+ * (para o "Candidatar…" do menu de ações), cole este
  * arquivo inteiro no console e pressione Enter.
  * Simulação ligada: nada é gravado. Para gravar de verdade, troque para dryRun: false.
  */
@@ -8,7 +9,7 @@ window.eadtoolsConfig = Object.assign( { dryRun: true }, window.eadtoolsConfig |
 
 mw.loader.using( ["jquery.ui","mediawiki.api","mediawiki.ForeignApi","mediawiki.util","mediawiki.user","mediawiki.storage","mediawiki.notification"] ).then( function () {
 // Permite colar de novo sem duplicar a faixa
-$( '#eadtools-faixa, #ca-eadtools, #eadtools-console-css' ).remove();
+$( '#eadtools-faixa, #ca-eadtools, #ca-eadtools-candidatar, #eadtools-console-css' ).remove();
 delete window.eadtools;
 $( '<style id="eadtools-console-css"></style>' ).text( "/**\n * EADtools — estilo\n *\n * Faixa no topo da candidatura e layout mínimo dos diálogos. As cores usam as\n * variáveis do Codex (modo claro e escuro nativos), com o valor claro como\n * alternativa para skins sem elas.\n */\n\n/* ---------------- Faixa ---------------- */\n.eadtools-faixa {\n\tdisplay: flex;\n\tflex-wrap: wrap;\n\talign-items: center;\n\tgap: 6px 10px;\n\tmargin: 0 0 1em;\n\tpadding: 6px 10px;\n\tborder: 1px solid var( --border-color-base, #a2a9b1 );\n\tborder-left: 4px solid var( --border-color-progressive, #36c );\n\tborder-radius: 2px;\n\tbackground: var( --background-color-neutral-subtle, #f8f9fa );\n\tcolor: var( --color-base, #202122 );\n\tfont-size: 0.9em;\n\tline-height: 1.5;\n}\n\n.eadtools-marca {\n\tfont-weight: bold;\n\tcolor: var( --color-progressive, #36c );\n}\n\n.eadtools-faixa-texto {\n\tflex: 1 1 20em;\n}\n\n.eadtools-faixa .ui-button {\n\tfont-size: 0.95em;\n}\n\n.eadtools-faixa-prefs {\n\tfont-size: 0.9em;\n}\n\n.eadtools-simulacao {\n\tpadding: 0 6px;\n\tfont-size: 0.85em;\n}\n\n/* ---------------- Diálogos ---------------- */\n.eadtools-form {\n\tfont-size: 0.92em;\n\tline-height: 1.45;\n}\n\n.eadtools-form h3 {\n\tmargin: 1em 0 0.4em;\n\tpadding: 0;\n\tfont-size: 1.05em;\n\tfont-weight: bold;\n\tborder: 0;\n}\n\n.eadtools-form h3:first-child {\n\tmargin-top: 0;\n}\n\n.eadtools-row {\n\tmargin: 0.5em 0;\n}\n\n.eadtools-row > label {\n\tdisplay: block;\n\tfont-weight: bold;\n\tmargin-bottom: 2px;\n}\n\n.eadtools-input {\n\tbox-sizing: border-box;\n\twidth: 100%;\n\tpadding: 3px 5px;\n\tfont-family: inherit;\n\tfont-size: inherit;\n\tcolor: var( --color-base, #202122 );\n\tbackground: var( --background-color-base, #fff );\n}\n\ntextarea.eadtools-input {\n\tfont-family: monospace, monospace;\n\tfont-size: 0.95em;\n}\n\n.eadtools-help {\n\tcolor: var( --color-subtle, #54595d );\n\tfont-size: 0.9em;\n\tmargin: 2px 0 0;\n}\n\n.eadtools-check {\n\tmargin: 3px 0;\n}\n\n.eadtools-check input {\n\tmargin-right: 5px;\n\tvertical-align: middle;\n}\n\n.eadtools-msg {\n\tmargin: 0.5em 0;\n\tpadding: 0.4em 0.6em 0.4em 2em;\n\tposition: relative;\n}\n\n.eadtools-msg .ui-icon {\n\tposition: absolute;\n\tleft: 0.5em;\n\ttop: 0.5em;\n}\n\n.eadtools-situacao,\n.eadtools-avaliadores {\n\twidth: 100%;\n\tmargin: 0;\n\tfont-size: 0.95em;\n}\n\n.eadtools-situacao.wikitable th {\n\twidth: 13em;\n\ttext-align: left;\n}\n\n.eadtools-avaliadores-caixa {\n\tmax-height: 14em;\n\toverflow: auto;\n}\n\n.eadtools-verificacoes,\n.eadtools-lista-etapas,\n.eadtools-log {\n\tmargin: 0.3em 0 0.3em 0.2em;\n\tpadding: 0;\n\tlist-style: none;\n}\n\n.eadtools-verificacoes li,\n.eadtools-lista-etapas li,\n.eadtools-log li {\n\tmargin: 2px 0;\n}\n\n.eadtools-lista-etapas li input {\n\tmargin-right: 5px;\n\tvertical-align: middle;\n}\n\n.eadtools-manual {\n\tcolor: var( --color-subtle, #54595d );\n}\n\n.eadtools-etiqueta {\n\tdisplay: inline-block;\n\tpadding: 0 5px;\n\tborder-radius: 2px;\n\tfont-size: 0.85em;\n\tbackground: var( --background-color-warning-subtle, #fef6e7 );\n\tcolor: var( --color-base, #202122 );\n\tborder: 1px solid var( --border-color-warning, #fc3 );\n}\n\n.eadtools-mark {\n\tdisplay: inline-block;\n\twidth: 1.2em;\n\ttext-align: center;\n\tfont-weight: bold;\n}\n\n.eadtools-mark-ok {\n\tcolor: var( --color-success, #14866d );\n}\n\n.eadtools-mark-erro {\n\tcolor: var( --color-error, #d33 );\n}\n\n.eadtools-mark-aviso {\n\tcolor: var( --color-warning, #a66200 );\n}\n\n.eadtools-mark-talvez {\n\tcolor: var( --color-subtle, #54595d );\n}\n\n.eadtools-resultados .eadtools-check {\n\tdisplay: inline-block;\n\tmargin-right: 1.2em;\n}\n\n.eadtools-campos {\n\tmargin-top: 0.5em;\n}\n\n.eadtools-progresso {\n\theight: 1em;\n\tmargin: 0.5em 0;\n}\n\n/* ---------------- Avaliação e checklist ---------------- */\n.eadtools-criterio {\n\tmargin: 0.8em 0;\n\tpadding: 0.3em 0.7em 0.6em;\n\tborder: 1px solid var( --border-color-subtle, #c8ccd1 );\n\tborder-radius: 2px;\n}\n\n.eadtools-criterio legend {\n\tpadding: 0 4px;\n\tfont-weight: bold;\n}\n\n.eadtools-item-checklist {\n\tmargin: 0.5em 0;\n\tpadding-top: 0.4em;\n\tborder-top: 1px dotted var( --border-color-subtle, #c8ccd1 );\n}\n\n.eadtools-item-checklist:first-of-type {\n\tborder-top: 0;\n}\n\n.eadtools-item-texto .eadtools-etiqueta {\n\tmargin-left: 0.5em;\n}\n\n.eadtools-respostas .eadtools-check {\n\tdisplay: inline-block;\n\tmargin-right: 1.2em;\n}\n\n.eadtools-indicio {\n\tfont-size: 0.88em;\n\tcolor: var( --color-subtle, #54595d );\n}\n\n.eadtools-criterio textarea.eadtools-input {\n\tmargin-top: 0.3em;\n\tfont-family: inherit;\n}\n\n.eadtools-contador {\n\tposition: sticky;\n\ttop: 0;\n\tz-index: 1;\n\tpadding: 2px 0;\n\tbackground: var( --background-color-base, #fff );\n}\n\n.eadtools-acoes-checklist {\n\tdisplay: flex;\n\tflex-wrap: wrap;\n\tgap: 6px;\n\tmargin-top: 0.5em;\n}\n\n/* ---------------- Prévia ---------------- */\n.eadtools-previa-pagina {\n\tmargin-bottom: 1.2em;\n\tpadding-bottom: 0.6em;\n\tborder-bottom: 1px solid var( --border-color-subtle, #c8ccd1 );\n}\n\n.eadtools-previa-pagina h4 {\n\tmargin: 0 0 0.3em;\n\tfont-size: 1em;\n}\n\n.eadtools-diff {\n\twidth: 100%;\n\tfont-size: 0.85em;\n}\n\n.eadtools-pre {\n\tmax-height: 20em;\n\toverflow: auto;\n\twhite-space: pre-wrap;\n\tfont-size: 0.85em;\n}\n\n/* ---------------- Telas estreitas ---------------- */\n.eadtools-dialog-narrow .eadtools-situacao th {\n\twidth: auto;\n}\n\n@media screen and ( max-width: 600px ) {\n\t.eadtools-faixa {\n\t\tfont-size: 0.85em;\n\t}\n\n\t.eadtools-resultados .eadtools-check,\n\t.eadtools-respostas .eadtools-check {\n\t\tdisplay: block;\n\t}\n}\n\n/* ---------------- Modo escuro (o tema do jQuery UI só tem cores claras) ---------------- */\n@media screen {\n\thtml.skin-theme-clientpref-night .eadtools-dialog.ui-dialog,\n\thtml.skin-theme-clientpref-night .eadtools-dialog .ui-dialog-content,\n\thtml.skin-theme-clientpref-night .eadtools-dialog .ui-dialog-buttonpane {\n\t\tbackground: var( --background-color-base, #101418 );\n\t\tcolor: var( --color-base, #eaecf0 );\n\t\tborder-color: var( --border-color-base, #72777d );\n\t}\n\n\thtml.skin-theme-clientpref-night .eadtools-dialog .ui-dialog-titlebar {\n\t\tbackground: var( --background-color-neutral, #27292d );\n\t\tcolor: var( --color-emphasized, #f8f9fa );\n\t\tborder-color: var( --border-color-base, #72777d );\n\t}\n}\n\n@media screen and ( prefers-color-scheme: dark ) {\n\thtml.skin-theme-clientpref-os .eadtools-dialog.ui-dialog,\n\thtml.skin-theme-clientpref-os .eadtools-dialog .ui-dialog-content,\n\thtml.skin-theme-clientpref-os .eadtools-dialog .ui-dialog-buttonpane {\n\t\tbackground: var( --background-color-base, #101418 );\n\t\tcolor: var( --color-base, #eaecf0 );\n\t\tborder-color: var( --border-color-base, #72777d );\n\t}\n\n\thtml.skin-theme-clientpref-os .eadtools-dialog .ui-dialog-titlebar {\n\t\tbackground: var( --background-color-neutral, #27292d );\n\t\tcolor: var( --color-emphasized, #f8f9fa );\n\t\tborder-color: var( --border-color-base, #72777d );\n\t}\n}\n" ).appendTo( 'head' );
 
@@ -21,7 +22,8 @@ $( '<style id="eadtools-console-css"></style>' ).text( "/**\n * EADtools — est
  * {{PLURAL:$1|singular|plural}} escolhe a forma pelo número.
  * Prefixos: core- (núcleo), faixa-, menu-, dlg-, sit-, ver-, av-, campo-,
  * etapa-, previa-, exec-, pref- (interface), passo-, aviso-, erro-, manual-
- * (etapas), voto- e wikidata-.
+ * (etapas), voto-, wikidata-, aval- (avaliação), chk- (checklist) e abr-
+ * (abertura de candidaturas).
  *
  * Não ficam aqui o conteúdo gravado na wiki (resumos de edição, predefinições,
  * comentário de conclusão sugerido): esses estão em EADtools-processos.js.
@@ -105,6 +107,9 @@ window.eadtoolsMessages = {
 	'ver-aprovada-sim': 'candidatou ao menos um verbete aprovado:',
 	'ver-aprovada-nao': 'candidatou ao menos um verbete aprovado: não encontrei pela busca (confira)',
 	'ver-aprovada-erro': 'candidatou ao menos um verbete aprovado: a busca falhou (confira)',
+	'ver-aprovada-da-lista': '(lista de proponentes de $1)',
+	'ver-aprovada-nao-lista': 'candidatou ao menos um verbete aprovado: não está na lista de proponentes (de $1) nem na busca (confira)',
+	'ver-aprovada-nao-lista-erro': 'candidatou ao menos um verbete aprovado: não está na lista de proponentes (de $1), e a busca falhou (confira)',
 	'ver-contribuicoes-buscando': 'não tem contribuições significativas na página (buscando…)',
 	'ver-contribuicoes-nenhuma': 'não tem contribuições na página',
 	'ver-contribuicoes-algumas': 'tem $1 edição(ões) na página, com cerca de $2% do conteúdo (avalie se são significativas)',
@@ -210,6 +215,7 @@ window.eadtoolsMessages = {
 	/* ---------------- Erros ---------------- */
 	'erro-ja-encerrada': 'Esta candidatura já está encerrada.',
 	'erro-pagina-inexistente': 'A página $1 não existe.',
+	'erro-destino-existe': 'A página $1 já existe; nada foi movido.',
 	'erro-listagem-sem-base': 'Não há listagem anterior para criar $1.',
 	'erro-tabela': 'A tabela de $1 não foi encontrada.',
 	'erro-sem-numero': 'O número da listagem não foi calculado (a etapa da listagem não rodou).',
@@ -303,6 +309,7 @@ window.eadtoolsMessages = {
 	'previa-nova': '(página nova)',
 	'previa-resumo': 'Resumo: $1',
 	'previa-sem-mudanca': 'Sem alterações.',
+	'previa-mover': '$1 será movida para $2 (com a página de discussão), deixando um redirecionamento.',
 	'exec-titulo': 'Encerrando…',
 	'exec-gravada': 'gravada',
 	'exec-sem-mudanca': 'sem alterações',
@@ -324,7 +331,80 @@ window.eadtoolsMessages = {
 	'pref-vigiar-nochange': 'não mudar',
 	'pref-vigiar-unwatch': 'deixar de vigiar',
 	'pref-salvar': 'Salvar',
-	'pref-versao': 'Versão $1.'
+	'pref-versao': 'Versão $1.',
+
+	/* ---------------- Abertura de candidaturas ---------------- */
+	'abr-menu': 'Candidatar…',
+	'abr-menu-dica': 'Apresentar este artigo como candidato a destaque ou a bom (EADtools)',
+	'abr-titulo': 'Candidatar $1',
+	'abr-ajuda': 'Apresenta o artigo à Escolha do artigo em destaque como pedem as instruções: cria a página da candidatura a partir do modelo oficial, inclui a candidatura na lista e põe o aviso no artigo.',
+	'abr-verificacoes': 'Verificações',
+	'abr-ver-autorrevisor': 'Você é autorrevisor (só autorrevisores podem apresentar candidaturas)',
+	'abr-ver-autorrevisor-nao': 'Só autorrevisores podem apresentar candidaturas; você pode pedir a um autorrevisor que proponha o artigo',
+	'abr-ver-artigo-ok': 'O artigo existe e não é redirecionamento nem desambiguação',
+	'abr-ver-artigo-inexistente': 'O artigo $1 não existe',
+	'abr-ver-artigo-redirecionamento': 'A página é um redirecionamento: candidate o artigo de destino',
+	'abr-ver-artigo-desambiguacao': 'A página é uma desambiguação',
+	'abr-ver-aviso-nao': 'O artigo não tem aviso de candidatura',
+	'abr-ver-aviso-sim': 'O artigo já tem {{Candidato a destaque}} ou {{Candidato a bom}}: confira se há uma candidatura em andamento',
+	'abr-ver-estatuto-nenhum': 'O artigo ainda não é destacado nem bom',
+	'abr-ver-estatuto-bom': 'O artigo já é bom: só pode ser indicado para destaque',
+	'abr-ver-estatuto-destacado': 'O artigo já é destacado',
+	'abr-ver-livre': 'Não há candidatura anterior com este título',
+	'abr-ver-livre-redirecionamento': 'O título da candidatura é um redirecionamento, que será substituído pela nova candidatura',
+	'abr-ver-aberta': 'Já existe uma candidatura aberta para este artigo',
+	'abr-ver-arquivar': 'A candidatura anterior será arquivada em $1 antes da nova, como pedem as instruções',
+	'abr-ver-sem-numero': 'Não foi encontrado um número livre para arquivar a candidatura anterior: arquive-a à mão',
+	'abr-ver-listado': 'O artigo já está na lista de candidaturas ($1)',
+	'abr-ver-lista-ok': 'Lista de candidaturas lida',
+	'abr-ver-lista-erro': 'Não foi possível ler os temas da lista de candidaturas',
+	'abr-ver-prazo-ok': 'A candidatura anterior terminou em $1, há mais de um mês',
+	'abr-ver-prazo-nao': 'A candidatura anterior terminou em $1: o artigo só pode ser recandidatado a partir de $2',
+	'abr-ver-prazo-sem-data': 'Não foi possível ler a data do fim da candidatura anterior: confira se já passou um mês',
+	'abr-anteriores': 'Candidaturas anteriores:',
+	'abr-anterior-atual': 'atual',
+	'abr-resultado-aberta': 'aberta',
+	'abr-resultado-destacado': 'destacado',
+	'abr-resultado-bom': 'bom',
+	'abr-resultado-reprovada': 'reprovada',
+	'abr-resultado-interrompida': 'interrompida',
+	'abr-resultado-desconhecido': 'resultado não identificado',
+	'abr-bloqueado': 'Há um impedimento acima: a candidatura não pode ser aberta.',
+	'abr-candidatura': 'Candidatura',
+	'abr-indicacao': 'Indicação para',
+	'abr-indicacao-destacado': 'Artigo destacado',
+	'abr-indicacao-bom': 'Artigo bom',
+	'abr-tema': 'Tema',
+	'abr-tema-escolha': '(escolha o tema)',
+	'abr-tema-ajuda': 'Tabela da lista de candidaturas em que o artigo entra (no fim).',
+	'abr-categoria': 'Categoria adicional (opcional)',
+	'abr-categoria-nenhuma': '(nenhuma)',
+	'abr-categoria-ajuda': 'Parâmetro do modelo da candidatura que recebe "sim", quando a candidatura se encaixa nele.',
+	'abr-justificativa': 'Motivos da candidatura',
+	'abr-justificativa-ajuda': 'Por que o artigo cumpre os critérios. Em wikitexto; a assinatura e o prazo de 40 dias entram sozinhos.',
+	'abr-recandidatura-reprovada': 'A candidatura anterior foi reprovada: diga como cada problema apontado foi corrigido. Sem isso, a nova candidatura pode ser encerrada sumariamente.',
+	'abr-escolha': 'Escolha a indicação e o tema para ver as etapas.',
+	'abr-confirmo': 'Li os critérios e o artigo cumpre todos eles',
+	'abr-publicar': 'Candidatar',
+	'abr-passo-arquivar': 'Arquivar a candidatura anterior em $1',
+	'abr-passo-candidatura': 'Criar a página da candidatura (modelo oficial, prazo e assinatura)',
+	'abr-passo-lista': 'Incluir na lista de candidaturas ($1)',
+	'abr-passo-aviso': 'Pôr $1 no topo do artigo',
+	'abr-passo-discussao': 'Apontar as ligações da discussão do artigo para a candidatura arquivada ($1)',
+	'abr-manual-afluentes': 'Confira as outras páginas que ligam ao título da candidatura: as que se referiam à anterior devem apontar para $1.',
+	'abr-erro-modelo': 'O modelo $1 mudou e não tem mais os campos esperados (indicação e assinatura); abra a candidatura à mão.',
+	'abr-erro-justificativa': 'Escreva os motivos da candidatura.',
+	'abr-erro-categoria': 'O modelo não tem o parâmetro "$1".',
+	'abr-erro-existe': 'A página $1 já existe e não é um redirecionamento; nada foi gravado.',
+	'abr-erro-ja-listado': '$1 já está na lista de candidaturas.',
+	'abr-erro-tema': 'O tema "$1" não foi encontrado na lista de candidaturas.',
+	'abr-erro-tabela': 'Não foi possível identificar a tabela do tema "$1" na lista de candidaturas.',
+	'abr-erro-aviso': 'O artigo já tem um aviso de candidatura.',
+	'abr-exec-titulo': 'Abrindo a candidatura…',
+	'abr-exec-ok': 'Candidatura aberta.',
+	'abr-exec-falhas': 'Candidatura aberta com $1 falha(s): confira o registro acima e faça essas etapas à mão.',
+	'abr-exec-interrompido': 'A candidatura não foi aberta: uma etapa essencial falhou.',
+	'abr-exec-ver': 'Ver a candidatura'
 };
 
 /* ===== EADtools-core.js ===== */
@@ -340,7 +420,8 @@ window.eadtoolsMessages = {
  * simulação), as preferências e os componentes de interface. A análise das
  * páginas fica em EADtools-analise.js; as etapas de cada encerramento, em
  * EADtools-passos.js; o diálogo, em EADtools-encerrar.js; a avaliação e a checklist,
- * em EADtools-criterios.js e EADtools-avaliar.js.
+ * em EADtools-criterios.js e EADtools-avaliar.js; a abertura de candidaturas,
+ * em EADtools-abrir.js.
  *
  * Interface: somente o módulo nativo "jquery.ui" do MediaWiki (jQuery UI
  * 1.9.2: dialog, button, progressbar), controles nativos do HTML e classes
@@ -348,7 +429,7 @@ window.eadtoolsMessages = {
  * como no Ronda. Não usar APIs do jQuery UI 1.10+.
  *
  * Definição do gadget (MediaWiki:Gadgets-definition), nesta ordem:
- * * EADtools[ResourceLoader|dependencies=jquery.ui,mediawiki.api,mediawiki.ForeignApi,mediawiki.util,mediawiki.user,mediawiki.storage,mediawiki.notification]|EADtools-mensagens.js|EADtools-core.js|EADtools-processos.js|EADtools-analise.js|EADtools-passos.js|EADtools-encerrar.js|EADtools-criterios.js|EADtools-avaliar.js|EADtools.css
+ * * EADtools[ResourceLoader|dependencies=jquery.ui,mediawiki.api,mediawiki.ForeignApi,mediawiki.util,mediawiki.user,mediawiki.storage,mediawiki.notification]|EADtools-mensagens.js|EADtools-core.js|EADtools-processos.js|EADtools-analise.js|EADtools-passos.js|EADtools-encerrar.js|EADtools-criterios.js|EADtools-avaliar.js|EADtools-abrir.js|EADtools.css
  */
 /* global mw, $ */
 ( function () {
@@ -357,7 +438,7 @@ window.eadtoolsMessages = {
 var uid = 0,
 	api = new mw.Api( { parameters: { formatversion: 2 } } ),
 	eadtools = window.eadtools = {
-		version: '0.2.0',
+		version: '0.3.0',
 		api: api,
 		config: {
 			// Acrescentado ao fim de todo resumo de edição. Fixo: não vem das preferências.
@@ -376,6 +457,8 @@ var uid = 0,
 			// Limite de versões lidas para conferir as contribuições ao artigo
 			maxVersoes: 2000,
 			docPage: 'Usuário:Hyperxzy/EADtools',
+			// Lista pronta de proponentes de candidaturas aprovadas (ferramentas/gerar-proponentes.js)
+			proponentesPage: 'Usuário:Hyperxzy/Scripts/EADtools-proponentes.json',
 			reportPage: 'Usuário Discussão:Hyperxzy/EADtools',
 			github: 'https://github.com/eduardogott/EADtools'
 		}
@@ -616,14 +699,15 @@ eadtools.edit = function ( title, transform, novaTentativa ) {
 	} );
 };
 
-/** Cria uma página nova (falha se ela já existir) */
-eadtools.create = function ( title, text, summary ) {
+/** Cria uma página nova (falha se ela já existir); watchlist opcional ('watch'…) */
+eadtools.create = function ( title, text, summary, watchlist ) {
 	return eadtools.post( {
 		action: 'edit',
 		title: title,
 		text: text,
 		summary: summary,
-		createonly: true
+		createonly: true,
+		watchlist: watchlist || undefined
 	} ).then( function ( res ) {
 		res = ( res && res.edit ) || {};
 		return { nochange: false, newrevid: res.newrevid || null, created: true };
@@ -898,9 +982,9 @@ eadtools.noteError = function ( text ) {
  * Atualize junto com eadtools.version.
  */
 eadtools.news = [
-	'Novo botão "Avaliar…": apoio para destaque, apoio para bom, não apoio ou comentário, com a assinatura no lugar certo',
-	'Nova checklist dos critérios de WP:OQAD e WP:OQAB, que passa as respostas de destaque para bom',
-	'Quem muda de avaliação pode riscar a anterior como pedem as instruções'
+	'Novo "Candidatar…" no menu de ações do artigo: abre a candidatura à EAD com o modelo oficial, a lista e o aviso',
+	'Na recandidatura, a candidatura anterior é arquivada em "/N" e o prazo de um mês é conferido',
+	'Prévia de cada edição e modo de simulação também na abertura'
 ];
 
 /* ------------------------------------------------------------------ *
@@ -1343,6 +1427,33 @@ eadtools.avaliacoes = {
 	checklist: { EAD: true }
 };
 
+/* ------------------------------------------------------------------ *
+ * Abertura de candidaturas (WP:EAD, "Como apresentar uma candidatura" e
+ * "Recandidatura de um artigo"): modelo oficial, aviso no artigo, linha da
+ * lista de candidaturas e arquivamento da candidatura anterior
+ * ------------------------------------------------------------------ */
+eadtools.aberturas = {
+	EAD: {
+		processo: 'EAD',
+		// Modelo que a caixa "Criar proposta" da lista pré-carrega
+		modelo: 'Predefinição:EAD/Nova votação',
+		indicacoes: [ 'destacado', 'bom' ],
+		// Texto do campo "Indicação para:" do modelo
+		textoIndicacao: { destacado: 'artigo destacado', bom: 'artigo bom' },
+		// Aviso no topo do artigo
+		aviso: { destacado: 'Candidato a destaque', bom: 'Candidato a bom' },
+		// Estatuto atual do artigo (predefinição no artigo) e as indicações que ele ainda permite
+		estatutos: { 'Artigo destacado': [], 'Artigo bom': [ 'destacado' ] },
+		// Linha na tabela do tema, no fim, antes de {{fim}}
+		linhaLista: '{{#invoke:ECD|linha|$titulo}}',
+		marcaLista: '<!-- Liste as candidaturas abaixo desta linha -->',
+		// Recandidatura: só um mês depois do fim da anterior; ela vai para "/N", o primeiro número livre
+		mesesRecandidatura: 1,
+		maxArquivos: 30,
+		criterios: { destacado: 'Wikipédia:O que é um artigo em destaque?', bom: 'Wikipédia:O que é um artigo bom?' }
+	}
+};
+
 /** Ordem de detecção pelo prefixo da página */
 eadtools.ordemProcessos = [ 'EAD', 'ELD', 'EPD', 'ETD', 'RAD' ];
 
@@ -1403,7 +1514,13 @@ eadtools.resumos = {
 	registro: 'Registro: [[$1]] ($2)',
 	topico: 'Criação do tópico $1 ([[$2|consenso]])',
 	membro: 'Remoção da marcação do tópico candidato "$1" ([[$2|consenso]])',
-	wikidata: 'Emblema na ptwiki: $1 ([[:pt:$2|encerramento]]) #EADtools'
+	wikidata: 'Emblema na ptwiki: $1 ([[:pt:$2|encerramento]]) #EADtools',
+	// Abertura de candidaturas (EADtools-abrir.js)
+	abertura: 'Nova candidatura: [[$1]] a $2',
+	aberturaLista: 'Nova candidatura: [[$1|$2]] ($3)',
+	aberturaAviso: 'Candidato a $1 ([[$2|candidatura]])',
+	aberturaArquivo: 'Arquivamento da candidatura anterior, antes da nova candidatura',
+	aberturaDiscussao: 'Ligação para a candidatura anterior, arquivada em [[$1]]'
 };
 
 /** Rótulos dos resultados (no texto dos resumos e do comentário de conclusão) */
@@ -4937,14 +5054,81 @@ eadtools.contribuicoes = function ( versoes, ate ) {
 	return { porUsuario: porUsuario, tamanho: tamanho };
 };
 
-/** O usuário propôs alguma candidatura aprovada? (busca nas categorias de aprovadas) */
+/**
+ * Lista pronta de proponentes de candidaturas aprovadas (gerada por
+ * ferramentas/gerar-proponentes.js e publicada em eadtools.config.proponentesPage).
+ * Resolve com { atualizado, proponentes: { usuário: [ páginas ] } } ou null
+ * (página ausente ou inválida). Lida uma vez por carregamento.
+ */
+eadtools.listaProponentes = function () {
+	if ( !eadtools.listaProponentesPromessa ) {
+		eadtools.listaProponentesPromessa = eadtools.read( [ eadtools.config.proponentesPage ] ).then( function ( pags ) {
+			var p = pags[ eadtools.config.proponentesPage ];
+
+			return p && p.exists ? eadtools.lerListaProponentes( p.text ) : null;
+		}, function () {
+			return $.Deferred().resolve( null ).promise();
+		} );
+	}
+	return eadtools.listaProponentesPromessa;
+};
+
+/** JSON da lista → { atualizado, proponentes } com os nomes normalizados (os "manuais" somados), ou null */
+eadtools.lerListaProponentes = function ( texto ) {
+	var dados,
+		out = {};
+
+	try {
+		dados = JSON.parse( texto );
+	} catch ( e ) {
+		return null;
+	}
+	if ( !dados || typeof dados.proponentes !== 'object' ) {
+		return null;
+	}
+	[ dados.proponentes, dados.manuais || {} ].forEach( function ( grupo ) {
+		Object.keys( grupo ).forEach( function ( u ) {
+			var k = wt.titulo( u ),
+				v = grupo[ u ];
+
+			out[ k ] = ( out[ k ] || [] ).concat( Array.isArray( v ) ? v : [ v ] );
+		} );
+	} );
+	return { atualizado: dados.atualizado || null, proponentes: out };
+};
+
+/**
+ * O usuário propôs alguma candidatura aprovada? Primeiro na lista pronta de
+ * proponentes; se não estiver lá, na busca das categorias de aprovadas.
+ * Resolve com { pagina, fonte: 'lista'|'busca'|'guardada', atualizado }, null
+ * (não encontrado; { lista } diz se a lista foi lida) ou undefined (a busca falhou).
+ */
 eadtools.propostasAprovadas = function ( usuario ) {
 	var chave = 'eadtools-aprovada-' + usuario,
 		guardada = mw.storage.get( chave );
 
 	if ( guardada ) {
-		return $.Deferred().resolve( guardada ).promise();
+		return $.Deferred().resolve( { pagina: guardada, fonte: 'guardada' } ).promise();
 	}
+	return eadtools.listaProponentes().then( function ( lista ) {
+		var naLista = lista && lista.proponentes[ wt.titulo( usuario ) ];
+
+		if ( naLista && naLista.length ) {
+			return { pagina: naLista[ 0 ], fonte: 'lista', atualizado: lista.atualizado };
+		}
+		return buscarAprovada( usuario ).then( function ( pagina ) {
+			if ( pagina ) {
+				mw.storage.set( chave, pagina, 30 * 24 * 60 * 60 );
+				return { pagina: pagina, fonte: 'busca' };
+			}
+			// Sem a lista, como antes: null (nada) ou undefined (a busca falhou)
+			return lista ? { nenhuma: true, lista: lista, buscaFalhou: pagina === undefined } : pagina;
+		} );
+	} );
+};
+
+/** Busca nas categorias de candidaturas aprovadas: título, null (nada) ou undefined (falha) */
+function buscarAprovada( usuario ) {
 	return eadtools.api.get( {
 		action: 'query',
 		list: 'search',
@@ -4976,15 +5160,12 @@ eadtools.propostasAprovadas = function ( usuario ) {
 				}
 				return false;
 			} );
-			if ( achada ) {
-				mw.storage.set( chave, achada, 30 * 24 * 60 * 60 );
-			}
 			return achada;
 		} );
 	}, function () {
-		return undefined;
+		return $.Deferred().resolve( undefined ).promise();
 	} );
-};
+}
 
 /* ------------------------------------------------------------------ *
  * Preparação dos dados da candidatura
@@ -5195,11 +5376,17 @@ function verificacoesEncerrador( dados, $alvo ) {
 		item( 'aprovada', msg( 'ver-sem-sessao' ), 'talvez' );
 		return item;
 	}
-	eadtools.propostasAprovadas( usuario ).then( function ( achada ) {
-		if ( achada ) {
-			item( 'aprovada', $( '<span></span>' ).append( eadtools.ui.t( msg( 'ver-aprovada-sim' ) ), ' ', eadtools.ui.link( achada, wt.titulo( achada ).replace( /^Wikipédia:Escolha d[oa] \S+ em destaque\//, '' ) ) ), 'ok' );
+	eadtools.propostasAprovadas( usuario ).then( function ( r ) {
+		if ( r && r.pagina ) {
+			item( 'aprovada', $( '<span></span>' ).append(
+				eadtools.ui.t( msg( 'ver-aprovada-sim' ) ), ' ',
+				eadtools.ui.link( r.pagina, wt.titulo( r.pagina ).replace( /^Wikipédia:Escolha d[oa] \S+ em destaque\//, '' ) ),
+				r.fonte === 'lista' ? eadtools.ui.t( ' ' + msg( 'ver-aprovada-da-lista', r.atualizado || '?' ) ) : null
+			), 'ok' );
+		} else if ( r && r.lista ) {
+			item( 'aprovada', msg( r.buscaFalhou ? 'ver-aprovada-nao-lista-erro' : 'ver-aprovada-nao-lista', r.lista.atualizado || '?' ), 'aviso' );
 		} else {
-			item( 'aprovada', msg( achada === undefined ? 'ver-aprovada-erro' : 'ver-aprovada-nao' ), 'aviso' );
+			item( 'aprovada', msg( r === undefined ? 'ver-aprovada-erro' : 'ver-aprovada-nao' ), 'aviso' );
 		}
 	} );
 	return item;
@@ -5731,10 +5918,22 @@ eadtools.simular = function ( passos, ctx ) {
 	} );
 	return eadtools.read( titulos ).then( function ( pags ) {
 		ctx.paginas = pags;
+		ctx.movidas = {};
 		return marcadas.map( function ( p ) {
-			var info = pags[ p.titulo ] || { exists: false, text: '' },
+			// Página movida por uma etapa anterior: o título fica livre para a página nova
+			var info = ctx.movidas[ wt.titulo( p.titulo ) ] && p.tipo !== 'mover' ? { exists: false, text: '' } : ( pags[ p.titulo ] || { exists: false, text: '' } ),
 				out = { passo: p, antes: info.exists ? info.text : '', nova: !info.exists, avisos: [] };
 
+			if ( p.tipo === 'mover' ) {
+				ctx.movidas[ wt.titulo( p.titulo ) ] = p.destino;
+				out.mover = true;
+				out.depois = out.antes;
+				out.avisos.push( msg( 'previa-mover', p.titulo, p.destino ) );
+				if ( !info.exists ) {
+					out.erro = msg( 'erro-pagina-inexistente', p.titulo );
+				}
+				return out;
+			}
 			try {
 				if ( p.tipo === 'editar' && !info.exists ) {
 					throw new Error( msg( 'erro-pagina-inexistente', p.titulo ) );
@@ -5784,6 +5983,9 @@ eadtools.previa = function ( passos, ctx ) {
 					} );
 					if ( r.erro ) {
 						$sec.append( eadtools.ui.message( 'error', r.erro ) );
+						return null;
+					}
+					if ( r.mover ) {
 						return null;
 					}
 					if ( r.depois === r.antes ) {
@@ -5841,7 +6043,7 @@ eadtools.executarEdicao = function ( p, ctx ) {
 			if ( !r || !r.texto ) {
 				return { estado: 'sem-mudanca', avisos: ( r && r.avisos ) || [], info: info };
 			}
-			return eadtools.create( p.titulo, r.texto, r.resumo ).then( function ( x ) {
+			return eadtools.create( p.titulo, r.texto, r.resumo, r.watchlist ).then( function ( x ) {
 				return { estado: 'gravada', newrevid: x.newrevid, avisos: r.avisos || [], info: info, criada: true };
 			} );
 		}
@@ -5849,7 +6051,7 @@ eadtools.executarEdicao = function ( p, ctx ) {
 			var r = p.aplicar( conteudo, ctx, info );
 
 			avisos = ( r && r.avisos ) || [];
-			return r && r.texto !== conteudo ? { text: r.texto, summary: r.resumo } : null;
+			return r && r.texto !== conteudo ? { text: r.texto, summary: r.resumo, watchlist: r.watchlist } : null;
 		} ).then( function ( x ) {
 			return { estado: x.nochange ? 'sem-mudanca' : 'gravada', newrevid: x.newrevid, avisos: avisos, info: info };
 		} );
@@ -5858,6 +6060,32 @@ eadtools.executarEdicao = function ( p, ctx ) {
 			p.depois( res, ctx, res.info );
 		}
 		return res;
+	} );
+};
+
+/**
+ * Move uma página (com a discussão), deixando o redirecionamento. Resolve com
+ * { estado, avisos } ou rejeita com a mensagem. Etapa: { titulo, destino, resumo }.
+ */
+eadtools.executarMover = function ( p, ctx ) {
+	return eadtools.read( [ p.titulo, p.destino ] ).then( function ( pags ) {
+		if ( !pags[ p.titulo ].exists ) {
+			return $.Deferred().reject( msg( 'erro-pagina-inexistente', p.titulo ) ).promise();
+		}
+		if ( pags[ p.destino ].exists ) {
+			return $.Deferred().reject( msg( 'erro-destino-existe', p.destino ) ).promise();
+		}
+		return eadtools.post( {
+			action: 'move',
+			from: p.titulo,
+			to: p.destino,
+			reason: eadtools.withSuffix( p.resumo || '' ),
+			movetalk: 1
+		} ).then( function () {
+			ctx.movidas = ctx.movidas || {};
+			ctx.movidas[ wt.titulo( p.titulo ) ] = p.destino;
+			return { estado: 'gravada', avisos: [] };
+		} );
 	} );
 };
 
@@ -5935,14 +6163,16 @@ eadtools.executar = function ( passos, ctx, $log, $progresso ) {
 		}
 		p.paginaCandidatura = ctx.dados && ctx.dados.pagina;
 		try {
-			promessa = p.tipo === 'wikidata' ? eadtools.executarWikidata( p ) : eadtools.executarEdicao( p, ctx );
+			promessa = p.tipo === 'wikidata' ? eadtools.executarWikidata( p ) :
+				( p.tipo === 'mover' ? eadtools.executarMover( p, ctx ) : eadtools.executarEdicao( p, ctx ) );
 		} catch ( e ) {
 			promessa = $.Deferred().reject( e.message || String( e ) ).promise();
 		}
 		promessa.then( function ( r ) {
 			var texto = p.rotulo + ( p.titulo && p.tipo !== 'wikidata' ? ' — ' + p.titulo : '' );
 
-			log( r.estado, texto + ': ' + msg( 'exec-' + r.estado ), r.estado === 'gravada' && p.tipo !== 'wikidata' ? $( '<span></span>' ).append( ' (', linkVersao( p.titulo, r.newrevid ), ')' ) : null );
+			log( r.estado, texto + ': ' + msg( 'exec-' + r.estado ), r.estado === 'gravada' && p.tipo !== 'wikidata' ?
+				$( '<span></span>' ).append( ' (', p.tipo === 'mover' ? eadtools.ui.link( p.destino, '↗' ) : linkVersao( p.titulo, r.newrevid ), ')' ) : null );
 			( r.avisos || [] ).forEach( function ( x ) {
 				log( 'pulada', x );
 			} );
@@ -7175,6 +7405,864 @@ eadtools.botoesFaixa.push( {
 	acao: function ( det ) {
 		eadtools.abrirChecklist( det );
 	}
+} );
+
+}( window.eadtools ) );
+
+/* ===== EADtools-abrir.js ===== */
+/**
+ * EADtools — abertura de candidaturas
+ *
+ * No artigo, o menu de ações ganha "Candidatar…", que abre o diálogo para
+ * apresentar o artigo à Escolha do artigo em destaque, como pedem as
+ * instruções (WP:EAD, "Como apresentar uma candidatura"):
+ * - confere quem propõe (autorrevisor), o artigo (existe, não é
+ *   redirecionamento nem desambiguação, sem aviso de candidatura, estatuto
+ *   atual), a lista de candidaturas e as candidaturas anteriores (prazo de um
+ *   mês para recandidatar);
+ * - pede a indicação (destaque ou bom), o tema da lista, a categoria opcional
+ *   do modelo e a justificativa;
+ * - grava, com prévia de cada edição: a candidatura anterior arquivada em
+ *   "/N", a página da candidatura (a partir do modelo oficial, com o prazo e a
+ *   assinatura), a linha na tabela do tema, o aviso no topo do artigo e, na
+ *   discussão do artigo, a ligação para a candidatura arquivada.
+ */
+/* global mw, $ */
+( function ( eadtools ) {
+'use strict';
+
+var wt = eadtools.wt,
+	datas = eadtools.datas;
+
+function msg() {
+	return eadtools.msg.apply( null, arguments );
+}
+
+/** Resumo de edição de eadtools.resumos, com $1, $2… */
+function resumo( chave ) {
+	var args = [].slice.call( arguments, 1 );
+
+	return String( eadtools.resumos[ chave ] ).replace( /\$(\d+)/g, function ( m, n ) {
+		return args[ n - 1 ] === undefined ? m : String( args[ n - 1 ] );
+	} );
+}
+
+/** Expressão de um título, aceitando espaço ou "_" e a primeira letra em qualquer caixa */
+function reTitulo( titulo ) {
+	var t = wt.titulo( titulo ),
+		primeira = t.charAt( 0 ),
+		resto = wt.escapeRegExp( t.slice( 1 ) ).replace( /\\? /g, '[ _]+' );
+
+	return ( primeira.toLowerCase() !== primeira.toUpperCase() ?
+		'[' + wt.escapeRegExp( primeira.toUpperCase() ) + wt.escapeRegExp( primeira.toLowerCase() ) + ']' :
+		wt.escapeRegExp( primeira ) ) + resto;
+}
+
+/** Data do {{Resultado EAD}}: "25 de novembro de 2026 às 20h33min (UTC)" (a hora vem depois) */
+function lerFim( texto ) {
+	var d = datas.ler( texto ),
+		h = /(?:^|\s)às\s+(\d{1,2})h(\d{2})/.exec( String( texto || '' ) );
+
+	if ( d && h && !d.getUTCHours() && !d.getUTCMinutes() ) {
+		d.setUTCHours( +h[ 1 ], +h[ 2 ] );
+	}
+	return d;
+}
+
+var RE_REDIRECT = /^\s*#(?:REDIRECIONAMENTO|REDIRECT|REDIRECIONA)\s*:?\s*\[\[/i;
+
+/* ------------------------------------------------------------------ *
+ * Funções puras (usadas pelo diálogo e pelos testes)
+ * ------------------------------------------------------------------ */
+
+var AB = eadtools.abertura = {
+
+	/** Configuração do processo (eadtools.aberturas) */
+	config: function ( id ) {
+		return eadtools.aberturas[ id || 'EAD' ];
+	},
+
+	/** Temas da lista de candidaturas: as seções "==" que têm a marca da tabela */
+	temas: function ( textoLista, cfg ) {
+		cfg = cfg || AB.config();
+		return AB.secoes( textoLista ).filter( function ( s ) {
+			return s.texto.indexOf( cfg.marcaLista ) !== -1;
+		} ).map( function ( s ) {
+			return s.nome;
+		} );
+	},
+
+	/** Seções de nível 2 da lista: [ { nome, inicio, fim, texto } ] (o nome sem ficheiros nem ligações) */
+	secoes: function ( texto ) {
+		var re = /^==(?!=)[ \t]*(.*?)[ \t]*==[ \t]*$/gm,
+			masc = wt.mascara( texto ),
+			achadas = [],
+			m;
+
+		while ( ( m = re.exec( masc ) ) ) {
+			achadas.push( { inicio: m.index, titulo: texto.slice( m.index, m.index + m[ 0 ].length ) } );
+		}
+		return achadas.map( function ( s, i ) {
+			var fim = achadas[ i + 1 ] ? achadas[ i + 1 ].inicio : texto.length,
+				nome = /^==[ \t]*(.*?)[ \t]*==[ \t]*$/.exec( s.titulo )[ 1 ]
+					.replace( /\[\[\s*(?:Ficheiro|Arquivo|File|Imagem|Image)\s*:[^\]]*\]\]/gi, '' )
+					.replace( /\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, '$1' )
+					.replace( /'{2,}/g, '' )
+					.trim();
+
+			return { nome: nome, inicio: s.inicio, fim: fim, texto: texto.slice( s.inicio, fim ) };
+		} );
+	},
+
+	/** Títulos já listados ({{#invoke:ECD|linha|Título}}) */
+	listados: function ( textoLista ) {
+		var re = /\{\{\s*#invoke\s*:\s*ECD\s*\|\s*linha\s*\|\s*([^|}]+)/gi,
+			masc = wt.mascara( textoLista ),
+			out = [],
+			m;
+
+		while ( ( m = re.exec( masc ) ) ) {
+			out.push( wt.titulo( m[ 1 ] ) );
+		}
+		return out;
+	},
+
+	/** Tema em que o título já está listado, ou null */
+	temaListado: function ( textoLista, titulo ) {
+		var achado = null;
+
+		AB.secoes( textoLista ).some( function ( s ) {
+			if ( AB.listados( s.texto ).indexOf( wt.titulo( titulo ) ) !== -1 ) {
+				achado = s.nome;
+				return true;
+			}
+			return false;
+		} );
+		if ( !achado && AB.listados( textoLista ).indexOf( wt.titulo( titulo ) ) !== -1 ) {
+			achado = '?';
+		}
+		return achado;
+	},
+
+	/** Acrescenta a linha no fim da tabela do tema (antes de {{fim}} ou "|}") */
+	inserirNaLista: function ( textoLista, tema, titulo, cfg ) {
+		cfg = cfg || AB.config();
+		var secao = null,
+			linha = eadtools.preencher( cfg.linhaLista, { titulo: wt.titulo( titulo ) } ),
+			marca,
+			re = /^[ \t]*(?:\{\{\s*[Ff]im\s*\}\}|\|\})[ \t]*$/gm,
+			m;
+
+		if ( AB.temaListado( textoLista, titulo ) ) {
+			throw new Error( msg( 'abr-erro-ja-listado', wt.titulo( titulo ) ) );
+		}
+		AB.secoes( textoLista ).some( function ( s ) {
+			if ( s.nome === tema ) {
+				secao = s;
+				return true;
+			}
+			return false;
+		} );
+		if ( !secao ) {
+			throw new Error( msg( 'abr-erro-tema', tema ) );
+		}
+		marca = secao.texto.indexOf( cfg.marcaLista );
+		if ( marca === -1 ) {
+			throw new Error( msg( 'abr-erro-tabela', tema ) );
+		}
+		re.lastIndex = marca;
+		m = re.exec( wt.mascara( secao.texto ) );
+		if ( !m ) {
+			throw new Error( msg( 'abr-erro-tabela', tema ) );
+		}
+		var pos = secao.inicio + m.index;
+
+		return textoLista.slice( 0, pos ) + linha + '\n' + textoLista.slice( pos );
+	},
+
+	/** Categorias opcionais do modelo: os parâmetros nomeados vazios de {{EAD não concluída}} */
+	categoriasExtras: function ( modelo ) {
+		var p = wt.encontrar( AB.modeloLimpo( modelo ), [ 'EAD não concluída' ] )[ 0 ],
+			params;
+
+		if ( !p ) {
+			return [];
+		}
+		params = wt.parametros( p.interno );
+		return Object.keys( params ).filter( function ( k ) {
+			return !/^\d+$/.test( k ) && !params[ k ];
+		} );
+	},
+
+	/** Modelo sem <noinclude> e com o conteúdo de <includeonly> (como no pré-carregamento) */
+	modeloLimpo: function ( modelo ) {
+		return String( modelo || '' )
+			.replace( /<noinclude\b[^>]*>[\s\S]*?<\/noinclude\s*>/gi, '' )
+			.replace( /<\/?includeonly\s*>/gi, '' );
+	},
+
+	/**
+	 * Texto da página da candidatura a partir do modelo oficial.
+	 * @param {string} modelo wikitexto de Predefinição:EAD/Nova votação
+	 * @param {Object} o { titulo, indicacao ('destacado'|'bom'), justificativa, categoria }
+	 */
+	paginaCandidatura: function ( modelo, o, cfg ) {
+		cfg = cfg || AB.config();
+		var t = AB.modeloLimpo( modelo ),
+			assinatura = '~~~~',
+			reIndicacao = /artigo destacado\s*\/\s*bom[ \t]*(?:<!--[\s\S]*?-->)?/i,
+			reAssinatura = /^([ \t]*:?[ \t]*)~~~~[ \t]*$/m,
+			reNome = /\{\{\s*subst\s*:\s*#titleparts\s*:\s*\{\{\s*subst\s*:\s*PAGENAME\s*\}\}\s*\|\s*1\s*\|\s*2\s*\}\}/gi,
+			justificativa = String( o.justificativa || '' ).replace( /\s*(?:--|—|–)?\s*~{3,5}\s*$/, '' ).trim(),
+			titulo = wt.titulo( o.titulo );
+
+		if ( !reIndicacao.test( t ) || !reAssinatura.test( t ) || !wt.tem( t, [ 'EAD não concluída' ] ) ) {
+			throw new Error( msg( 'abr-erro-modelo', cfg.modelo ) );
+		}
+		if ( !justificativa ) {
+			throw new Error( msg( 'abr-erro-justificativa' ) );
+		}
+		t = t.replace( reIndicacao, function () {
+			return cfg.textoIndicacao[ o.indicacao ];
+		} );
+		// O título vem do artigo, e não do nome da página: funciona com "/" no título
+		t = t.replace( reNome, function () {
+			return titulo;
+		} );
+		if ( o.categoria ) {
+			var p = wt.encontrar( t, [ 'EAD não concluída' ] )[ 0 ],
+				re = new RegExp( '(\\|\\s*' + wt.escapeRegExp( o.categoria ) + '\\s*=)[ \\t]*(?=\\||\\}\\}$)' ),
+				novo = p.texto.replace( re, '$1sim' );
+
+			if ( novo === p.texto ) {
+				throw new Error( msg( 'abr-erro-categoria', o.categoria ) );
+			}
+			t = t.slice( 0, p.inicio ) + novo + t.slice( p.fim );
+		}
+		return t.replace( reAssinatura, function ( m, prefixo ) {
+			return prefixo + justificativa + ' ' + assinatura;
+		} );
+	},
+
+	/** Aviso de candidatura já presente no artigo? */
+	temAviso: function ( texto, cfg ) {
+		cfg = cfg || AB.config();
+		return wt.encontrar( texto, Object.keys( cfg.aviso ).map( function ( k ) {
+			return cfg.aviso[ k ];
+		} ), true ).length > 0;
+	},
+
+	/** Aviso no topo do artigo */
+	inserirAviso: function ( texto, indicacao, cfg ) {
+		cfg = cfg || AB.config();
+		if ( AB.temAviso( texto, cfg ) ) {
+			throw new Error( msg( 'abr-erro-aviso' ) );
+		}
+		return '{{' + cfg.aviso[ indicacao ] + '}}\n' + String( texto ).replace( /^\s+/, '' );
+	},
+
+	/** Estatuto atual do artigo pela predefinição ({{Artigo destacado}}, {{Artigo bom}}), ou null */
+	estatuto: function ( texto, cfg ) {
+		cfg = cfg || AB.config();
+		var achado = null;
+
+		Object.keys( cfg.estatutos ).some( function ( predef ) {
+			if ( wt.encontrar( texto, [ predef ], true ).length ) {
+				achado = predef;
+				return true;
+			}
+			return false;
+		} );
+		return achado;
+	},
+
+	/** Indicações permitidas pelo estatuto atual */
+	indicacoesPermitidas: function ( estatuto, cfg ) {
+		cfg = cfg || AB.config();
+		return estatuto ? cfg.estatutos[ estatuto ].slice() : cfg.indicacoes.slice();
+	},
+
+	/**
+	 * Candidatura anterior: { aberta, resultado ('destacado'|'bom'|'reprovada'|'interrompida'|null), fim }
+	 * O fim é a data do {{Resultado EAD}}; sem ela, a última assinatura da página.
+	 */
+	anterior: function ( texto ) {
+		var cand = eadtools.candidatura.ler( texto ),
+			res = wt.encontrar( texto, [ 'Resultado EAD', 'Resultado ELD', 'Resultado EPD', 'Resultado ETD' ], true ).filter( function ( p ) {
+				return !/\/2$/.test( p.nome );
+			} )[ 0 ],
+			interrompida = wt.encontrar( texto, [ 'Candidatura interrompida' ], true )[ 0 ],
+			params = res ? wt.parametros( res.interno ) : {},
+			ass = datas.assinaturas( texto ),
+			out = { aberta: cand.aberta && !cand.fechada, resultado: null, fim: null, indicacao: cand.indicacao };
+
+		if ( interrompida ) {
+			out.resultado = 'interrompida';
+		} else if ( res ) {
+			out.resultado = { 1: 'destacado', 2: 'bom' }[ String( params.tipo || '' ).trim() ] || 'reprovada';
+		}
+		out.fim = lerFim( params.data || params[ '1' ] || '' ) || ( ass.length ? ass[ ass.length - 1 ].data : null );
+		return out;
+	},
+
+	/** Data a partir da qual se pode recandidatar (o fim da anterior + N meses) */
+	liberadaEm: function ( fim, cfg ) {
+		cfg = cfg || AB.config();
+		if ( !fim ) {
+			return null;
+		}
+		var d = new Date( fim.getTime() ),
+			dia = d.getUTCDate();
+
+		d.setUTCMonth( d.getUTCMonth() + cfg.mesesRecandidatura );
+		// 31 de janeiro + 1 mês = 28/29 de fevereiro, e não 3 de março
+		if ( d.getUTCDate() !== dia ) {
+			d.setUTCDate( 0 );
+		}
+		return d;
+	},
+
+	/** Primeiro número livre para arquivar a candidatura ("/1", "/2"…), pelas páginas lidas */
+	numeroArquivo: function ( pagina, pags, cfg ) {
+		cfg = cfg || AB.config();
+		for ( var n = 1; n <= cfg.maxArquivos; n++ ) {
+			var p = pags[ pagina + '/' + n ];
+
+			if ( !p || !p.exists ) {
+				return n;
+			}
+		}
+		return null;
+	},
+
+	/**
+	 * Troca, na discussão do artigo, as ligações para a candidatura que foi
+	 * arquivada (ex.: |acção1ligação= da {{História do artigo}}) pelo novo título.
+	 * Só troca o título inteiro (não "…/Título/1").
+	 */
+	atualizarLigacoes: function ( texto, pagina, destino ) {
+		var proc = /^(.*\/)([^/]*)$/.exec( wt.titulo( pagina ) ),
+			prefixo = proc[ 1 ].replace( /^Wikipédia:/, '' ),
+			re = new RegExp( '((?:Wikip[ée]dia|WP|Project)\\s*:\\s*' + wt.escapeRegExp( prefixo ).replace( /\\? /g, '[ _]+' ) + ')(' +
+				reTitulo( proc[ 2 ] ) + ')(?=[ \\t]*(?:\\||\\}\\}|\\]\\]|#|\\n|$))', 'g' ),
+			sufixo = destino.slice( wt.titulo( pagina ).length );
+
+		return String( texto ).replace( re, function ( m, a, b ) {
+			return a + b + sufixo;
+		} );
+	},
+
+	/** Páginas que a abertura lê de uma vez */
+	titulosParaLer: function ( titulo, cfg ) {
+		cfg = cfg || AB.config();
+		var proc = eadtools.processos[ cfg.processo ],
+			pagina = proc.prefixo + wt.titulo( titulo ),
+			out = [ wt.titulo( titulo ), 'Discussão:' + wt.titulo( titulo ), proc.lista, cfg.modelo, pagina ];
+
+		for ( var n = 1; n <= cfg.maxArquivos; n++ ) {
+			out.push( pagina + '/' + n );
+		}
+		return out;
+	},
+
+	/**
+	 * Dados da abertura a partir das páginas lidas.
+	 * @return {Object} { cfg, proc, titulo, pagina, artigo, discussao, lista, modelo, existente,
+	 *   anterior, anteriores: [ { pagina, n, resultado, fim, aberta } ], numero, destino, temas,
+	 *   categorias, estatuto, permitidas, temaListado }
+	 */
+	dados: function ( titulo, pags, cfg ) {
+		cfg = cfg || AB.config();
+		var proc = eadtools.processos[ cfg.processo ],
+			t = wt.titulo( titulo ),
+			pagina = proc.prefixo + t,
+			get = function ( x ) {
+				return pags[ x ] || { exists: false, text: '', pageprops: {} };
+			},
+			d = {
+				cfg: cfg,
+				proc: proc,
+				titulo: t,
+				pagina: pagina,
+				artigo: get( t ),
+				discussao: get( 'Discussão:' + t ),
+				lista: get( proc.lista ),
+				modelo: get( cfg.modelo ),
+				existente: get( pagina ),
+				anteriores: []
+			};
+
+		d.redirecionamento = d.existente.exists && ( d.existente.redirect || RE_REDIRECT.test( d.existente.text ) );
+		d.anterior = d.existente.exists && !d.redirecionamento ? AB.anterior( d.existente.text ) : null;
+		for ( var n = 1; n <= cfg.maxArquivos; n++ ) {
+			var p = get( pagina + '/' + n );
+
+			if ( p.exists && !p.redirect && !RE_REDIRECT.test( p.text ) ) {
+				d.anteriores.push( $.extend( { pagina: pagina + '/' + n, n: n }, AB.anterior( p.text ) ) );
+			}
+		}
+		if ( d.anterior ) {
+			d.numero = AB.numeroArquivo( pagina, pags, cfg );
+			d.destino = d.numero ? pagina + '/' + d.numero : null;
+		}
+		d.temas = d.lista.exists ? AB.temas( d.lista.text, cfg ) : [];
+		d.temaListado = d.lista.exists ? AB.temaListado( d.lista.text, t ) : null;
+		d.categorias = d.modelo.exists ? AB.categoriasExtras( d.modelo.text ) : [];
+		d.estatuto = d.artigo.exists ? AB.estatuto( d.artigo.text, cfg ) : null;
+		d.permitidas = AB.indicacoesPermitidas( d.estatuto, cfg );
+		return d;
+	},
+
+	/** A candidatura mais recente já encerrada (a do título principal ou o maior "/N") */
+	ultimaEncerrada: function ( d ) {
+		if ( d.anterior && !d.anterior.aberta ) {
+			return d.anterior;
+		}
+		var lista = d.anteriores.filter( function ( a ) {
+			return !a.aberta;
+		} );
+
+		return lista.length ? lista[ lista.length - 1 ] : null;
+	},
+
+	/**
+	 * Verificações antes de abrir: [ { id, estado ('ok'|'aviso'|'erro'|'talvez'), texto, bloqueia } ]
+	 * @param {Object} d dados
+	 * @param {Object} o { agora, podePropor }
+	 */
+	verificar: function ( d, o ) {
+		var out = [],
+			agora = o.agora || new Date(),
+			ultima = AB.ultimaEncerrada( d );
+
+		function item( id, estado, texto ) {
+			out.push( { id: id, estado: estado, texto: texto, bloqueia: estado === 'erro' } );
+		}
+
+		item( 'direito', o.podePropor ? 'ok' : 'erro', msg( o.podePropor ? 'abr-ver-autorrevisor' : 'abr-ver-autorrevisor-nao' ) );
+		if ( !d.artigo.exists ) {
+			item( 'artigo', 'erro', msg( 'abr-ver-artigo-inexistente', d.titulo ) );
+		} else if ( d.artigo.redirect || RE_REDIRECT.test( d.artigo.text ) ) {
+			item( 'artigo', 'erro', msg( 'abr-ver-artigo-redirecionamento' ) );
+		} else if ( d.artigo.pageprops && d.artigo.pageprops.disambiguation !== undefined ) {
+			item( 'artigo', 'erro', msg( 'abr-ver-artigo-desambiguacao' ) );
+		} else {
+			item( 'artigo', 'ok', msg( 'abr-ver-artigo-ok' ) );
+		}
+		if ( d.artigo.exists && AB.temAviso( d.artigo.text, d.cfg ) ) {
+			item( 'aviso', 'erro', msg( 'abr-ver-aviso-sim' ) );
+		} else {
+			item( 'aviso', 'ok', msg( 'abr-ver-aviso-nao' ) );
+		}
+		if ( !d.permitidas.length ) {
+			item( 'estatuto', 'erro', msg( 'abr-ver-estatuto-destacado' ) );
+		} else if ( d.estatuto ) {
+			item( 'estatuto', 'aviso', msg( 'abr-ver-estatuto-bom' ) );
+		} else {
+			item( 'estatuto', 'ok', msg( 'abr-ver-estatuto-nenhum' ) );
+		}
+		if ( d.anterior && d.anterior.aberta ) {
+			item( 'aberta', 'erro', msg( 'abr-ver-aberta' ) );
+		} else if ( d.anterior && !d.destino ) {
+			item( 'aberta', 'erro', msg( 'abr-ver-sem-numero' ) );
+		} else if ( d.anterior ) {
+			item( 'aberta', 'aviso', msg( 'abr-ver-arquivar', d.destino ) );
+		} else {
+			item( 'aberta', 'ok', msg( d.redirecionamento ? 'abr-ver-livre-redirecionamento' : 'abr-ver-livre' ) );
+		}
+		if ( d.temaListado ) {
+			item( 'lista', 'erro', msg( 'abr-ver-listado', d.temaListado ) );
+		} else if ( !d.lista.exists || !d.temas.length ) {
+			item( 'lista', 'erro', msg( 'abr-ver-lista-erro' ) );
+		} else {
+			item( 'lista', 'ok', msg( 'abr-ver-lista-ok' ) );
+		}
+		if ( !d.modelo.exists ) {
+			item( 'modelo', 'erro', msg( 'abr-erro-modelo', d.cfg.modelo ) );
+		}
+		if ( ultima ) {
+			var liberada = AB.liberadaEm( ultima.fim, d.cfg );
+
+			if ( !liberada ) {
+				item( 'prazo', 'aviso', msg( 'abr-ver-prazo-sem-data' ) );
+			} else if ( liberada > agora ) {
+				item( 'prazo', 'erro', msg( 'abr-ver-prazo-nao', datas.data( ultima.fim ), datas.data( liberada ) ) );
+			} else {
+				item( 'prazo', 'ok', msg( 'abr-ver-prazo-ok', datas.data( ultima.fim ) ) );
+			}
+		}
+		return out;
+	},
+
+	/**
+	 * Etapas da abertura, no formato das etapas do encerramento.
+	 * @param {Object} d dados
+	 * @param {Object} e { indicacao, tema, justificativa, categoria }
+	 */
+	planejar: function ( d, e ) {
+		var cfg = d.cfg,
+			passos = [],
+			rotuloInd = cfg.textoIndicacao[ e.indicacao ] || '?';
+
+		if ( d.anterior && d.destino ) {
+			passos.push( {
+				id: 'arquivar',
+				titulo: d.pagina,
+				destino: d.destino,
+				tipo: 'mover',
+				marcada: true,
+				critica: true,
+				rotulo: msg( 'abr-passo-arquivar', d.destino ),
+				resumo: resumo( 'aberturaArquivo' )
+			} );
+		}
+		passos.push( {
+			id: 'candidatura',
+			titulo: d.pagina,
+			tipo: 'editarOuCriar',
+			marcada: true,
+			critica: true,
+			titulos: [ cfg.modelo ],
+			rotulo: msg( 'abr-passo-candidatura' ),
+			aplicar: function ( texto, ctx ) {
+				var movida = ctx && ctx.movidas && ctx.movidas[ wt.titulo( d.pagina ) ];
+
+				// Só sobre página nova, redirecionamento ou a que a etapa anterior acabou de mover
+				if ( texto && !RE_REDIRECT.test( texto ) && !movida ) {
+					throw new Error( msg( 'abr-erro-existe', d.pagina ) );
+				}
+				var modelo = ctx && ctx.paginas && ctx.paginas[ cfg.modelo ] && ctx.paginas[ cfg.modelo ].exists ?
+					ctx.paginas[ cfg.modelo ].text : d.modelo.text;
+
+				return {
+					texto: AB.paginaCandidatura( modelo, { titulo: d.titulo, indicacao: e.indicacao, justificativa: e.justificativa, categoria: e.categoria }, cfg ),
+					resumo: resumo( 'abertura', d.titulo, rotuloInd ),
+					watchlist: 'watch'
+				};
+			}
+		} );
+		passos.push( {
+			id: 'lista',
+			titulo: d.proc.lista,
+			tipo: 'editar',
+			marcada: true,
+			rotulo: msg( 'abr-passo-lista', e.tema || '?' ),
+			aplicar: function ( texto ) {
+				return {
+					texto: AB.inserirNaLista( texto, e.tema, d.titulo, cfg ),
+					resumo: resumo( 'aberturaLista', d.pagina, d.titulo, e.tema )
+				};
+			}
+		} );
+		passos.push( {
+			id: 'aviso',
+			titulo: d.titulo,
+			tipo: 'editar',
+			marcada: true,
+			rotulo: msg( 'abr-passo-aviso', '{{' + ( cfg.aviso[ e.indicacao ] || '?' ) + '}}' ),
+			aplicar: function ( texto ) {
+				return {
+					texto: AB.inserirAviso( texto, e.indicacao, cfg ),
+					resumo: resumo( 'aberturaAviso', rotuloInd, d.pagina )
+				};
+			}
+		} );
+		if ( d.anterior && d.destino && d.discussao.exists &&
+			AB.atualizarLigacoes( d.discussao.text, d.pagina, d.destino ) !== d.discussao.text ) {
+			passos.push( {
+				id: 'discussao',
+				titulo: 'Discussão:' + d.titulo,
+				tipo: 'editar',
+				marcada: true,
+				rotulo: msg( 'abr-passo-discussao', d.destino ),
+				aplicar: function ( texto ) {
+					return {
+						texto: AB.atualizarLigacoes( texto, d.pagina, d.destino ),
+						resumo: resumo( 'aberturaDiscussao', d.destino )
+					};
+				}
+			} );
+		}
+		if ( d.anterior && d.destino ) {
+			passos.push( {
+				id: 'afluentes',
+				tipo: 'manual',
+				rotulo: msg( 'abr-manual-afluentes', d.destino ),
+				texto: msg( 'abr-manual-afluentes', d.destino ),
+				ligacoes: [ 'Especial:Páginas afluentes/' + d.pagina ]
+			} );
+		}
+		return passos;
+	}
+};
+
+/* ------------------------------------------------------------------ *
+ * Diálogo
+ * ------------------------------------------------------------------ */
+
+function podePropor() {
+	return eadtools.can( 'autopatrol' );
+}
+
+eadtools.abrirCandidatura = function ( titulo ) {
+	var cfg = AB.config(),
+		$carregando = eadtools.ui.dialog( { title: msg( 'abr-titulo', wt.titulo( titulo ) ), content: $( '<p></p>' ).text( msg( 'dlg-carregando' ) ), buttons: [] } );
+
+	return eadtools.read( AB.titulosParaLer( titulo, cfg ) ).then( function ( pags ) {
+		eadtools.ui.close( $carregando );
+		return formulario( AB.dados( titulo, pags, cfg ) );
+	}, function ( code, data ) {
+		eadtools.ui.close( $carregando );
+		eadtools.fail( code, data );
+	} );
+};
+
+function formulario( d ) {
+	var cfg = d.cfg,
+		$form = $( '<div class="eadtools-abrir"></div>' ),
+		nome = eadtools.ui.id( 'ind' ),
+		radios = {},
+		$tema = eadtools.ui.select( [ { value: '', label: msg( 'abr-tema-escolha' ) } ].concat( d.temas.map( function ( t ) {
+			return { value: t, label: t };
+		} ) ) ),
+		$categoria = eadtools.ui.select( [ { value: '', label: msg( 'abr-categoria-nenhuma' ) } ].concat( d.categorias.map( function ( c ) {
+			return { value: c, label: c.charAt( 0 ).toUpperCase() + c.slice( 1 ) };
+		} ) ) ),
+		$just = eadtools.ui.textarea( '', 7 ),
+		confirmo = eadtools.ui.checkbox( msg( 'abr-confirmo' ), false ),
+		$etapas = $( '<div class="eadtools-etapas"></div>' ),
+		desmarcadas = {},
+		passosAtuais = [],
+		verif = AB.verificar( d, { agora: new Date(), podePropor: podePropor() } ),
+		bloqueado = verif.some( function ( v ) {
+			// Sem o estatuto, a simulação ainda funciona
+			return v.bloqueia && !( v.id === 'direito' && eadtools.config.dryRun );
+		} ),
+		ultima = AB.ultimaEncerrada( d ),
+		$dlg;
+
+	if ( eadtools.config.dryRun ) {
+		$form.append( eadtools.ui.message( 'highlight', msg( 'dlg-simulacao' ) ) );
+	}
+	$form.append( $( '<p class="eadtools-help"></p>' ).append(
+		eadtools.ui.t( msg( 'abr-ajuda' ) ), ' ',
+		eadtools.ui.link( d.proc.instrucoes, msg( 'dlg-instrucoes' ) ), ' · ',
+		eadtools.ui.link( cfg.criterios.destacado, 'WP:OQAD' ), ' · ',
+		eadtools.ui.link( cfg.criterios.bom, 'WP:OQAB' )
+	) );
+
+	// Verificações
+	$form.append( $( '<h3></h3>' ).text( msg( 'abr-verificacoes' ) ) );
+	var $ul = $( '<ul class="eadtools-verificacoes"></ul>' ).appendTo( $form );
+
+	verif.forEach( function ( v ) {
+		$( '<li></li>' ).append( eadtools.ui.mark( v.estado ), ' ', eadtools.ui.t( v.texto ) ).appendTo( $ul );
+	} );
+	if ( d.anteriores.length || d.anterior ) {
+		var $ant = $( '<li></li>' ).append( eadtools.ui.mark( 'talvez' ), ' ', eadtools.ui.t( msg( 'abr-anteriores' ) ), ' ' ).appendTo( $ul );
+
+		( d.anterior ? d.anteriores.concat( [ $.extend( { pagina: d.pagina }, d.anterior ) ] ) : d.anteriores ).forEach( function ( a, i ) {
+			$ant.append( i ? ' · ' : '', eadtools.ui.link( a.pagina, a.pagina.slice( d.pagina.length ) || msg( 'abr-anterior-atual' ) ),
+				eadtools.ui.t( ' (' + ( a.aberta ? msg( 'abr-resultado-aberta' ) : msg( 'abr-resultado-' + ( a.resultado || 'desconhecido' ) ) ) +
+					( a.fim && !a.aberta ? ', ' + datas.data( a.fim ) : '' ) + ')' ) );
+		} );
+	}
+	if ( bloqueado ) {
+		$form.append( eadtools.ui.message( 'error', msg( 'abr-bloqueado' ) ) );
+	}
+
+	// Campos
+	$form.append( $( '<h3></h3>' ).text( msg( 'abr-candidatura' ) ) );
+	var $ind = $( '<div class="eadtools-resultados"></div>' );
+
+	cfg.indicacoes.forEach( function ( i ) {
+		var cb = eadtools.ui.checkbox( msg( 'abr-indicacao-' + i ), d.permitidas.length === 1 && d.permitidas[ 0 ] === i, 'radio', nome );
+
+		cb.$input.val( i ).prop( 'disabled', d.permitidas.indexOf( i ) === -1 ).on( 'change', atualizar );
+		radios[ i ] = cb;
+		$ind.append( cb.$element );
+	} );
+	$form.append(
+		$( '<div class="eadtools-row"></div>' ).append( $( '<label></label>' ).text( msg( 'abr-indicacao' ) ), $ind ),
+		eadtools.ui.row( msg( 'abr-tema' ), $tema, msg( 'abr-tema-ajuda' ) )
+	);
+	if ( d.categorias.length ) {
+		$form.append( eadtools.ui.row( msg( 'abr-categoria' ), $categoria, msg( 'abr-categoria-ajuda' ) ) );
+	}
+	if ( ultima && ultima.resultado === 'reprovada' ) {
+		$form.append( eadtools.ui.message( 'highlight', msg( 'abr-recandidatura-reprovada' ) ) );
+	}
+	$form.append( eadtools.ui.row( msg( 'abr-justificativa' ), $just, msg( 'abr-justificativa-ajuda' ) ) );
+
+	$form.append( $( '<h3></h3>' ).text( msg( 'dlg-etapas' ) ), $etapas, confirmo.$element );
+	$tema.on( 'change', atualizar );
+	$categoria.on( 'change', atualizar );
+	$just.on( 'input', atualizarBotoes );
+	confirmo.$input.on( 'change', atualizarBotoes );
+
+	function indicacao() {
+		var r = null;
+
+		Object.keys( radios ).forEach( function ( k ) {
+			if ( radios[ k ].isChecked() ) {
+				r = k;
+			}
+		} );
+		return r;
+	}
+
+	function escolha() {
+		return { indicacao: indicacao(), tema: $tema.val(), categoria: $categoria.val() || '', justificativa: $just.val() };
+	}
+
+	function completo() {
+		var e = escolha();
+
+		return !!e.indicacao && !!e.tema && !!e.justificativa.trim();
+	}
+
+	function atualizarBotoes() {
+		if ( !$dlg ) {
+			return;
+		}
+		var $p = $dlg.closest( '.ui-dialog' );
+
+		$p.find( '.eadtools-btn-previa' ).button( completo() && !bloqueado ? 'enable' : 'disable' );
+		$p.find( '.eadtools-btn-publicar' ).button( completo() && !bloqueado && confirmo.isChecked() &&
+			( podePropor() || eadtools.config.dryRun ) ? 'enable' : 'disable' );
+	}
+
+	function atualizar() {
+		var e = escolha();
+
+		$etapas.empty();
+		passosAtuais = [];
+		if ( !e.indicacao || !e.tema ) {
+			$etapas.append( $( '<p class="eadtools-help"></p>' ).text( msg( 'abr-escolha' ) ) );
+			atualizarBotoes();
+			return;
+		}
+		passosAtuais = AB.planejar( d, e );
+		var $lista = $( '<ul class="eadtools-lista-etapas"></ul>' ).appendTo( $etapas );
+
+		passosAtuais.forEach( function ( p ) {
+			var $li = $( '<li></li>' ).appendTo( $lista );
+
+			if ( p.tipo === 'manual' ) {
+				$li.addClass( 'eadtools-manual' ).append( $( '<span class="eadtools-etiqueta"></span>' ).text( msg( 'etapa-manual' ) ), ' ', eadtools.ui.t( p.rotulo ) );
+				return;
+			}
+			if ( desmarcadas[ p.id ] !== undefined ) {
+				p.marcada = !desmarcadas[ p.id ];
+			}
+			var cb = eadtools.ui.checkbox( p.rotulo, p.marcada );
+
+			cb.$input.prop( 'disabled', !!p.critica ).on( 'change', function () {
+				desmarcadas[ p.id ] = !cb.isChecked();
+				p.marcada = cb.isChecked();
+			} );
+			$li.append( cb.$element.children(), ' ', eadtools.ui.link( p.titulo, '↗' ).attr( 'title', p.titulo ) );
+		} );
+		atualizarBotoes();
+	}
+
+	/** Etapas com o texto atual dos campos e as caixas que a pessoa desmarcou */
+	function passosAgora() {
+		return AB.planejar( d, escolha() ).map( function ( p ) {
+			if ( !p.critica && desmarcadas[ p.id ] !== undefined ) {
+				p.marcada = !desmarcadas[ p.id ];
+			}
+			return p;
+		} );
+	}
+
+	function contexto() {
+		return { agora: new Date(), assinatura: '~~~~', oldid: {}, paginas: {}, movidas: {}, dados: { pagina: d.pagina } };
+	}
+
+	$dlg = eadtools.ui.dialog( {
+		title: msg( 'abr-titulo', d.titulo ),
+		content: $form,
+		width: 760,
+		buttons: [ {
+			text: msg( 'dlg-previa' ),
+			'class': 'eadtools-btn-previa',
+			click: function () {
+				eadtools.previa( passosAgora(), contexto() );
+			}
+		}, {
+			text: msg( 'abr-publicar' ),
+			'class': 'ui-priority-primary ui-button-blue eadtools-btn-publicar',
+			click: function () {
+				executar( $dlg, passosAgora(), contexto(), d );
+			}
+		}, {
+			text: msg( 'dlg-cancelar' ),
+			click: function () {
+				eadtools.ui.close( $dlg );
+			}
+		} ]
+	} );
+	atualizar();
+	return $dlg;
+}
+
+function executar( $dlg, passos, ctx, d ) {
+	var $log = $( '<ul class="eadtools-log"></ul>' ),
+		$prog = $( '<div class="eadtools-progresso"></div>' ).hide(),
+		$fim = $( '<div class="eadtools-fim"></div>' );
+
+	$dlg.empty().append( $( '<h3></h3>' ).text( msg( 'abr-exec-titulo' ) ), $prog, $log, $fim );
+	eadtools.ui.setBusy( $dlg, true );
+	eadtools.executar( passos, ctx, $log, $prog ).then( function ( r ) {
+		var $ul = $( '<ul></ul>' ),
+			ok = !r.interrompido;
+
+		r.manuais.forEach( function ( m ) {
+			var $li = $( '<li></li>' ).text( m.texto ).appendTo( $ul );
+
+			( m.ligacoes || [] ).forEach( function ( l ) {
+				$li.append( ' ', eadtools.ui.link( l ) );
+			} );
+		} );
+		$fim.append(
+			eadtools.ui.message( r.falhas.length ? 'error' : 'highlight', r.interrompido ? msg( 'abr-exec-interrompido' ) :
+				( r.falhas.length ? msg( 'abr-exec-falhas', r.falhas.length ) : msg( 'abr-exec-ok' ) ) ),
+			ok ? $( '<p></p>' ).append( eadtools.ui.link( d.pagina, msg( 'abr-exec-ver' ) ) ) : null,
+			r.manuais.length ? $( '<h3></h3>' ).text( msg( 'exec-manuais' ) ) : null,
+			r.manuais.length ? $ul : null,
+			eadtools.config.dryRun ? eadtools.ui.message( 'highlight', msg( 'exec-simulacao', eadtools.simulated.length ) ) : null
+		);
+		$dlg.dialog( 'option', 'buttons', [ {
+			text: msg( 'core-fechar' ),
+			'class': 'ui-priority-primary ui-button-blue',
+			click: function () {
+				eadtools.ui.close( $dlg );
+				if ( ok && !eadtools.config.dryRun ) {
+					location.href = mw.util.getUrl( d.pagina );
+				}
+			}
+		} ] );
+	} );
+}
+
+/* ------------------------------------------------------------------ *
+ * Início: no artigo (versão atual, leitura), o item no menu de ações
+ * ------------------------------------------------------------------ */
+
+eadtools.starters.push( function () {
+	var titulo = mw.config.get( 'wgPageName' );
+
+	if ( mw.config.get( 'wgNamespaceNumber' ) !== 0 || mw.config.get( 'wgAction' ) !== 'view' ||
+		!mw.config.get( 'wgArticleId' ) || mw.config.get( 'wgIsRedirect' ) ||
+		( mw.config.get( 'wgRevisionId' ) && mw.config.get( 'wgRevisionId' ) !== mw.config.get( 'wgCurRevisionId' ) ) ||
+		!( podePropor() || eadtools.config.dryRun ) ) {
+		return;
+	}
+	$( mw.util.addPortletLink( 'p-cactions', '#', msg( 'abr-menu' ), 'ca-eadtools-candidatar', msg( 'abr-menu-dica' ) ) ).on( 'click', function ( e ) {
+		e.preventDefault();
+		eadtools.abrirCandidatura( titulo );
+	} );
 } );
 
 }( window.eadtools ) );

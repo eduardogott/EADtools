@@ -11,6 +11,7 @@
 // [[Usuário:Hyperxzy/Scripts/EADtools-encerrar.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools-criterios.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools-avaliar.js]]
+// [[Usuário:Hyperxzy/Scripts/EADtools-abrir.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools.css]]
 //<nowiki>
 ( function ( eadtools ) {
@@ -368,6 +369,22 @@ eadtools.avaliacoes = {
 	checklist: { EAD: true }
 };
 
+eadtools.aberturas = {
+	EAD: {
+		processo: 'EAD',
+		modelo: 'Predefinição:EAD/Nova votação',
+		indicacoes: [ 'destacado', 'bom' ],
+		textoIndicacao: { destacado: 'artigo destacado', bom: 'artigo bom' },
+		aviso: { destacado: 'Candidato a destaque', bom: 'Candidato a bom' },
+		estatutos: { 'Artigo destacado': [], 'Artigo bom': [ 'destacado' ] },
+		linhaLista: '{{#invoke:ECD|linha|$titulo}}',
+		marcaLista: '<!-- Liste as candidaturas abaixo desta linha -->',
+		mesesRecandidatura: 1,
+		maxArquivos: 30,
+		criterios: { destacado: 'Wikipédia:O que é um artigo em destaque?', bom: 'Wikipédia:O que é um artigo bom?' }
+	}
+};
+
 eadtools.ordemProcessos = [ 'EAD', 'ELD', 'EPD', 'ETD', 'RAD' ];
 
 eadtools.naoCandidatura = /^(?:(?:Lista|Instruções|Newsletter|Arquivo|arquivo|Percurso|Cabeçalho|Introdução)(?:\/.*)?|Listagem(?: \d{4})?(?:\/.*)?|arquivo\/.*|Candidaturas (?:interrompidas|reprovadas)(?: .*)?|Ferramentas(?: para artigos em destaque)?|Votações até .*)$/;
@@ -413,7 +430,12 @@ eadtools.resumos = {
 	registro: 'Registro: [[$1]] ($2)',
 	topico: 'Criação do tópico $1 ([[$2|consenso]])',
 	membro: 'Remoção da marcação do tópico candidato "$1" ([[$2|consenso]])',
-	wikidata: 'Emblema na ptwiki: $1 ([[:pt:$2|encerramento]]) #EADtools'
+	wikidata: 'Emblema na ptwiki: $1 ([[:pt:$2|encerramento]]) #EADtools',
+	abertura: 'Nova candidatura: [[$1]] a $2',
+	aberturaLista: 'Nova candidatura: [[$1|$2]] ($3)',
+	aberturaAviso: 'Candidato a $1 ([[$2|candidatura]])',
+	aberturaArquivo: 'Arquivamento da candidatura anterior, antes da nova candidatura',
+	aberturaDiscussao: 'Ligação para a candidatura anterior, arquivada em [[$1]]'
 };
 
 eadtools.rotulosResultado = {

@@ -1,5 +1,5 @@
 == EADtools: avaliação e encerramento assistidos de EAD, ELD, EPD, ETD e revalidações ==
-Olá a todos. Apresento o '''[[Usuário:Hyperxzy/EADtools|EADtools]]''' (versão 0.2.0), um script de usuário para ajudar quem avalia e quem encerra candidaturas de conteúdo destacado e revalidações.
+Olá a todos. Apresento o '''[[Usuário:Hyperxzy/EADtools|EADtools]]''' (versão 0.3.0), um script de usuário para ajudar quem avalia e quem encerra candidaturas de conteúdo destacado e revalidações.
 
 '''Por que mais um script?''' Encerrar uma candidatura aprovada pede uma dúzia de edições em páginas diferentes (a candidatura, o artigo, a discussão, a lista, o repertório, o aleatório, a NovoCD, a listagem, a lista de espera, o arquivo, o Wikidata…), cada uma com o seu formato. O [[Usuário:VítoR Valente/AEC|Assistente de Encerramento de Candidaturas]] já automatiza boa parte disso, e foi a referência de como os encerramentos estão sendo feitos. O EADtools é uma ferramenta independente, escrita com outro foco: '''ver cada edição antes de gravar''' e '''não perder edições de outras pessoas'''.
 

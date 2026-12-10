@@ -11,6 +11,7 @@
 // [[Usuário:Hyperxzy/Scripts/EADtools-encerrar.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools-criterios.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools-avaliar.js]]
+// [[Usuário:Hyperxzy/Scripts/EADtools-abrir.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools.css]]
 //<nowiki>
 ( function ( eadtools ) {
@@ -203,13 +204,66 @@ eadtools.contribuicoes = function ( versoes, ate ) {
 	return { porUsuario: porUsuario, tamanho: tamanho };
 };
 
+eadtools.listaProponentes = function () {
+	if ( !eadtools.listaProponentesPromessa ) {
+		eadtools.listaProponentesPromessa = eadtools.read( [ eadtools.config.proponentesPage ] ).then( function ( pags ) {
+			var p = pags[ eadtools.config.proponentesPage ];
+
+			return p && p.exists ? eadtools.lerListaProponentes( p.text ) : null;
+		}, function () {
+			return $.Deferred().resolve( null ).promise();
+		} );
+	}
+	return eadtools.listaProponentesPromessa;
+};
+
+eadtools.lerListaProponentes = function ( texto ) {
+	var dados,
+		out = {};
+
+	try {
+		dados = JSON.parse( texto );
+	} catch ( e ) {
+		return null;
+	}
+	if ( !dados || typeof dados.proponentes !== 'object' ) {
+		return null;
+	}
+	[ dados.proponentes, dados.manuais || {} ].forEach( function ( grupo ) {
+		Object.keys( grupo ).forEach( function ( u ) {
+			var k = wt.titulo( u ),
+				v = grupo[ u ];
+
+			out[ k ] = ( out[ k ] || [] ).concat( Array.isArray( v ) ? v : [ v ] );
+		} );
+	} );
+	return { atualizado: dados.atualizado || null, proponentes: out };
+};
+
 eadtools.propostasAprovadas = function ( usuario ) {
 	var chave = 'eadtools-aprovada-' + usuario,
 		guardada = mw.storage.get( chave );
 
 	if ( guardada ) {
-		return $.Deferred().resolve( guardada ).promise();
+		return $.Deferred().resolve( { pagina: guardada, fonte: 'guardada' } ).promise();
 	}
+	return eadtools.listaProponentes().then( function ( lista ) {
+		var naLista = lista && lista.proponentes[ wt.titulo( usuario ) ];
+
+		if ( naLista && naLista.length ) {
+			return { pagina: naLista[ 0 ], fonte: 'lista', atualizado: lista.atualizado };
+		}
+		return buscarAprovada( usuario ).then( function ( pagina ) {
+			if ( pagina ) {
+				mw.storage.set( chave, pagina, 30 * 24 * 60 * 60 );
+				return { pagina: pagina, fonte: 'busca' };
+			}
+			return lista ? { nenhuma: true, lista: lista, buscaFalhou: pagina === undefined } : pagina;
+		} );
+	} );
+};
+
+function buscarAprovada( usuario ) {
 	return eadtools.api.get( {
 		action: 'query',
 		list: 'search',
@@ -241,15 +295,12 @@ eadtools.propostasAprovadas = function ( usuario ) {
 				}
 				return false;
 			} );
-			if ( achada ) {
-				mw.storage.set( chave, achada, 30 * 24 * 60 * 60 );
-			}
 			return achada;
 		} );
 	}, function () {
-		return undefined;
+		return $.Deferred().resolve( undefined ).promise();
 	} );
-};
+}
 
 eadtools.preparar = function ( det, textoCandidatura ) {
 	var proc = det.proc,
@@ -439,11 +490,17 @@ function verificacoesEncerrador( dados, $alvo ) {
 		item( 'aprovada', msg( 'ver-sem-sessao' ), 'talvez' );
 		return item;
 	}
-	eadtools.propostasAprovadas( usuario ).then( function ( achada ) {
-		if ( achada ) {
-			item( 'aprovada', $( '<span></span>' ).append( eadtools.ui.t( msg( 'ver-aprovada-sim' ) ), ' ', eadtools.ui.link( achada, wt.titulo( achada ).replace( /^Wikipédia:Escolha d[oa] \S+ em destaque\//, '' ) ) ), 'ok' );
+	eadtools.propostasAprovadas( usuario ).then( function ( r ) {
+		if ( r && r.pagina ) {
+			item( 'aprovada', $( '<span></span>' ).append(
+				eadtools.ui.t( msg( 'ver-aprovada-sim' ) ), ' ',
+				eadtools.ui.link( r.pagina, wt.titulo( r.pagina ).replace( /^Wikipédia:Escolha d[oa] \S+ em destaque\//, '' ) ),
+				r.fonte === 'lista' ? eadtools.ui.t( ' ' + msg( 'ver-aprovada-da-lista', r.atualizado || '?' ) ) : null
+			), 'ok' );
+		} else if ( r && r.lista ) {
+			item( 'aprovada', msg( r.buscaFalhou ? 'ver-aprovada-nao-lista-erro' : 'ver-aprovada-nao-lista', r.lista.atualizado || '?' ), 'aviso' );
 		} else {
-			item( 'aprovada', msg( achada === undefined ? 'ver-aprovada-erro' : 'ver-aprovada-nao' ), 'aviso' );
+			item( 'aprovada', msg( r === undefined ? 'ver-aprovada-erro' : 'ver-aprovada-nao' ), 'aviso' );
 		}
 	} );
 	return item;
@@ -957,10 +1014,21 @@ eadtools.simular = function ( passos, ctx ) {
 	} );
 	return eadtools.read( titulos ).then( function ( pags ) {
 		ctx.paginas = pags;
+		ctx.movidas = {};
 		return marcadas.map( function ( p ) {
-			var info = pags[ p.titulo ] || { exists: false, text: '' },
+			var info = ctx.movidas[ wt.titulo( p.titulo ) ] && p.tipo !== 'mover' ? { exists: false, text: '' } : ( pags[ p.titulo ] || { exists: false, text: '' } ),
 				out = { passo: p, antes: info.exists ? info.text : '', nova: !info.exists, avisos: [] };
 
+			if ( p.tipo === 'mover' ) {
+				ctx.movidas[ wt.titulo( p.titulo ) ] = p.destino;
+				out.mover = true;
+				out.depois = out.antes;
+				out.avisos.push( msg( 'previa-mover', p.titulo, p.destino ) );
+				if ( !info.exists ) {
+					out.erro = msg( 'erro-pagina-inexistente', p.titulo );
+				}
+				return out;
+			}
 			try {
 				if ( p.tipo === 'editar' && !info.exists ) {
 					throw new Error( msg( 'erro-pagina-inexistente', p.titulo ) );
@@ -1010,6 +1078,9 @@ eadtools.previa = function ( passos, ctx ) {
 					} );
 					if ( r.erro ) {
 						$sec.append( eadtools.ui.message( 'error', r.erro ) );
+						return null;
+					}
+					if ( r.mover ) {
 						return null;
 					}
 					if ( r.depois === r.antes ) {
@@ -1062,7 +1133,7 @@ eadtools.executarEdicao = function ( p, ctx ) {
 			if ( !r || !r.texto ) {
 				return { estado: 'sem-mudanca', avisos: ( r && r.avisos ) || [], info: info };
 			}
-			return eadtools.create( p.titulo, r.texto, r.resumo ).then( function ( x ) {
+			return eadtools.create( p.titulo, r.texto, r.resumo, r.watchlist ).then( function ( x ) {
 				return { estado: 'gravada', newrevid: x.newrevid, avisos: r.avisos || [], info: info, criada: true };
 			} );
 		}
@@ -1070,7 +1141,7 @@ eadtools.executarEdicao = function ( p, ctx ) {
 			var r = p.aplicar( conteudo, ctx, info );
 
 			avisos = ( r && r.avisos ) || [];
-			return r && r.texto !== conteudo ? { text: r.texto, summary: r.resumo } : null;
+			return r && r.texto !== conteudo ? { text: r.texto, summary: r.resumo, watchlist: r.watchlist } : null;
 		} ).then( function ( x ) {
 			return { estado: x.nochange ? 'sem-mudanca' : 'gravada', newrevid: x.newrevid, avisos: avisos, info: info };
 		} );
@@ -1079,6 +1150,28 @@ eadtools.executarEdicao = function ( p, ctx ) {
 			p.depois( res, ctx, res.info );
 		}
 		return res;
+	} );
+};
+
+eadtools.executarMover = function ( p, ctx ) {
+	return eadtools.read( [ p.titulo, p.destino ] ).then( function ( pags ) {
+		if ( !pags[ p.titulo ].exists ) {
+			return $.Deferred().reject( msg( 'erro-pagina-inexistente', p.titulo ) ).promise();
+		}
+		if ( pags[ p.destino ].exists ) {
+			return $.Deferred().reject( msg( 'erro-destino-existe', p.destino ) ).promise();
+		}
+		return eadtools.post( {
+			action: 'move',
+			from: p.titulo,
+			to: p.destino,
+			reason: eadtools.withSuffix( p.resumo || '' ),
+			movetalk: 1
+		} ).then( function () {
+			ctx.movidas = ctx.movidas || {};
+			ctx.movidas[ wt.titulo( p.titulo ) ] = p.destino;
+			return { estado: 'gravada', avisos: [] };
+		} );
 	} );
 };
 
@@ -1154,14 +1247,16 @@ eadtools.executar = function ( passos, ctx, $log, $progresso ) {
 		}
 		p.paginaCandidatura = ctx.dados && ctx.dados.pagina;
 		try {
-			promessa = p.tipo === 'wikidata' ? eadtools.executarWikidata( p ) : eadtools.executarEdicao( p, ctx );
+			promessa = p.tipo === 'wikidata' ? eadtools.executarWikidata( p ) :
+				( p.tipo === 'mover' ? eadtools.executarMover( p, ctx ) : eadtools.executarEdicao( p, ctx ) );
 		} catch ( e ) {
 			promessa = $.Deferred().reject( e.message || String( e ) ).promise();
 		}
 		promessa.then( function ( r ) {
 			var texto = p.rotulo + ( p.titulo && p.tipo !== 'wikidata' ? ' — ' + p.titulo : '' );
 
-			log( r.estado, texto + ': ' + msg( 'exec-' + r.estado ), r.estado === 'gravada' && p.tipo !== 'wikidata' ? $( '<span></span>' ).append( ' (', linkVersao( p.titulo, r.newrevid ), ')' ) : null );
+			log( r.estado, texto + ': ' + msg( 'exec-' + r.estado ), r.estado === 'gravada' && p.tipo !== 'wikidata' ?
+				$( '<span></span>' ).append( ' (', p.tipo === 'mover' ? eadtools.ui.link( p.destino, '↗' ) : linkVersao( p.titulo, r.newrevid ), ')' ) : null );
 			( r.avisos || [] ).forEach( function ( x ) {
 				log( 'pulada', x );
 			} );

@@ -11,6 +11,7 @@
 // [[Usuário:Hyperxzy/Scripts/EADtools-encerrar.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools-criterios.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools-avaliar.js]]
+// [[Usuário:Hyperxzy/Scripts/EADtools-abrir.js]]
 // [[Usuário:Hyperxzy/Scripts/EADtools.css]]
 //<nowiki>
 ( function () {
@@ -25,8 +26,19 @@ var BASE = 'Usuário:Hyperxzy/Scripts/',
 		'EADtools-passos.js',
 		'EADtools-encerrar.js',
 		'EADtools-criterios.js',
-		'EADtools-avaliar.js'
+		'EADtools-avaliar.js',
+		'EADtools-abrir.js'
 	],
+	FILES_ARTIGO = [
+		'EADtools-mensagens.js',
+		'EADtools-core.js',
+		'EADtools-processos.js',
+		'EADtools-analise.js',
+		'EADtools-passos.js',
+		'EADtools-encerrar.js',
+		'EADtools-abrir.js'
+	],
+	GRUPOS_ARTIGO = [ 'autoreviewer', 'eliminator', 'sysop', 'bureaucrat' ],
 	STYLES = [ 'EADtools.css' ],
 	DEPS = [
 		'jquery.ui',
@@ -42,8 +54,19 @@ var BASE = 'Usuário:Hyperxzy/Scripts/',
 if ( window.eadtools || window.eadtoolsLoaderStarted ) {
 	return;
 }
-if ( mw.config.get( 'wgNamespaceNumber' ) !== 4 || !PREFIXOS.test( mw.config.get( 'wgTitle' ).replace( / /g, '_' ) ) ) {
+var ns = mw.config.get( 'wgNamespaceNumber' ),
+	processo = ns === 4 && PREFIXOS.test( mw.config.get( 'wgTitle' ).replace( / /g, '_' ) ),
+	artigo = ns === 0 && mw.config.get( 'wgAction' ) === 'view' && !!mw.config.get( 'wgArticleId' ) &&
+		!mw.config.get( 'wgIsRedirect' ) && ( ( window.eadtoolsConfig && window.eadtoolsConfig.dryRun ) ||
+		( mw.config.get( 'wgUserGroups' ) || [] ).some( function ( g ) {
+			return GRUPOS_ARTIGO.indexOf( g ) !== -1;
+		} ) );
+
+if ( !processo && !artigo ) {
 	return;
+}
+if ( !processo ) {
+	FILES = FILES_ARTIGO;
 }
 window.eadtoolsLoaderStarted = true;
 
