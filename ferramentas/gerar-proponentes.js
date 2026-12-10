@@ -19,6 +19,12 @@
  * quem a leitura automática não encontrou (por exemplo, candidaturas antigas em
  * outro formato), no mesmo formato de "proponentes": { "Usuário": [ "página" ] }.
  * As páginas sem proponente identificado ficam em "semProponente", para conferir.
+ *
+ * Renomeações: as assinaturas antigas trazem o nome antigo. O gerador junta cada
+ * proponente ao nome atual, seguindo (em cadeia) as renomeações de
+ * dados/renomeacoes.json (mantido à mão), do registro de renomeações da pt.wiki
+ * (renameuser) e, para os nomes que não existem mais, do registro de renomeações
+ * globais do Meta (gblrename). As renomeações usadas ficam em "renomeacoes".
  */
 'use strict';
 
@@ -29,6 +35,8 @@ const root = path.resolve( __dirname, '..' );
 const src = path.join( root, 'src' );
 const out = path.resolve( root, process.argv[ 2 ] || 'dados/proponentes.json' );
 const API = process.env.WIKI_API || 'https://pt.wikipedia.org/w/api.php';
+const META_API = process.env.META_API || 'https://meta.wikimedia.org/w/api.php';
+const RENOMEACOES = path.join( root, 'dados', 'renomeacoes.json' );
 const UA = 'EADtoolsProponentes/1.0 (https://github.com/eduardogott/EADtools; User:Hyperxzy)';
 
 // O catálogo e a análise rodam sem navegador: só precisam do objeto eadtools
@@ -41,8 +49,8 @@ const eadtools = global.window.eadtools;
 const espera = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
 
 /** GET na API, com nova tentativa (até 5) quando a wiki pede para esperar */
-async function get( params ) {
-	const url = API + '?' + new URLSearchParams( Object.assign( { format: 'json', formatversion: '2', maxlag: '5' }, params ) );
+async function get( params, api ) {
+	const url = ( api || API ) + '?' + new URLSearchParams( Object.assign( { format: 'json', formatversion: '2', maxlag: '5' }, params ) );
 
 	for ( let tentativa = 1; ; tentativa++ ) {
 		const r = await fetch( url, { headers: { 'User-Agent': UA, 'Api-User-Agent': UA } } );
@@ -100,8 +108,94 @@ async function textos( titulos ) {
 	return res;
 }
 
-( async () => {
+/* ---------------- Renomeações ---------------- */
+
+const titulo = ( n ) => eadtools.wt.titulo( String( n || '' ).replace( /^[^:]*:/, '' ) );
+
+/** Nomes antigo e novo de uma entrada do registro (formatos atual e antigo dos parâmetros) */
+function lerRenomeacao( e ) {
+	const p = e.params || {};
+	const velho = p.olduser || p[ '4::olduser' ] || ( e.title || '' ).replace( /^[^:]*:/, '' ).replace( /^CentralAuth\//, '' );
+	const novo = p.newuser || p[ '5::newuser' ] || p[ '4::newuser' ] || ( Array.isArray( p ) ? p[ 0 ] : null );
+
+	return velho && novo ? [ titulo( velho ), titulo( novo ) ] : null;
+}
+
+/** Nome atual, seguindo as renomeações em cadeia (A → B → C), sem laços */
+function nomeAtual( nome, mapa ) {
+	const vistos = [];
+	let n = titulo( nome );
+
+	while ( mapa[ n ] && vistos.indexOf( n ) === -1 && vistos.length < 20 ) {
+		vistos.push( n );
+		n = titulo( mapa[ n ] );
+	}
+	return n;
+}
+
+/** Junta os proponentes pelo nome atual: { proponentes, usadas: { antigo: atual } } */
+function juntarPorNomeAtual( proponentes, mapa ) {
+	const out = {};
+	const usadas = {};
+
+	Object.keys( proponentes ).forEach( ( u ) => {
+		const atual = nomeAtual( u, mapa );
+
+		if ( atual !== titulo( u ) ) {
+			usadas[ titulo( u ) ] = atual;
+		}
+		out[ atual ] = ( out[ atual ] || [] ).concat( proponentes[ u ] ).filter( ( t, i, a ) => a.indexOf( t ) === i ).sort();
+	} );
+	return { proponentes: out, usadas: usadas };
+}
+
+/** Registro local de renomeações (renameuser) inteiro: { antigo: novo } */
+async function renomeacoesLocais() {
+	const mapa = {};
+	let cont = {};
+
+	do {
+		const r = await get( Object.assign( { action: 'query', list: 'logevents', letype: 'renameuser', leprop: 'title|details', lelimit: '500' }, cont ) );
+
+		r.query.logevents.forEach( ( e ) => {
+			const x = lerRenomeacao( e );
+
+			if ( x && x[ 0 ] !== x[ 1 ] && !mapa[ x[ 0 ] ] ) {
+				mapa[ x[ 0 ] ] = x[ 1 ];
+			}
+		} );
+		cont = r.continue || null;
+	} while ( cont );
+	return mapa;
+}
+
+/** Dos nomes dados, os que não existem como conta na pt.wiki */
+async function inexistentes( nomes ) {
+	const faltam = [];
+
+	for ( let i = 0; i < nomes.length; i += 50 ) {
+		const r = await get( { action: 'query', list: 'users', ususers: nomes.slice( i, i + 50 ).join( '|' ) } );
+
+		r.query.users.forEach( ( u ) => {
+			if ( u.missing !== undefined || u.invalid !== undefined ) {
+				faltam.push( titulo( u.name ) );
+			}
+		} );
+	}
+	return faltam;
+}
+
+/** Renomeação global (Meta, gblrename) de um nome; null se não houver */
+async function renomeacaoGlobal( nome ) {
+	const r = await get( { action: 'query', list: 'logevents', letype: 'gblrename', letitle: 'Special:CentralAuth/' + nome, leprop: 'title|details', lelimit: '5' }, META_API );
+	const e = ( r.query.logevents || [] ).map( lerRenomeacao ).find( ( x ) => x && x[ 0 ] === titulo( nome ) );
+
+	return e ? e[ 1 ] : null;
+}
+
+async function main() {
 	const anterior = fs.existsSync( out ) ? JSON.parse( fs.readFileSync( out, 'utf8' ) ) : {};
+	const manuais = fs.existsSync( RENOMEACOES ) ? JSON.parse( fs.readFileSync( RENOMEACOES, 'utf8' ) ).renomeacoes || {} : {};
 	const categorias = eadtools.paginas.categoriasAprovadas;
 	const titulos = [];
 
@@ -112,39 +206,71 @@ async function textos( titulos ) {
 		m.forEach( ( t ) => titulos.includes( t ) || titulos.push( t ) );
 	}
 	const conteudo = await textos( titulos );
-	const proponentes = {};
+	const brutos = {};
 	const semProponente = [];
 
 	titulos.sort().forEach( ( t ) => {
 		const cand = eadtools.candidatura.ler( conteudo[ t ] || '' );
 
 		if ( cand.proponente ) {
-			const u = eadtools.wt.titulo( cand.proponente );
+			const u = titulo( cand.proponente );
 
-			( proponentes[ u ] = proponentes[ u ] || [] ).push( t );
+			( brutos[ u ] = brutos[ u ] || [] ).push( t );
 		} else {
 			semProponente.push( t );
 		}
 	} );
+
+	// Renomeações: as de dados/renomeacoes.json valem por cima das dos registros
+	const mapa = await renomeacoesLocais();
+
+	console.log( 'Renomeações no registro local: ' + Object.keys( mapa ).length );
+	Object.keys( manuais ).forEach( ( k ) => {
+		mapa[ titulo( k ) ] = titulo( manuais[ k ] );
+	} );
+	const semConta = ( await inexistentes( Object.keys( brutos ).map( ( u ) => nomeAtual( u, mapa ) ) ) );
+	const naoResolvidos = [];
+
+	for ( const u of semConta ) {
+		const novo = await renomeacaoGlobal( u ).catch( () => null );
+
+		if ( novo ) {
+			mapa[ u ] = novo;
+		} else {
+			naoResolvidos.push( u );
+		}
+		await espera( 300 );
+	}
+	const junto = juntarPorNomeAtual( brutos, mapa );
 	const ordenado = {};
 
-	Object.keys( proponentes ).sort( ( a, b ) => a.localeCompare( b, 'pt' ) ).forEach( ( u ) => {
-		ordenado[ u ] = proponentes[ u ];
+	Object.keys( junto.proponentes ).sort( ( a, b ) => a.localeCompare( b, 'pt' ) ).forEach( ( u ) => {
+		ordenado[ u ] = junto.proponentes[ u ];
 	} );
 	const dados = {
-		descricao: 'Proponentes de candidaturas aprovadas, para o EADtools. Gerado por ferramentas/gerar-proponentes.js; "manuais" é mantido à mão.',
+		descricao: 'Proponentes de candidaturas aprovadas, para o EADtools, pelo nome atual. Gerado por ferramentas/gerar-proponentes.js; "manuais" é mantido à mão.',
 		atualizado: new Date().toISOString().slice( 0, 10 ),
 		categorias: categorias,
 		proponentes: ordenado,
 		manuais: anterior.manuais || {},
+		renomeacoes: junto.usadas,
+		semConta: naoResolvidos,
 		semProponente: semProponente
 	};
 
 	fs.mkdirSync( path.dirname( out ), { recursive: true } );
 	fs.writeFileSync( out, JSON.stringify( dados, null, '\t' ) + '\n' );
-	console.log( Object.keys( ordenado ).length + ' proponentes, ' + titulos.length + ' candidaturas, ' + semProponente.length +
-		' sem proponente identificado → ' + path.relative( root, out ) );
-} )().catch( ( e ) => {
-	console.error( e.message );
-	process.exit( 1 );
-} );
+	console.log( Object.keys( ordenado ).length + ' proponentes, ' + titulos.length + ' candidaturas, ' +
+		Object.keys( junto.usadas ).length + ' nome(s) antigo(s) trocado(s) pelo atual, ' +
+		naoResolvidos.length + ' sem conta e sem renomeação encontrada, ' +
+		semProponente.length + ' sem proponente identificado → ' + path.relative( root, out ) );
+}
+
+module.exports = { lerRenomeacao, nomeAtual, juntarPorNomeAtual };
+
+if ( require.main === module ) {
+	main().catch( ( e ) => {
+		console.error( e.message );
+		process.exit( 1 );
+	} );
+}

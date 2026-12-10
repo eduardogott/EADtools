@@ -257,9 +257,24 @@ eadtools.lerListaProponentes = function ( texto ) {
 	if ( !dados || typeof dados.proponentes !== 'object' ) {
 		return null;
 	}
+	var renomeacoes = {};
+
+	// Nomes antigos (renomeações que o gerador encontrou) passam para o atual, em cadeia
+	Object.keys( dados.renomeacoes || {} ).forEach( function ( u ) {
+		renomeacoes[ wt.titulo( u ) ] = wt.titulo( dados.renomeacoes[ u ] );
+	} );
+	function atual( nome ) {
+		var n = wt.titulo( nome ),
+			passos = 0;
+
+		while ( renomeacoes[ n ] && renomeacoes[ n ] !== n && passos++ < 20 ) {
+			n = renomeacoes[ n ];
+		}
+		return n;
+	}
 	[ dados.proponentes, dados.manuais || {} ].forEach( function ( grupo ) {
 		Object.keys( grupo ).forEach( function ( u ) {
-			var k = wt.titulo( u ),
+			var k = atual( u ),
 				v = grupo[ u ];
 
 			out[ k ] = ( out[ k ] || [] ).concat( Array.isArray( v ) ? v : [ v ] );
