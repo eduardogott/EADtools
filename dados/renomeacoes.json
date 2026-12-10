@@ -1,0 +1,7 @@
+{
+	"descricao": "Renomeações de usuários (nome antigo → nome atual) que o gerador de proponentes (ferramentas/gerar-proponentes.js) aplica além dos registros de renomeação da pt.wiki e do Meta. Mantido à mão; vale por cima dos registros.",
+	"renomeacoes": {
+		"Eduardo Gottert": "Hyperxzy",
+		"Bernardo Botto": "Bottoo"
+	}
+}

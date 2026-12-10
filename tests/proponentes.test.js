@@ -23,6 +23,9 @@ test( 'Leitura: nomes normalizados, "manuais" somados, JSON inválido vira null'
 	assert.strictEqual( l.atualizado, '2026-12-10' );
 	assert.deepStrictEqual( puro( l.proponentes[ 'Outra pessoa' ] ), [ 'Wikipédia:Escolha da lista em destaque/Lista antiga' ] );
 	assert.strictEqual( e.lerListaProponentes( '{ quebrado' ), null );
+	const r = e.lerListaProponentes( JSON.stringify( { proponentes: { Hyperxzy: [ 'P/1' ] }, manuais: { 'Eduardo Gottert': [ 'P/2' ] }, renomeacoes: { 'Eduardo Gottert': 'Hyperxzy' } } ) );
+
+	assert.deepStrictEqual( puro( r.proponentes ), { Hyperxzy: [ 'P/1', 'P/2' ] }, 'manual com o nome antigo vai para o atual' );
 	assert.strictEqual( e.lerListaProponentes( '{"x":1}' ), null );
 } );
 
