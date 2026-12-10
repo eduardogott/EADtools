@@ -47,7 +47,8 @@ const UA = 'EADtoolsPublisher/1.0 (https://github.com/eduardogott/EADtools; User
 // Ordem de publicação: o carregador por último, para que ele só peça arquivos já atualizados;
 // depois, as páginas de documentação (protegidas contra sobrescrever edições feitas na wiki)
 const FILES = [ 'EADtools-mensagens.js', 'EADtools-core.js', 'EADtools-processos.js', 'EADtools-analise.js',
-	'EADtools-passos.js', 'EADtools-encerrar.js', 'EADtools-criterios.js', 'EADtools-avaliar.js', 'EADtools.css', 'EADtools-loader.js' ].map( ( f ) => ( { file: f, title: BASE + f } ) ).concat( [
+	'EADtools-passos.js', 'EADtools-encerrar.js', 'EADtools-criterios.js', 'EADtools-avaliar.js', 'EADtools-abrir.js', 'EADtools.css', 'EADtools-loader.js' ].map( ( f ) => ( { file: f, title: BASE + f } ) ).concat( [
+	{ file: 'EADtools-proponentes.json', title: BASE + 'EADtools-proponentes.json', optional: true },
 	{ file: 'EADtools-Changelog.wiki', title: DOC + '/Changelog', guard: true, optional: true },
 	{ file: 'EADtools-Etapas.wiki', title: DOC + '/Etapas', guard: true, optional: true },
 	{ file: 'EADtools-Apresentacao.wiki', title: DOC + '/Apresentação', guard: true, optional: true },

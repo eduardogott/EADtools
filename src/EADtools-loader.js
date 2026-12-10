@@ -5,7 +5,9 @@
  *   importScript( 'Usuário:Hyperxzy/Scripts/EADtools-loader.js' );
  *
  * Só faz algo nas páginas do domínio Wikipédia dos processos de conteúdo
- * destacado (Escolha do artigo/lista/portal/tópico em destaque e Revalidação).
+ * destacado (Escolha do artigo/lista/portal/tópico em destaque e Revalidação)
+ * e, para autorrevisores, nos artigos (o item "Candidatar…" do menu de ações),
+ * onde carrega só o necessário para abrir uma candidatura.
  * Pede todos os arquivos ao mesmo tempo e os executa na ordem da lista; um
  * arquivo com erro não impede os demais.
  *
@@ -25,8 +27,21 @@ var BASE = 'Usuário:Hyperxzy/Scripts/',
 		'EADtools-passos.js',
 		'EADtools-encerrar.js',
 		'EADtools-criterios.js',
-		'EADtools-avaliar.js'
+		'EADtools-avaliar.js',
+		'EADtools-abrir.js'
 	],
+	// Nos artigos: sem a avaliação e a checklist
+	FILES_ARTIGO = [
+		'EADtools-mensagens.js',
+		'EADtools-core.js',
+		'EADtools-processos.js',
+		'EADtools-analise.js',
+		'EADtools-passos.js',
+		'EADtools-encerrar.js',
+		'EADtools-abrir.js'
+	],
+	// Grupos que apresentam candidaturas (autorrevisor e os que o incluem)
+	GRUPOS_ARTIGO = [ 'autoreviewer', 'eliminator', 'sysop', 'bureaucrat' ],
 	STYLES = [ 'EADtools.css' ],
 	DEPS = [
 		'jquery.ui',
@@ -43,9 +58,20 @@ var BASE = 'Usuário:Hyperxzy/Scripts/',
 if ( window.eadtools || window.eadtoolsLoaderStarted ) {
 	return;
 }
-// Só nas páginas dos processos (domínio Wikipédia, leitura)
-if ( mw.config.get( 'wgNamespaceNumber' ) !== 4 || !PREFIXOS.test( mw.config.get( 'wgTitle' ).replace( / /g, '_' ) ) ) {
+// Nas páginas dos processos (domínio Wikipédia, leitura) ou, para quem pode propor, nos artigos
+var ns = mw.config.get( 'wgNamespaceNumber' ),
+	processo = ns === 4 && PREFIXOS.test( mw.config.get( 'wgTitle' ).replace( / /g, '_' ) ),
+	artigo = ns === 0 && mw.config.get( 'wgAction' ) === 'view' && !!mw.config.get( 'wgArticleId' ) &&
+		!mw.config.get( 'wgIsRedirect' ) && ( ( window.eadtoolsConfig && window.eadtoolsConfig.dryRun ) ||
+		( mw.config.get( 'wgUserGroups' ) || [] ).some( function ( g ) {
+			return GRUPOS_ARTIGO.indexOf( g ) !== -1;
+		} ) );
+
+if ( !processo && !artigo ) {
 	return;
+}
+if ( !processo ) {
+	FILES = FILES_ARTIGO;
 }
 window.eadtoolsLoaderStarted = true;
 

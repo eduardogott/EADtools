@@ -1,10 +1,10 @@
 {{Info/Script de usuário
 |nome               = EADtools
-|descrição          = Encerramento assistido das escolhas de<br/>conteúdo destacado e das revalidações
+|descrição          = Abertura e encerramento assistidos das escolhas de<br/>conteúdo destacado e das revalidações
 |autor              = [[Usuário:Hyperxzy|Hyperxzy]]
 |estado             = beta
 |temas              = Todos
-|versão             = 0.2.0
+|versão             = 0.3.0
 |código             = [[Usuário:Hyperxzy/Scripts/EADtools-loader.js]]
 |github             = eduardogott/EADtools
 }}
@@ -15,6 +15,7 @@ Numa candidatura aberta, ele:
 * '''confere os critérios''' de quem encerra (autorrevisor, já candidatou um verbete aprovado, não é o proponente, não participou, contribuições à página) e de quem avaliou (autoconfirmado estendido, conteúdo acrescentado até um mês antes do início);
 * '''faz todas as etapas''' das instruções de cada processo, com uma caixa de seleção para cada uma: a página da candidatura, a página avaliada, a discussão, a lista de candidaturas, o repertório temático, os aleatórios, a NovoCD, as listagens anuais, a lista de espera da página principal, os resumos de apresentação, as listas de reprovadas e interrompidas, o arquivo da revalidação e o emblema no [[d:|Wikidata]];
 * '''mostra cada edição antes de gravar''' ("Revisar alterações") e, no fim, o registro com o diff de cada uma e as tarefas que continuam manuais;
+* '''ajuda a propor''': no artigo, o item '''Candidatar…''' abre a candidatura à Escolha do artigo em destaque como pedem as instruções;
 * '''ajuda a avaliar''': grava a sua avaliação (apoio para destaque, apoio para bom, não apoio ou comentário) no lugar certo e, nas candidaturas de artigos, tem uma '''checklist''' de [[WP:OQAD]] e [[WP:OQAB]].
 
 O EADtools não decide o resultado: quem encerra lê a discussão, determina o [[WP:C#Determinar o consenso|consenso]] e confirma. Os números e marcações do diálogo são um apoio.
@@ -28,13 +29,21 @@ Adicione a linha abaixo à sua [[Especial:Minha página/common.js|common.js]]:
 importScript('Usuário:Hyperxzy/Scripts/EADtools-loader.js') // Ligação: [[Usuário:Hyperxzy/Scripts/EADtools-loader.js]]
 </syntaxhighlight>
 
-Salve e recarregue a página. O script só é carregado nas páginas dos processos (subpáginas de ''Escolha do artigo/da lista/do portal/do tópico em destaque'' e de ''Revalidação''), então não pesa nas demais.
+Salve e recarregue a página. O script só é carregado nas páginas dos processos (subpáginas de ''Escolha do artigo/da lista/do portal/do tópico em destaque'' e de ''Revalidação'') e, para autorrevisores, nos artigos, onde só a parte da abertura de candidaturas é baixada.
 
 '''Para experimentar sem gravar nada''', abra uma candidatura aberta (por exemplo, uma da [[Wikipédia:Escolha do artigo em destaque/Lista|lista de candidaturas]]), clique em '''preferências''' na faixa do EADtools e marque '''Modo de simulação'''. A faixa passa a mostrar "Simulação": o diálogo funciona por inteiro, mas nenhuma edição é enviada, e cada uma aparece no console do navegador (F12). Desmarque quando estiver pronto.
 
 == Como usar ==
 === A faixa ===
 No topo de cada candidatura aberta aparece uma faixa com o processo, o prazo mínimo, o último comentário e a contagem das avaliações, e os botões '''Avaliar…''', '''Checklist…''' (nas candidaturas de artigos) e '''Encerrar…''' (também no menu de ações).
+
+=== Candidatar ===
+Em qualquer artigo, o menu de ações tem '''Candidatar…''' (só para [[Wikipédia:Autorrevisores|autorrevisores]], que são quem pode apresentar candidaturas). O diálogo mostra:
+# '''Verificações''': se você é autorrevisor; se a página é um artigo (não redirecionamento nem desambiguação); se já há um aviso de candidatura; o estatuto atual (um artigo bom só pode ser indicado para destaque; um destacado, não); se já há uma candidatura aberta ou o artigo já está na lista; e as candidaturas anteriores, com o resultado e a data. Uma recandidatura só é possível '''um mês''' depois do fim da anterior.
+# '''Indicação para''' artigo destacado ou artigo bom, o '''tema''' (as tabelas da [[Wikipédia:Escolha do artigo em destaque/Lista|lista de candidaturas]]) e, se for o caso, a '''categoria adicional''' do modelo (cultura popular, música, canções, álbuns, wikijogos).
+# '''Motivos da candidatura''', em wikitexto. A assinatura e o prazo de 40 dias entram sozinhos. Quando a candidatura anterior foi reprovada, diga como cada problema foi corrigido.
+# '''Etapas''': arquivar a candidatura anterior em ''/1'' (ou o primeiro número livre), criar a página da candidatura a partir do [[Predefinição:EAD/Nova votação|modelo oficial]], incluir o artigo no fim da tabela do tema, pôr {{tl|Candidato a destaque}} ou {{tl|Candidato a bom}} no topo do artigo e, na recandidatura, apontar as ligações da discussão do artigo para a candidatura arquivada.
+# '''Revisar alterações''' mostra cada edição. '''Candidatar''' só fica disponível depois de marcar "Li os critérios e o artigo cumpre todos eles". No fim, o link para a candidatura.
 
 === Avaliar ===
 O botão '''Avaliar…''' abre:
@@ -101,11 +110,13 @@ window.eadtoolsConfig = { dryRun: true };
 :O EADtools é uma ferramenta independente, escrita do zero. Ele mostra cada edição antes de gravar, tem modo de simulação, detecta conflitos de edição, inclui a página no repertório temático e trata revalidações de várias páginas.
 
 == Limitações ==
+* A abertura existe só para a Escolha do artigo em destaque; listas, portais e tópicos ficam para uma próxima versão.
+* Ao arquivar a candidatura anterior, só a discussão do artigo é atualizada; as outras páginas que ligam ao título (listas de reprovadas, por exemplo) ficam como tarefa manual, com o link para as páginas afluentes.
 * A parcela de conteúdo de cada pessoa é uma estimativa pelas diferenças de tamanho entre versões; o critério exato é o do [https://xtools.wmcloud.org/articleinfo XTools].
 * Os grupos dos avaliadores são os atuais.
 * Na ELD, a conferência de quem avalia usa o total de edições e a data de registro; a regra conta as edições no domínio principal e a primeira edição.
 * A checklist existe só para artigos; listas, portais e tópicos ficam para uma próxima versão.
-* A busca por candidaturas aprovadas de quem encerra usa a busca da wiki e pode não encontrar candidaturas antigas.
+* A conferência "candidatou ao menos um verbete aprovado" usa uma [[Usuário:Hyperxzy/Scripts/EADtools-proponentes.json|lista de proponentes]] atualizada de tempos em tempos (o diálogo mostra a data) e, para quem não está nela, a busca da wiki, que pode não encontrar candidaturas antigas.
 * Nas revalidações de várias páginas, as seções da lista de ex-destacados e do repertório dos bons ficam como tarefa manual.
 
 == Relatar problemas ==

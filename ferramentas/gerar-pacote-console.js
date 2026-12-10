@@ -21,7 +21,8 @@ const files = [
 	'EADtools-passos.js',
 	'EADtools-encerrar.js',
 	'EADtools-criterios.js',
-	'EADtools-avaliar.js'
+	'EADtools-avaliar.js',
+	'EADtools-abrir.js'
 ];
 const deps = [
 	'jquery.ui',
@@ -40,7 +41,8 @@ const body = files.map( ( f ) =>
 
 const out = `/**
  * EADtools — pacote para o console (gerado por gerar-pacote-console.js).
- * Abra uma candidatura (ex.: Wikipédia:Escolha do artigo em destaque/…), cole este
+ * Abra uma candidatura (ex.: Wikipédia:Escolha do artigo em destaque/…) ou um artigo
+ * (para o "Candidatar…" do menu de ações), cole este
  * arquivo inteiro no console e pressione Enter.
  * Simulação ligada: nada é gravado. Para gravar de verdade, troque para dryRun: false.
  */
@@ -48,7 +50,7 @@ window.eadtoolsConfig = Object.assign( { dryRun: true }, window.eadtoolsConfig |
 
 mw.loader.using( ${ JSON.stringify( deps ) } ).then( function () {
 // Permite colar de novo sem duplicar a faixa
-$( '#eadtools-faixa, #ca-eadtools, #eadtools-console-css' ).remove();
+$( '#eadtools-faixa, #ca-eadtools, #ca-eadtools-candidatar, #eadtools-console-css' ).remove();
 delete window.eadtools;
 $( '<style id="eadtools-console-css"></style>' ).text( ${ JSON.stringify( css ) } ).appendTo( 'head' );
 

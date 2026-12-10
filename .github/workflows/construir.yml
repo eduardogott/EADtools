@@ -23,6 +23,7 @@ on:
       - 'package-lock.json'
       - 'CHANGELOG.md'
       - 'docs/*.wiki'
+      - 'dados/**'
       - '.github/workflows/construir.yml'
     tags: [ 'v*' ]
   pull_request:

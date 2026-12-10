@@ -54,6 +54,7 @@ const FILES = {
 	'EADtools-encerrar.js': 'EADtools — diálogo de encerramento',
 	'EADtools-criterios.js': 'EADtools — critérios WP:OQAD e WP:OQAB e a lógica da checklist',
 	'EADtools-avaliar.js': 'EADtools — avaliação das candidaturas e checklist',
+	'EADtools-abrir.js': 'EADtools — abertura de candidaturas',
 	'EADtools.css': 'EADtools — estilo'
 };
 
@@ -128,6 +129,17 @@ Object.keys( FILES ).forEach( ( f ) => {
 	fs.writeFileSync( path.join( out, f ), text );
 	console.log( f.padEnd( 24 ) + String( code.length ).padStart( 7 ) + ' → ' + text.length );
 } );
+
+// Lista de proponentes (dados/proponentes.json, de gerar-proponentes.js): JSON puro, sem cabeçalho
+const proponentes = path.join( root, 'dados', 'proponentes.json' );
+
+if ( fs.existsSync( proponentes ) ) {
+	const texto = fs.readFileSync( proponentes, 'utf8' );
+
+	JSON.parse( texto );
+	fs.writeFileSync( path.join( out, 'EADtools-proponentes.json' ), texto );
+	console.log( 'dados/proponentes.json → EADtools-proponentes.json' );
+}
 
 // Versão
 const version = ( function () {

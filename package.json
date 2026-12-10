@@ -1,6 +1,6 @@
 {
 	"name": "eadtools",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"private": true,
 	"description": "EADtools: encerramento assistido das escolhas de conteúdo destacado (EAD, ELD, EPD, ETD) e das revalidações da Wikipédia em português",
 	"license": "MIT",
@@ -15,7 +15,8 @@
 		"wiki": "node ferramentas/gerar-wiki.js",
 		"console": "node ferramentas/gerar-pacote-console.js",
 		"construir": "npm run verificar && npm test && npm run wiki && npm run console",
-		"publicar": "node ferramentas/publicar-wiki.js"
+		"publicar": "node ferramentas/publicar-wiki.js",
+		"proponentes": "node ferramentas/gerar-proponentes.js"
 	},
 	"devDependencies": {
 		"acorn": "^8.11.0",

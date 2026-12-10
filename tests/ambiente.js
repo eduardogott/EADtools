@@ -15,7 +15,7 @@ const { JSDOM, VirtualConsole } = require( 'jsdom' );
 
 const SRC = path.join( __dirname, '..', 'src' );
 const ARQUIVOS = [ 'EADtools-mensagens.js', 'EADtools-core.js', 'EADtools-processos.js', 'EADtools-analise.js', 'EADtools-passos.js', 'EADtools-encerrar.js',
-	'EADtools-criterios.js', 'EADtools-avaliar.js' ];
+	'EADtools-criterios.js', 'EADtools-avaliar.js', 'EADtools-abrir.js' ];
 
 function silencioso() {
 	const vc = new VirtualConsole();
@@ -89,6 +89,7 @@ function criar( opts ) {
 			ns: 0,
 			pageid: 1,
 			pageprops: p.pageprops,
+			redirect: p.redirect || undefined,
 			revisions: [ { revid: p.revid, timestamp: '2026-11-28T00:00:00Z', slots: { main: { content: p.text } } } ]
 		};
 	}
@@ -133,6 +134,22 @@ function criar( opts ) {
 		return D( { edit: { result: 'Success', newrevid: novo, oldrevid: p ? p.revid : 0 } } );
 	}
 
+	/** Move a página (e a discussão, com movetalk), deixando um redirecionamento */
+	function mover( params ) {
+		const de = normalizar( params.from );
+		const para = normalizar( params.to );
+
+		if ( !paginas[ de ] ) {
+			return R( 'missingtitle' );
+		}
+		if ( paginas[ para ] ) {
+			return R( 'articleexists' );
+		}
+		paginas[ para ] = paginas[ de ];
+		paginas[ de ] = { text: '#REDIRECIONAMENTO [[' + para + ']]', revid: ++revid, pageprops: {}, redirect: true };
+		return D( { move: { from: de, to: para } } );
+	}
+
 	function Api() {}
 	Api.prototype.get = function ( params ) {
 		consultas.push( params );
@@ -159,6 +176,9 @@ function criar( opts ) {
 		}
 		if ( params.action === 'edit' ) {
 			return gravar( params );
+		}
+		if ( params.action === 'move' ) {
+			return mover( params );
 		}
 		return D( { [ params.action ]: { result: 'Success' } } );
 	};
