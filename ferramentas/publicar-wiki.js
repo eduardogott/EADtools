@@ -17,6 +17,8 @@
  *   WIKI_SUMMARY         resumo das edições (padrão: "Atualização do EADtools <versão>")
  *   DRY_RUN              "true" = só mostra o que mudaria, sem editar
  *   FORCE_DOC            "true" = substitui as páginas de documentação mesmo se editadas na wiki
+ *   PUBLICAR_SOMENTE     arquivos de wiki/ a publicar, separados por vírgula (ex.: "EADtools-proponentes.json");
+ *                        vazio = todos
  *
  * A senha de robô precisa das permissões "Editar páginas existentes",
  * "Criar, editar e mover páginas" (para criar as páginas na primeira vez) e
@@ -42,6 +44,7 @@ const FORCE_DOC = /^(1|true|sim)$/i.test( process.env.FORCE_DOC || '' );
 const USER = process.env.WIKI_BOT_USER;
 const PASS = process.env.WIKI_BOT_PASSWORD;
 const DRY = /^(1|true|sim)$/i.test( process.env.DRY_RUN || '' );
+const SOMENTE = ( process.env.PUBLICAR_SOMENTE || '' ).split( ',' ).map( ( s ) => s.trim() ).filter( Boolean );
 const UA = 'EADtoolsPublisher/1.0 (https://github.com/eduardogott/EADtools; User:Hyperxzy)';
 
 // Ordem de publicação: o carregador por último, para que ele só peça arquivos já atualizados;
@@ -140,6 +143,9 @@ async function main() {
 		const title = page.title;
 		const file = path.join( dir, page.file );
 
+		if ( SOMENTE.length && SOMENTE.indexOf( page.file ) === -1 ) {
+			continue;
+		}
 		if ( page.optional && !fs.existsSync( file ) ) {
 			continue;
 		}

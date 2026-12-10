@@ -77,11 +77,13 @@ Dicas:
 
 Ao encerrar, o EADtools confere se quem encerra "candidatou ao menos um verbete aprovado". A busca da wiki (`insource:` nas categorias de aprovadas) falha com frequência e não acha candidaturas antigas, por isso o EADtools lê antes uma lista pronta, `Usuário:Hyperxzy/Scripts/EADtools-proponentes.json`; se a pessoa não estiver nela, usa a busca. A mensagem do diálogo diz a data da lista.
 
-Para atualizar (de tempos em tempos, por exemplo uma vez por mês):
+**Automático:** o workflow [Proponentes](../.github/workflows/proponentes.yml) roda todo dia 1.º de cada mês (e pelo "Run workflow" na aba Actions, com a opção de só simular). Ele gera a lista, grava `dados/proponentes.json` no `main` se ela mudou e publica só a página da lista na wiki, com a mesma senha de robô e o mesmo ambiente `wiki` da publicação (se o ambiente exigir aprovação, a publicação espera por ela). A senha de robô precisa da permissão "Editar o seu CSS/JSON/JavaScript de usuário". `npm run publicar` aceita `PUBLICAR_SOMENTE=EADtools-proponentes.json` para publicar só esse arquivo.
+
+**À mão**, quando for preciso:
 
 1. `npm run proponentes`: lê os membros de `eadtools.paginas.categoriasAprovadas` e o proponente de cada candidatura (com `eadtools.candidatura.ler`), com pausa entre os lotes e nova tentativa quando a wiki pede para esperar. Leva alguns minutos.
 2. Confira o diff de `dados/proponentes.json`. As candidaturas sem proponente identificado ficam em `semProponente`; quem faltar pode ser acrescentado à mão em `manuais` (`{ "Usuário": [ "página" ] }`), que o gerador mantém.
-3. Faça o commit no `main` (por pull request). O Actions copia o arquivo para `wiki/EADtools-proponentes.json`, e a publicação o grava na wiki como as demais páginas. Por ser uma subpágina `.json` de usuário, só o dono da conta (e administradores de interface) pode editá-la.
+3. Faça o commit no `main` (por pull request); para acrescentar alguém em `manuais`, é este o caminho. O Actions copia o arquivo para `wiki/EADtools-proponentes.json`, e a publicação o grava na wiki como as demais páginas. Por ser uma subpágina `.json` de usuário, só o dono da conta (e administradores de interface) pode editá-la.
 
 ## Versões
 
