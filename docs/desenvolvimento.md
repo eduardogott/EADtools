@@ -18,6 +18,7 @@ Como o repositório está organizado e como gerar, testar e publicar o EADtools.
 | `src/EADtools-abrir.js` | Abertura de candidaturas: "Candidatar…" no artigo, verificações, etapas (arquivar, criar, lista, aviso, discussão) e diálogo |
 | `src/EADtools.css` | Faixa, layout dos diálogos e modo escuro |
 | `ferramentas/` | Scripts em Node: verificar, gerar os arquivos da wiki, gerar o pacote de console, publicar na wiki, carregar no console a partir de um servidor local e gerar a lista de proponentes |
+| `dados/renomeacoes.json` | Renomeações de usuários (antigo → atual) mantidas à mão, aplicadas pelo gerador de proponentes além dos registros da pt.wiki e do Meta |
 | `dados/proponentes.json` | Lista de proponentes de candidaturas aprovadas, gerada por `npm run proponentes` e publicada como `Usuário:Hyperxzy/Scripts/EADtools-proponentes.json` (veja [Lista de proponentes](#lista-de-proponentes)) |
 | `tests/` | Testes em jsdom com API simulada; `tests/fixtures/` tem páginas reais (antes e depois de encerramentos de novembro de 2026) |
 | `wiki/` | **Gerado.** Conteúdo exato de cada página em `Usuário:Hyperxzy/Scripts/` (sem comentários, com o cabeçalho) e das páginas de documentação |
@@ -76,6 +77,8 @@ Dicas:
 ## Lista de proponentes
 
 Ao encerrar, o EADtools confere se quem encerra "candidatou ao menos um verbete aprovado". A busca da wiki (`insource:` nas categorias de aprovadas) falha com frequência e não acha candidaturas antigas, por isso o EADtools lê antes uma lista pronta, `Usuário:Hyperxzy/Scripts/EADtools-proponentes.json`; se a pessoa não estiver nela, usa a busca. A mensagem do diálogo diz a data da lista.
+
+**Renomeações:** as candidaturas antigas trazem a assinatura com o nome da época. O gerador junta cada proponente ao nome atual seguindo, em cadeia, as renomeações de `dados/renomeacoes.json` (mantido à mão, vale por cima dos registros; já traz Eduardo Gottert → Hyperxzy e Bernardo Botto → Bottoo), do registro de renomeações da pt.wiki (`renameuser`) e, para os nomes que não existem mais como conta, do registro de renomeações globais do Meta (`gblrename`). O arquivo gerado mostra as trocas feitas em `renomeacoes` e, em `semConta`, os nomes sem conta e sem renomeação encontrada (bons candidatos a entrar em `dados/renomeacoes.json`).
 
 **Automático:** o workflow [Proponentes](../.github/workflows/proponentes.yml) roda todo dia 1.º de cada mês (e pelo "Run workflow" na aba Actions, com a opção de só simular). Ele gera a lista, grava `dados/proponentes.json` no `main` se ela mudou e publica só a página da lista na wiki, com a mesma senha de robô e o mesmo ambiente `wiki` da publicação (se o ambiente exigir aprovação, a publicação espera por ela). A senha de robô precisa da permissão "Editar o seu CSS/JSON/JavaScript de usuário". `npm run publicar` aceita `PUBLICAR_SOMENTE=EADtools-proponentes.json` para publicar só esse arquivo.
 
