@@ -1,6 +1,6 @@
 {
-	"descricao": "Proponentes de candidaturas aprovadas, para o EADtools. Gerado por ferramentas/gerar-proponentes.js; \"manuais\" é mantido à mão.",
-	"atualizado": "2026-12-10",
+	"descricao": "Proponentes de candidaturas aprovadas, para o EADtools, pelo nome atual. Gerado por ferramentas/gerar-proponentes.js; \"manuais\" é mantido à mão.",
+	"atualizado": "2026-12-15",
 	"categorias": [
 		"!Candidaturas de artigos a destaque aprovadas",
 		"!Candidaturas de artigos a destaque aprovadas como bom",
@@ -8,6 +8,21 @@
 		"!Candidaturas de listas a destaque aprovadas como boa"
 	],
 	"proponentes": {
+		"!d'O Magriço valho": [
+			"Wikipédia:Escolha do artigo em destaque/Apoplexia pituitária",
+			"Wikipédia:Escolha do artigo em destaque/Arquitetura neoclássica",
+			"Wikipédia:Escolha do artigo em destaque/Batalha do Mar de Bismarck",
+			"Wikipédia:Escolha do artigo em destaque/Crocodylia",
+			"Wikipédia:Escolha do artigo em destaque/Diplópode",
+			"Wikipédia:Escolha do artigo em destaque/Gliese 876 c",
+			"Wikipédia:Escolha do artigo em destaque/Imunoglobulina",
+			"Wikipédia:Escolha do artigo em destaque/Morfolino",
+			"Wikipédia:Escolha do artigo em destaque/Proteína C",
+			"Wikipédia:Escolha do artigo em destaque/Resposta policlonal das células B",
+			"Wikipédia:Escolha do artigo em destaque/Seppuku",
+			"Wikipédia:Escolha do artigo em destaque/Sigyn",
+			"Wikipédia:Escolha do artigo em destaque/Sitta carolinensis"
+		],
 		"+Electricity": [
 			"Wikipédia:Escolha da lista em destaque/Lista de indicações brasileiras ao Oscar"
 		],
@@ -67,6 +82,24 @@
 			"Wikipédia:Escolha do artigo em destaque/Toy Story",
 			"Wikipédia:Escolha do artigo em destaque/Toy Story 3"
 		],
+		"Agile Jello": [
+			"Wikipédia:Escolha do artigo em destaque/47 Ursae Majoris",
+			"Wikipédia:Escolha do artigo em destaque/90377 Sedna",
+			"Wikipédia:Escolha do artigo em destaque/Andrômeda (constelação)",
+			"Wikipédia:Escolha do artigo em destaque/Atmosfera de Urano",
+			"Wikipédia:Escolha do artigo em destaque/Calisto (satélite)",
+			"Wikipédia:Escolha do artigo em destaque/Circinus",
+			"Wikipédia:Escolha do artigo em destaque/Cometa Shoemaker-Levy 9",
+			"Wikipédia:Escolha do artigo em destaque/Exploração de Júpiter",
+			"Wikipédia:Escolha do artigo em destaque/Galáxia",
+			"Wikipédia:Escolha do artigo em destaque/Kepler-444",
+			"Wikipédia:Escolha do artigo em destaque/Oberon (satélite)",
+			"Wikipédia:Escolha do artigo em destaque/Pictor",
+			"Wikipédia:Escolha do artigo em destaque/Plutão",
+			"Wikipédia:Escolha do artigo em destaque/Titânia (satélite)",
+			"Wikipédia:Escolha do artigo em destaque/Umbriel",
+			"Wikipédia:Escolha do artigo em destaque/Urano (planeta)"
+		],
 		"Agrifabo": [
 			"Wikipédia:Escolha do artigo em destaque/Segundo Império Mexicano"
 		],
@@ -86,14 +119,6 @@
 		],
 		"Alexandre Fiori": [
 			"Wikipédia:Escolha do artigo em destaque/História dos conceitos"
-		],
-		"Alexandre Jornada": [
-			"Wikipédia:Escolha do artigo em destaque/Confessions on a Dance Floor/2",
-			"Wikipédia:Escolha do artigo em destaque/Crybaby (canção)",
-			"Wikipédia:Escolha do artigo em destaque/Glitter (trilha sonora)",
-			"Wikipédia:Escolha do artigo em destaque/Hung Up",
-			"Wikipédia:Escolha do artigo em destaque/Showgirl: The Homecoming Tour",
-			"Wikipédia:Escolha do artigo em destaque/Sorry (canção de Madonna)"
 		],
 		"Alexg": [
 			"Wikipédia:Escolha do artigo em destaque/Cardeal-sobrinho",
@@ -120,7 +145,10 @@
 		],
 		"Amalário de Metz": [
 			"Wikipédia:Escolha do artigo em destaque/Administração Apostólica Pessoal São João Maria Vianney",
-			"Wikipédia:Escolha do artigo em destaque/Papa Inocêncio III"
+			"Wikipédia:Escolha do artigo em destaque/Papa",
+			"Wikipédia:Escolha do artigo em destaque/Papa Inocêncio III",
+			"Wikipédia:Escolha do artigo em destaque/Papado (Cristianismo primitivo)",
+			"Wikipédia:Escolha do artigo em destaque/Títulos do Bispo de Roma"
 		],
 		"André Augusto C. da Silva": [
 			"Wikipédia:Escolha do artigo em destaque/A Sétima Efervescência",
@@ -128,6 +156,11 @@
 			"Wikipédia:Escolha do artigo em destaque/Feelings (canção de Morris Albert)",
 			"Wikipédia:Escolha do artigo em destaque/John Lennon",
 			"Wikipédia:Escolha do artigo em destaque/Rooftop Concert/1"
+		],
+		"André do desporto": [
+			"Wikipédia:Escolha da lista em destaque/Discografia de The Pussycat Dolls",
+			"Wikipédia:Escolha da lista em destaque/Lista de campeões do futebol macaense",
+			"Wikipédia:Escolha da lista em destaque/Lista de títulos internacionais de clubes portugueses de futebol"
 		],
 		"André Koehne": [
 			"Wikipédia:Escolha do artigo em destaque/Chapada Diamantina",
@@ -138,54 +171,15 @@
 			"Wikipédia:Escolha do artigo em destaque/Período regencial (Brasil)",
 			"Wikipédia:Escolha do artigo em destaque/Raiva (doença)"
 		],
-		"Andreazevedo": [
-			"Wikipédia:Escolha da lista em destaque/Discografia de The Pussycat Dolls",
-			"Wikipédia:Escolha da lista em destaque/Lista de campeões do futebol macaense",
-			"Wikipédia:Escolha da lista em destaque/Lista de títulos internacionais de clubes portugueses de futebol"
-		],
-		"Antero de Quintal": [
-			"Wikipédia:Escolha do artigo em destaque/Acne",
-			"Wikipédia:Escolha do artigo em destaque/Anatomia",
-			"Wikipédia:Escolha do artigo em destaque/Asma",
-			"Wikipédia:Escolha do artigo em destaque/Aves",
-			"Wikipédia:Escolha do artigo em destaque/Cancro da mama/1",
-			"Wikipédia:Escolha do artigo em destaque/Cancro do pâncreas",
-			"Wikipédia:Escolha do artigo em destaque/Conquista portuguesa do Reino de Jafanapatão",
-			"Wikipédia:Escolha do artigo em destaque/Doença celíaca",
-			"Wikipédia:Escolha do artigo em destaque/Doença de Alzheimer",
-			"Wikipédia:Escolha do artigo em destaque/Doença pulmonar obstrutiva crónica",
-			"Wikipédia:Escolha do artigo em destaque/El Lissitzky",
-			"Wikipédia:Escolha do artigo em destaque/Gravidez",
-			"Wikipédia:Escolha do artigo em destaque/Gripe",
-			"Wikipédia:Escolha do artigo em destaque/Idade Média",
-			"Wikipédia:Escolha do artigo em destaque/Império Romano",
-			"Wikipédia:Escolha do artigo em destaque/Jesus",
-			"Wikipédia:Escolha do artigo em destaque/Linha do Tua",
-			"Wikipédia:Escolha do artigo em destaque/Malária",
-			"Wikipédia:Escolha do artigo em destaque/Obesidade",
-			"Wikipédia:Escolha do artigo em destaque/Preservativo",
-			"Wikipédia:Escolha do artigo em destaque/Proteína",
-			"Wikipédia:Escolha do artigo em destaque/Proteína/1",
-			"Wikipédia:Escolha do artigo em destaque/Queimadura",
-			"Wikipédia:Escolha do artigo em destaque/Reino Suevo",
-			"Wikipédia:Escolha do artigo em destaque/Reino Suevo/1",
-			"Wikipédia:Escolha do artigo em destaque/Reino de Jafanapatão",
-			"Wikipédia:Escolha do artigo em destaque/Vento",
-			"Wikipédia:Escolha do artigo em destaque/Vitamina",
-			"Wikipédia:Escolha do artigo em destaque/Átomo"
-		],
-		"Apollun": [
-			"Wikipédia:Escolha do artigo em destaque/Daniel Radcliffe",
-			"Wikipédia:Escolha do artigo em destaque/Harry Potter and the Order of the Phoenix",
-			"Wikipédia:Escolha do artigo em destaque/Harry Potter e o Cálice de Fogo",
-			"Wikipédia:Escolha do artigo em destaque/Harry Potter e o Prisioneiro de Azkaban",
-			"Wikipédia:Escolha do artigo em destaque/J. K. Rowling"
-		],
 		"Arcstur": [
 			"Wikipédia:Escolha do artigo em destaque/Língua cavineña"
 		],
 		"ArgonSim": [
 			"Wikipédia:Escolha do artigo em destaque/Teoria ácido-base de Brønsted-Lowry"
+		],
+		"Aristizábal": [
+			"Wikipédia:Escolha do artigo em destaque/Dudu Cearense",
+			"Wikipédia:Escolha do artigo em destaque/Julián Viáfara"
 		],
 		"Arley": [
 			"Wikipédia:Escolha do artigo em destaque/Fiódor Dostoiévski"
@@ -302,10 +296,6 @@
 			"Wikipédia:Escolha do artigo em destaque/Cassaia",
 			"Wikipédia:Escolha do artigo em destaque/Espelhos nas culturas mesoamericanas"
 		],
-		"Bageense": [
-			"Wikipédia:Escolha da lista em destaque/Lista de governadores-gerais do Brasil",
-			"Wikipédia:Escolha do artigo em destaque/Teodiceia agostiniana"
-		],
 		"Barao78": [
 			"Wikipédia:Escolha do artigo em destaque/Shinkansen"
 		],
@@ -330,36 +320,19 @@
 		"Beria": [
 			"Wikipédia:Escolha do artigo em destaque/Jesus/1"
 		],
-		"BernaBotto": [
-			"Wikipédia:Escolha da lista em destaque/Lista de capitais do Brasil por mortalidade infantil",
-			"Wikipédia:Escolha do artigo em destaque/A Day in the Life",
-			"Wikipédia:Escolha do artigo em destaque/Abbey Road",
-			"Wikipédia:Escolha do artigo em destaque/Because",
-			"Wikipédia:Escolha do artigo em destaque/Carry That Weight",
-			"Wikipédia:Escolha do artigo em destaque/I Want You (She's So Heavy)",
-			"Wikipédia:Escolha do artigo em destaque/Mean Mr. Mustard",
-			"Wikipédia:Escolha do artigo em destaque/Os Sete Maridos de Evelyn Hugo",
-			"Wikipédia:Escolha do artigo em destaque/Sgt. Pepper's Lonely Hearts Club Band (canção)",
-			"Wikipédia:Escolha do artigo em destaque/She Came In Through the Bathroom Window",
-			"Wikipédia:Escolha do artigo em destaque/Something (canção de The Beatles)",
-			"Wikipédia:Escolha do artigo em destaque/The End (canção de The Beatles)"
-		],
-		"Bernardo Botto": [
-			"Wikipédia:Escolha do artigo em destaque/25.º Jamboree Mundial Escoteiro",
-			"Wikipédia:Escolha do artigo em destaque/Formiga",
-			"Wikipédia:Escolha do artigo em destaque/Her Majesty",
-			"Wikipédia:Escolha do artigo em destaque/Prêmio Nobel de Literatura"
-		],
 		"Beyondit": [
 			"Wikipédia:Escolha da lista em destaque/Discografia de Adele",
 			"Wikipédia:Escolha da lista em destaque/Discografia de Britney Spears",
 			"Wikipédia:Escolha da lista em destaque/Discografia de Christina Aguilera",
+			"Wikipédia:Escolha da lista em destaque/Discografia de Jordin Sparks",
 			"Wikipédia:Escolha da lista em destaque/Discografia de Marisa Monte",
 			"Wikipédia:Escolha da lista em destaque/Lista de singles número um na Billboard Hot 100 em 1999",
+			"Wikipédia:Escolha da lista em destaque/Lista de singles número um na Canadian Hot 100 em 2011",
 			"Wikipédia:Escolha da lista em destaque/Lista de vencedores de títulos mundiais de voleibol",
 			"Wikipédia:Escolha da lista em destaque/Medalhistas olímpicos do voleibol",
 			"Wikipédia:Escolha da lista em destaque/Medalhistas olímpicos do voleibol de praia",
-			"Wikipédia:Escolha da lista em destaque/Videografia de Britney Spears"
+			"Wikipédia:Escolha da lista em destaque/Videografia de Britney Spears",
+			"Wikipédia:Escolha da lista em destaque/Álbuns mais vendidos no Reino Unido"
 		],
 		"BigLordFlash": [
 			"Wikipédia:Escolha do artigo em destaque/A Bug's Life",
@@ -405,49 +378,39 @@
 			"Wikipédia:Escolha do artigo em destaque/Praça André de Albuquerque",
 			"Wikipédia:Escolha do artigo em destaque/Tubarão-branco"
 		],
+		"Bottoo": [
+			"Wikipédia:Escolha da lista em destaque/Lista de capitais do Brasil por mortalidade infantil",
+			"Wikipédia:Escolha do artigo em destaque/25.º Jamboree Mundial Escoteiro",
+			"Wikipédia:Escolha do artigo em destaque/A Day in the Life",
+			"Wikipédia:Escolha do artigo em destaque/Abbey Road",
+			"Wikipédia:Escolha do artigo em destaque/Because",
+			"Wikipédia:Escolha do artigo em destaque/Carry That Weight",
+			"Wikipédia:Escolha do artigo em destaque/Formiga",
+			"Wikipédia:Escolha do artigo em destaque/Her Majesty",
+			"Wikipédia:Escolha do artigo em destaque/I Want You (She's So Heavy)",
+			"Wikipédia:Escolha do artigo em destaque/Mean Mr. Mustard",
+			"Wikipédia:Escolha do artigo em destaque/Os Sete Maridos de Evelyn Hugo",
+			"Wikipédia:Escolha do artigo em destaque/Prêmio Nobel de Literatura",
+			"Wikipédia:Escolha do artigo em destaque/Sgt. Pepper's Lonely Hearts Club Band (canção)",
+			"Wikipédia:Escolha do artigo em destaque/She Came In Through the Bathroom Window",
+			"Wikipédia:Escolha do artigo em destaque/Something (canção de The Beatles)",
+			"Wikipédia:Escolha do artigo em destaque/The End (canção de The Beatles)"
+		],
 		"Brazuka!": [
+			"Wikipédia:Escolha da lista em destaque/Lista de atores indicados ao Oscar por atuações em língua não-inglesa",
+			"Wikipédia:Escolha da lista em destaque/Lista de indicações brasileiras ao Oscar/1",
 			"Wikipédia:Escolha da lista em destaque/Lista de prêmios e indicações recebidos por Sônia Braga",
 			"Wikipédia:Escolha da lista em destaque/Lista de representantes brasileiros para o Oscar de Melhor Filme Estrangeiro",
 			"Wikipédia:Escolha da lista em destaque/Música de Avenida Brasil",
-			"Wikipédia:Escolha da lista em destaque/Prêmio de interpretação feminina (Festival de Cannes)"
+			"Wikipédia:Escolha da lista em destaque/Prêmio de interpretação feminina (Festival de Cannes)",
+			"Wikipédia:Escolha do artigo em destaque/Aquarius (filme)"
 		],
-		"Bruno Ishiai": [
-			"Wikipédia:Escolha da lista em destaque/Discografia de Geri Halliwell",
-			"Wikipédia:Escolha da lista em destaque/Discografia de Turmion Kätilöt",
-			"Wikipédia:Escolha da lista em destaque/Discografia de Whiteberry",
-			"Wikipédia:Escolha da lista em destaque/Lista de condados de Delaware",
-			"Wikipédia:Escolha da lista em destaque/Lista de condados de Delaware/2",
-			"Wikipédia:Escolha da lista em destaque/Lista de episódios de The Walking Dead/1",
-			"Wikipédia:Escolha da lista em destaque/Lista de prémios e nomeações recebidos por Glee",
-			"Wikipédia:Escolha da lista em destaque/Lista de prémios e nomeações recebidos por The Elephant Man",
-			"Wikipédia:Escolha da lista em destaque/Lista de singles número um na Billboard Hot 100 em 1977",
-			"Wikipédia:Escolha da lista em destaque/Lista de singles número um na Hot R&B/Hip-Hop Songs em 2011",
-			"Wikipédia:Escolha da lista em destaque/Lista de singles póstumos número um na UK Singles Chart",
-			"Wikipédia:Escolha da lista em destaque/Lista de álbuns número um em 2009 (Japão)",
-			"Wikipédia:Escolha da lista em destaque/Lista do Património Mundial em Cuba",
-			"Wikipédia:Escolha da lista em destaque/Lista dos arranha-céus de Cleveland",
-			"Wikipédia:Escolha da lista em destaque/Álbuns número um na Billboard 200 em 2000",
-			"Wikipédia:Escolha do artigo em destaque/Bandeira do Japão",
-			"Wikipédia:Escolha do artigo em destaque/Basílica de São Sebastião (Manila)",
-			"Wikipédia:Escolha do artigo em destaque/Brasão de Piraí do Sul",
-			"Wikipédia:Escolha do artigo em destaque/Controvérsia dos ritos na China",
-			"Wikipédia:Escolha do artigo em destaque/Halo.Bungie.Org",
-			"Wikipédia:Escolha do artigo em destaque/Igreja Matriz de Piraí do Sul",
-			"Wikipédia:Escolha do artigo em destaque/Instituições, associações e comunidades religiosas católicas em Macau",
-			"Wikipédia:Escolha do artigo em destaque/Masashi Hamauzu",
-			"Wikipédia:Escolha do artigo em destaque/Mitsuyo Maeda",
-			"Wikipédia:Escolha do artigo em destaque/Nossa Senhora das Brotas (Piraí do Sul)",
-			"Wikipédia:Escolha do artigo em destaque/Rebelião de Shimabara",
-			"Wikipédia:Escolha do artigo em destaque/The Man of Steel (revista em quadrinhos)",
-			"Wikipédia:Escolha do artigo em destaque/Tikashi Fukushima"
+		"Brítez": [
+			"Wikipédia:Escolha do artigo em destaque/Antoine Griezmann"
 		],
 		"BrunoBittencourt": [
 			"Wikipédia:Escolha da lista em destaque/Lista de canções não lançadas por Britney Spears",
 			"Wikipédia:Escolha do artigo em destaque/Oops!... I Did It Again (canção)"
-		],
-		"Buí": [
-			"Wikipédia:Escolha do artigo em destaque/Dudu Cearense",
-			"Wikipédia:Escolha do artigo em destaque/Julián Viáfara"
 		],
 		"BunnyyHop": [
 			"Wikipédia:Escolha do artigo em destaque/Ação Revolucionária Armada",
@@ -487,10 +450,6 @@
 			"Wikipédia:Escolha do artigo em destaque/Titanic (filme de 1997)",
 			"Wikipédia:Escolha do artigo em destaque/Uma Reivindicação dos Direitos dos Homens",
 			"Wikipédia:Escolha do artigo em destaque/Violetta"
-		],
-		"Cadubts": [
-			"Wikipédia:Escolha do artigo em destaque/Andorinha-de-sobre-branco",
-			"Wikipédia:Escolha do artigo em destaque/Capuchinho-dominó"
 		],
 		"Caio Brandão Costa": [
 			"Wikipédia:Escolha do artigo em destaque/Alfredo Di Stéfano",
@@ -552,12 +511,16 @@
 			"Wikipédia:Escolha do artigo em destaque/All I See",
 			"Wikipédia:Escolha do artigo em destaque/Aphrodite: Les Folies Tour",
 			"Wikipédia:Escolha do artigo em destaque/Body Language (álbum)",
+			"Wikipédia:Escolha do artigo em destaque/Confessions on a Dance Floor/2",
+			"Wikipédia:Escolha do artigo em destaque/Crybaby (canção)",
 			"Wikipédia:Escolha do artigo em destaque/Cuff It",
 			"Wikipédia:Escolha do artigo em destaque/Discothèque (canção)",
 			"Wikipédia:Escolha do artigo em destaque/Drowned World/Substitute for Love",
 			"Wikipédia:Escolha do artigo em destaque/For You, for Me",
 			"Wikipédia:Escolha do artigo em destaque/Future (canção de Madonna e Quavo)",
+			"Wikipédia:Escolha do artigo em destaque/Glitter (trilha sonora)",
 			"Wikipédia:Escolha do artigo em destaque/God Control",
+			"Wikipédia:Escolha do artigo em destaque/Hung Up",
 			"Wikipédia:Escolha do artigo em destaque/I Believe in You",
 			"Wikipédia:Escolha do artigo em destaque/In My Arms",
 			"Wikipédia:Escolha do artigo em destaque/In Your Eyes (canção de Kylie Minogue)",
@@ -574,10 +537,15 @@
 			"Wikipédia:Escolha do artigo em destaque/Red Blooded Woman",
 			"Wikipédia:Escolha do artigo em destaque/Rock DJ",
 			"Wikipédia:Escolha do artigo em destaque/Showgirl: The Greatest Hits Tour",
+			"Wikipédia:Escolha do artigo em destaque/Showgirl: The Homecoming Tour",
+			"Wikipédia:Escolha do artigo em destaque/Sorry (canção de Madonna)",
 			"Wikipédia:Escolha do artigo em destaque/The One (canção de Kylie Minogue)",
 			"Wikipédia:Escolha do artigo em destaque/Wow (canção de Kylie Minogue)",
 			"Wikipédia:Escolha do artigo em destaque/Your Disco Needs You",
 			"Wikipédia:Escolha do artigo em destaque/Zooropa"
+		],
+		"Cherfc": [
+			"Wikipédia:Escolha do artigo em destaque/Cher"
 		],
 		"Christian Hartmann": [
 			"Wikipédia:Escolha da lista em destaque/Lista de treinadores do Boston Celtics",
@@ -908,6 +876,10 @@
 			"Wikipédia:Escolha do artigo em destaque/África do Sul",
 			"Wikipédia:Escolha do artigo em destaque/Índia"
 		],
+		"Cignenoire": [
+			"Wikipédia:Escolha do artigo em destaque/Can't Say No",
+			"Wikipédia:Escolha do artigo em destaque/The Love Club (canção)"
+		],
 		"Cléééston": [
 			"Wikipédia:Escolha da lista em destaque/Lista de Chefes de Justiça dos Estados Unidos",
 			"Wikipédia:Escolha da lista em destaque/Lista de Secretários de Estado dos Estados Unidos",
@@ -1107,32 +1079,30 @@
 			"Wikipédia:Escolha do artigo em destaque/Guerra da Independência da Irlanda",
 			"Wikipédia:Escolha do artigo em destaque/Júlio César"
 		],
-		"Conde Dantes": [
+		"Conde Edmond Dantès": [
+			"Wikipédia:Escolha da lista em destaque/Lista de canções da série Guitar Hero: On Tour",
+			"Wikipédia:Escolha da lista em destaque/Lista de canções de Guitar Hero",
 			"Wikipédia:Escolha da lista em destaque/Lista de canções de Guitar Hero: Metallica",
+			"Wikipédia:Escolha da lista em destaque/Lista de gêneros da família Tricholomataceae",
 			"Wikipédia:Escolha da lista em destaque/Lista de igrejas arruinadas em Gotlândia",
+			"Wikipédia:Escolha da lista em destaque/Lista de jogos eletrônicos de SpongeBob SquarePants",
+			"Wikipédia:Escolha da lista em destaque/Lista de personagens de CSI: NY",
+			"Wikipédia:Escolha da lista em destaque/Lista de prefeitos de Pinhais",
+			"Wikipédia:Escolha da lista em destaque/Lista de prémios e nomeações recebidos por Nirvana",
 			"Wikipédia:Escolha da lista em destaque/Lista de prêmios e indicações recebidos por Aerosmith",
 			"Wikipédia:Escolha da lista em destaque/Lista de prêmios e indicações recebidos por Pushing Daisies",
 			"Wikipédia:Escolha da lista em destaque/Lista de singles número um na Noruega em 2013",
 			"Wikipédia:Escolha da lista em destaque/Lista de singles número um na Noruega em 2014",
-			"Wikipédia:Escolha do artigo em destaque/Cartman's Mom Is a Dirty Slut",
-			"Wikipédia:Escolha do artigo em destaque/Go Fund Yourself",
-			"Wikipédia:Escolha do artigo em destaque/Have You Seen This Snail?",
-			"Wikipédia:Escolha do artigo em destaque/O Senhor dos Anéis (1978)",
-			"Wikipédia:Escolha do artigo em destaque/The Convention Conundrum",
-			"Wikipédia:Escolha do artigo em destaque/Yesterday (canção de The Beatles)"
-		],
-		"Conde Edmond Dantès": [
-			"Wikipédia:Escolha da lista em destaque/Lista de canções da série Guitar Hero: On Tour",
-			"Wikipédia:Escolha da lista em destaque/Lista de gêneros da família Tricholomataceae",
-			"Wikipédia:Escolha da lista em destaque/Lista de jogos eletrônicos de SpongeBob SquarePants",
-			"Wikipédia:Escolha da lista em destaque/Lista de personagens de CSI: NY",
-			"Wikipédia:Escolha da lista em destaque/Lista de prefeitos de Pinhais",
 			"Wikipédia:Escolha da lista em destaque/Álbuns de Lucero",
+			"Wikipédia:Escolha do artigo em destaque/A Book of Mediterranean Food",
+			"Wikipédia:Escolha do artigo em destaque/Acidente ferroviário de Mataró de 2012",
 			"Wikipédia:Escolha do artigo em destaque/Allow Me (Portland)",
 			"Wikipédia:Escolha do artigo em destaque/Alma Mater (escultura de Nova Iorque)",
 			"Wikipédia:Escolha do artigo em destaque/B of the Bang",
 			"Wikipédia:Escolha do artigo em destaque/Carmona retusa",
+			"Wikipédia:Escolha do artigo em destaque/Cartman's Mom Is a Dirty Slut",
 			"Wikipédia:Escolha do artigo em destaque/Castelo de Haapsalu",
+			"Wikipédia:Escolha do artigo em destaque/Castelo de Roslin",
 			"Wikipédia:Escolha do artigo em destaque/Colisão de trens em Alexandria",
 			"Wikipédia:Escolha do artigo em destaque/Columbus (estátua)",
 			"Wikipédia:Escolha do artigo em destaque/Copa Super 8 de Basquete de 2019–20",
@@ -1143,24 +1113,38 @@
 			"Wikipédia:Escolha do artigo em destaque/Final da Copa do Brasil de Futebol Sub-20 de 2018/1",
 			"Wikipédia:Escolha do artigo em destaque/Florida Cup de 2017",
 			"Wikipédia:Escolha do artigo em destaque/Florida Cup de 2018",
+			"Wikipédia:Escolha do artigo em destaque/Freedom from Fear",
+			"Wikipédia:Escolha do artigo em destaque/Freedom of Speech",
+			"Wikipédia:Escolha do artigo em destaque/Gluten Free Ebola",
+			"Wikipédia:Escolha do artigo em destaque/Go Fund Yourself",
 			"Wikipédia:Escolha do artigo em destaque/Guitar Hero III: Legends of Rock",
 			"Wikipédia:Escolha do artigo em destaque/Guitar Hero: Metallica",
+			"Wikipédia:Escolha do artigo em destaque/Have You Seen This Snail?",
 			"Wikipédia:Escolha do artigo em destaque/Krusty Krab",
+			"Wikipédia:Escolha do artigo em destaque/Lady of Sherwood",
 			"Wikipédia:Escolha do artigo em destaque/Little Nemo (filme)",
 			"Wikipédia:Escolha do artigo em destaque/Man Enters the Cosmos",
 			"Wikipédia:Escolha do artigo em destaque/Marshall Applewhite",
 			"Wikipédia:Escolha do artigo em destaque/Mr. Krabs",
+			"Wikipédia:Escolha do artigo em destaque/O Mundo Sem Nós",
+			"Wikipédia:Escolha do artigo em destaque/O Senhor dos Anéis (1978)",
 			"Wikipédia:Escolha do artigo em destaque/Resident Evil 5",
 			"Wikipédia:Escolha do artigo em destaque/Rock Bottom (SpongeBob SquarePants)",
+			"Wikipédia:Escolha do artigo em destaque/Sino da Liberdade (Portland)",
+			"Wikipédia:Escolha do artigo em destaque/Slither.io",
 			"Wikipédia:Escolha do artigo em destaque/Squidward Tentacles",
 			"Wikipédia:Escolha do artigo em destaque/Supercopa do Brasil de Futebol Sub-17 de 2020",
 			"Wikipédia:Escolha do artigo em destaque/The Clash of Triton",
+			"Wikipédia:Escolha do artigo em destaque/The Convention Conundrum",
+			"Wikipédia:Escolha do artigo em destaque/The Problem We All Live With",
+			"Wikipédia:Escolha do artigo em destaque/The Psychology of The Simpsons",
 			"Wikipédia:Escolha do artigo em destaque/The Simpsons: Bart's House of Weirdness",
 			"Wikipédia:Escolha do artigo em destaque/Tom Araya",
 			"Wikipédia:Escolha do artigo em destaque/Triatlo nos Jogos Pan-Americanos de 2015",
-			"Wikipédia:Escolha do artigo em destaque/Triatlo nos Jogos Pan-Americanos de 2019"
+			"Wikipédia:Escolha do artigo em destaque/Triatlo nos Jogos Pan-Americanos de 2019",
+			"Wikipédia:Escolha do artigo em destaque/Yesterday (canção de The Beatles)"
 		],
-		"Conhecer": [
+		"Conhecer~ptwiki": [
 			"Wikipédia:Escolha do artigo em destaque/Benjamin Abrahão Botto",
 			"Wikipédia:Escolha do artigo em destaque/Fauno",
 			"Wikipédia:Escolha do artigo em destaque/Hades",
@@ -1168,19 +1152,95 @@
 			"Wikipédia:Escolha do artigo em destaque/Horácio de Matos",
 			"Wikipédia:Escolha do artigo em destaque/Revolta de Felipe dos Santos"
 		],
+		"Contaexcluída14841281471": [
+			"Wikipédia:Escolha da lista em destaque/Discografia de Justin Timberlake",
+			"Wikipédia:Escolha da lista em destaque/Discografia de Pixie Lott",
+			"Wikipédia:Escolha da lista em destaque/Lista de canções número um na Brasil Hot 100 Airplay em 2009",
+			"Wikipédia:Escolha da lista em destaque/Lista de canções número um na Brasil Hot 100 Airplay em 2011",
+			"Wikipédia:Escolha da lista em destaque/Lista de canções número um na Brasil Hot 100 Airplay em 2012",
+			"Wikipédia:Escolha da lista em destaque/Lista de canções número um na Brasil Hot Pop Songs em 2011",
+			"Wikipédia:Escolha da lista em destaque/Lista de canções número um na Brasil Hot Popular Songs em 2011",
+			"Wikipédia:Escolha do artigo em destaque/Crazy Cats Tour",
+			"Wikipédia:Escolha do artigo em destaque/Cry Me Out",
+			"Wikipédia:Escolha do artigo em destaque/Love Is Dead",
+			"Wikipédia:Escolha do artigo em destaque/Tea Party (canção)",
+			"Wikipédia:Escolha do artigo em destaque/Turn It Up (álbum)",
+			"Wikipédia:Escolha do artigo em destaque/Turnês musicais de Pixie Lott",
+			"Wikipédia:Escolha do artigo em destaque/Walking on Air (canção de Kerli)"
+		],
 		"Cósmico": [
+			"Wikipédia:Escolha da lista em destaque/Elenco de iCarly",
+			"Wikipédia:Escolha da lista em destaque/Lista de canções número um na Brasil Hot 100 Airplay em 2010",
+			"Wikipédia:Escolha da lista em destaque/Lista de canções número um na Brasil Hot 100 Airplay em 2013",
+			"Wikipédia:Escolha da lista em destaque/Lista de canções número um na Brasil Hot Pop Songs em 2009",
+			"Wikipédia:Escolha da lista em destaque/Lista de telenovelas brasileiras com mais capítulos",
+			"Wikipédia:Escolha da lista em destaque/Álbuns número um na Billboard 200 em 1967",
 			"Wikipédia:Escolha do artigo em destaque/1989 (álbum de Taylor Swift)",
+			"Wikipédia:Escolha do artigo em destaque/22 (canção de Taylor Swift)",
 			"Wikipédia:Escolha do artigo em destaque/30 Rock: A XXX Parody",
+			"Wikipédia:Escolha do artigo em destaque/Ain't No Other Man",
+			"Wikipédia:Escolha do artigo em destaque/Americano (canção)",
+			"Wikipédia:Escolha do artigo em destaque/Bangerz",
+			"Wikipédia:Escolha do artigo em destaque/Barack Obama",
 			"Wikipédia:Escolha do artigo em destaque/Big Bang (banda)",
+			"Wikipédia:Escolha do artigo em destaque/Born This Way (canção)",
+			"Wikipédia:Escolha do artigo em destaque/Butterfly Fly Away",
+			"Wikipédia:Escolha do artigo em destaque/Cama de Gato (telenovela)",
+			"Wikipédia:Escolha do artigo em destaque/Canavial de Paixões",
+			"Wikipédia:Escolha do artigo em destaque/Candyman (canção)",
+			"Wikipédia:Escolha do artigo em destaque/Chiquititas (2013)",
+			"Wikipédia:Escolha do artigo em destaque/Christina Aguilera (álbum)",
+			"Wikipédia:Escolha do artigo em destaque/Clube Atlético Mineiro em competições internacionais de futebol",
+			"Wikipédia:Escolha do artigo em destaque/Cobertor (canção)",
+			"Wikipédia:Escolha do artigo em destaque/Come & Get It",
+			"Wikipédia:Escolha do artigo em destaque/Controvérsias envolvendo a TV Globo",
+			"Wikipédia:Escolha do artigo em destaque/DNA (canção de Little Mix)",
+			"Wikipédia:Escolha do artigo em destaque/Daydream (álbum de Mariah Carey)",
+			"Wikipédia:Escolha do artigo em destaque/Don't Wanna Go Home",
+			"Wikipédia:Escolha do artigo em destaque/Falling Down (canção de Selena Gomez & the Scene)",
+			"Wikipédia:Escolha do artigo em destaque/Fearless (álbum de Taylor Swift)",
+			"Wikipédia:Escolha do artigo em destaque/Fireworks (30 Rock)",
+			"Wikipédia:Escolha do artigo em destaque/Floribella (telenovela brasileira)",
+			"Wikipédia:Escolha do artigo em destaque/Forget Forever",
+			"Wikipédia:Escolha do artigo em destaque/Forgive Me",
 			"Wikipédia:Escolha do artigo em destaque/Grammy Award para Best Disco Recording",
+			"Wikipédia:Escolha do artigo em destaque/Grown Woman",
+			"Wikipédia:Escolha do artigo em destaque/Here I Am (álbum de Kelly Rowland)",
+			"Wikipédia:Escolha do artigo em destaque/Here We Go Again (álbum)",
+			"Wikipédia:Escolha do artigo em destaque/Hey, Baby, What's Wrong",
 			"Wikipédia:Escolha do artigo em destaque/Homeless (canção de Leona Lewis)",
+			"Wikipédia:Escolha do artigo em destaque/Hoy tengo ganas de ti",
+			"Wikipédia:Escolha do artigo em destaque/ISoundtrack II",
+			"Wikipédia:Escolha do artigo em destaque/Igreja de São Francisco de Assis (Ouro Preto)",
+			"Wikipédia:Escolha do artigo em destaque/José Ivo Sartori",
+			"Wikipédia:Escolha do artigo em destaque/Julie e os Fantasmas",
+			"Wikipédia:Escolha do artigo em destaque/Lay You Down",
 			"Wikipédia:Escolha do artigo em destaque/Leonel Brizola/1",
+			"Wikipédia:Escolha do artigo em destaque/MDNA",
 			"Wikipédia:Escolha do artigo em destaque/Metrô de Salvador",
+			"Wikipédia:Escolha do artigo em destaque/Miranda Cosgrove",
 			"Wikipédia:Escolha do artigo em destaque/Multishow ao Vivo: Ivete no Maracanã",
+			"Wikipédia:Escolha do artigo em destaque/Organização das Nações Unidas",
+			"Wikipédia:Escolha do artigo em destaque/Our Song",
 			"Wikipédia:Escolha do artigo em destaque/Parental Advisory",
+			"Wikipédia:Escolha do artigo em destaque/Rede Globo",
+			"Wikipédia:Escolha do artigo em destaque/Rehab (canção de Amy Winehouse)/1",
+			"Wikipédia:Escolha do artigo em destaque/Remember December",
+			"Wikipédia:Escolha do artigo em destaque/Rock Me (canção de One Direction)",
+			"Wikipédia:Escolha do artigo em destaque/Rose (Doctor Who)",
+			"Wikipédia:Escolha do artigo em destaque/Russell T Davies",
 			"Wikipédia:Escolha do artigo em destaque/Ruth Bader Ginsburg",
 			"Wikipédia:Escolha do artigo em destaque/Scheiße",
-			"Wikipédia:Escolha do artigo em destaque/The Last Time"
+			"Wikipédia:Escolha do artigo em destaque/Send It On",
+			"Wikipédia:Escolha do artigo em destaque/Sweeter than Fiction",
+			"Wikipédia:Escolha do artigo em destaque/Talking to the Moon",
+			"Wikipédia:Escolha do artigo em destaque/Tempos Modernos (telenovela)",
+			"Wikipédia:Escolha do artigo em destaque/The Edge of Glory",
+			"Wikipédia:Escolha do artigo em destaque/The Last Time",
+			"Wikipédia:Escolha do artigo em destaque/The Story of Us",
+			"Wikipédia:Escolha do artigo em destaque/Up All Night (álbum)",
+			"Wikipédia:Escolha do artigo em destaque/Whiplash (canção de Selena Gomez & the Scene)",
+			"Wikipédia:Escolha do artigo em destaque/Wrecking Ball (canção de Miley Cyrus)"
 		],
 		"Cristalima": [
 			"Wikipédia:Escolha do artigo em destaque/Pombo-passageiro"
@@ -1235,6 +1295,7 @@
 			"Wikipédia:Escolha do artigo em destaque/I'm Not a Girl, Not Yet a Woman",
 			"Wikipédia:Escolha do artigo em destaque/Kaze Tachinu",
 			"Wikipédia:Escolha do artigo em destaque/Lisa vs. Malibu Stacy",
+			"Wikipédia:Escolha do artigo em destaque/Madonna",
 			"Wikipédia:Escolha do artigo em destaque/Majo no Takkyūbin",
 			"Wikipédia:Escolha do artigo em destaque/Memórias de Ontem",
 			"Wikipédia:Escolha do artigo em destaque/Muchachos bañándose en la laguna de Maracaibo",
@@ -1297,7 +1358,7 @@
 			"Wikipédia:Escolha do artigo em destaque/Tarbosaurus",
 			"Wikipédia:Escolha do artigo em destaque/Tyrannosauroidea"
 		],
-		"Darwinius": [
+		"DarwIn": [
 			"Wikipédia:Escolha do artigo em destaque/Caralho",
 			"Wikipédia:Escolha do artigo em destaque/Gato",
 			"Wikipédia:Escolha do artigo em destaque/Juan de Tovar",
@@ -1314,8 +1375,8 @@
 		"Dbastro": [
 			"Wikipédia:Escolha do artigo em destaque/Furacão Debbie (1969)"
 		],
-		"DeivsonPrescovia": [
-			"Wikipédia:Escolha do artigo em destaque/Multishow ao Vivo: Ivete Sangalo no Madison Square Garden/1"
+		"Débora (usurped)": [
+			"Wikipédia:Escolha do artigo em destaque/Istiodactylus"
 		],
 		"Delemon": [
 			"Wikipédia:Escolha do artigo em destaque/Detrito espacial"
@@ -1324,7 +1385,7 @@
 			"Wikipédia:Escolha da lista em destaque/Lista de municípios da Região Metropolitana da Grande Vitória",
 			"Wikipédia:Escolha do artigo em destaque/Fundão (Espírito Santo)"
 		],
-		"Deyvid Setti": [
+		"Deyvid Aleksandr Raffo Setti": [
 			"Wikipédia:Escolha do artigo em destaque/História de Alagoas",
 			"Wikipédia:Escolha do artigo em destaque/História do Paraná",
 			"Wikipédia:Escolha do artigo em destaque/Paraná/3"
@@ -1332,17 +1393,16 @@
 		"Dianakc": [
 			"Wikipédia:Escolha do artigo em destaque/Anima mundi"
 		],
-		"Diegoftq2": [
-			"Wikipédia:Escolha da lista em destaque/Discografia de Jordin Sparks",
-			"Wikipédia:Escolha da lista em destaque/Lista de singles número um na Canadian Hot 100 em 2011",
-			"Wikipédia:Escolha da lista em destaque/Álbuns mais vendidos no Reino Unido"
-		],
 		"Dioluisf": [
 			"Wikipédia:Escolha da lista em destaque/Lista de cascatas de Portugal"
 		],
 		"DmitryN": [
 			"Wikipédia:Escolha do artigo em destaque/GoldenEye 007 (jogo eletrônico de 1997)",
 			"Wikipédia:Escolha do artigo em destaque/Grand Theft Auto III"
+		],
+		"DocElisa": [
+			"Wikipédia:Escolha do artigo em destaque/Acará-disco",
+			"Wikipédia:Escolha do artigo em destaque/Hipertensão arterial"
 		],
 		"Domusaurea": [
 			"Wikipédia:Escolha do artigo em destaque/Régia"
@@ -1458,6 +1518,9 @@
 			"Wikipédia:Escolha do artigo em destaque/What Lies Beneath (álbum)",
 			"Wikipédia:Escolha do artigo em destaque/Xena: A Princesa Guerreira"
 		],
+		"DScherzy": [
+			"Wikipédia:Escolha do artigo em destaque/Multishow ao Vivo: Ivete Sangalo no Madison Square Garden/1"
+		],
 		"Duke of Winterfell": [
 			"Wikipédia:Escolha do artigo em destaque/Alexandria Ocasio-Cortez",
 			"Wikipédia:Escolha do artigo em destaque/Blair House",
@@ -1568,10 +1631,6 @@
 			"Wikipédia:Escolha do artigo em destaque/Alexis Herman",
 			"Wikipédia:Escolha do artigo em destaque/Sia"
 		],
-		"Eduardo Gottert": [
-			"Wikipédia:Escolha do artigo em destaque/Henriette Avram",
-			"Wikipédia:Escolha do artigo em destaque/Lisa Su"
-		],
 		"Eduardo P": [
 			"Wikipédia:Escolha da lista em destaque/Lista de canções digitais número um nos Estados Unidos em 2010"
 		],
@@ -1617,6 +1676,30 @@
 			"Wikipédia:Escolha do artigo em destaque/Youthanasia",
 			"Wikipédia:Escolha do artigo em destaque/Época Dourada da Pirataria/1"
 		],
+		"El Descamisado": [
+			"Wikipédia:Escolha do artigo em destaque/Abílio de Nequete",
+			"Wikipédia:Escolha do artigo em destaque/Alceste De Ambris",
+			"Wikipédia:Escolha do artigo em destaque/Alexander Berkman",
+			"Wikipédia:Escolha do artigo em destaque/Anarquismo",
+			"Wikipédia:Escolha do artigo em destaque/Anarquismo no Brasil",
+			"Wikipédia:Escolha do artigo em destaque/Associação Internacional dos Trabalhadores",
+			"Wikipédia:Escolha do artigo em destaque/Batalha da Praça da Sé",
+			"Wikipédia:Escolha do artigo em destaque/Biófilo Panclasta",
+			"Wikipédia:Escolha do artigo em destaque/Dias de Julho",
+			"Wikipédia:Escolha do artigo em destaque/Domingos Passos",
+			"Wikipédia:Escolha do artigo em destaque/Frente Única Antifascista",
+			"Wikipédia:Escolha do artigo em destaque/Greves de 1978-1980 no ABC Paulista",
+			"Wikipédia:Escolha do artigo em destaque/História do anarquismo",
+			"Wikipédia:Escolha do artigo em destaque/Lev Chernyi",
+			"Wikipédia:Escolha do artigo em destaque/Manifesto dos Dezesseis",
+			"Wikipédia:Escolha do artigo em destaque/Maria Lacerda de Moura",
+			"Wikipédia:Escolha do artigo em destaque/Movimento Revolucionário Tiradentes (1969-1971)",
+			"Wikipédia:Escolha do artigo em destaque/O Homem Livre",
+			"Wikipédia:Escolha do artigo em destaque/Ofensiva de Kerensky",
+			"Wikipédia:Escolha do artigo em destaque/República Soviética Húngara",
+			"Wikipédia:Escolha do artigo em destaque/Revolta da Vacina",
+			"Wikipédia:Escolha do artigo em destaque/Revolta de Kronstadt"
+		],
 		"Elnegrojose": [
 			"Wikipédia:Escolha do artigo em destaque/Club de Gimnasia y Esgrima La Plata"
 		],
@@ -1653,6 +1736,7 @@
 			"Wikipédia:Escolha do artigo em destaque/Dia da Reconciliação",
 			"Wikipédia:Escolha do artigo em destaque/Eduardo Duhalde",
 			"Wikipédia:Escolha do artigo em destaque/Eleição especial para presidente da Câmara dos Deputados do Brasil em 2016",
+			"Wikipédia:Escolha do artigo em destaque/Eleição para o Senado federal por Nova Iorque em 2000",
 			"Wikipédia:Escolha do artigo em destaque/Eleição presidencial na Argentina em 2015",
 			"Wikipédia:Escolha do artigo em destaque/Fernando de la Rúa",
 			"Wikipédia:Escolha do artigo em destaque/Franklin D. Roosevelt",
@@ -1662,6 +1746,7 @@
 			"Wikipédia:Escolha do artigo em destaque/Golpe de Estado no Brasil em 1937",
 			"Wikipédia:Escolha do artigo em destaque/Governador do Rio Grande do Sul",
 			"Wikipédia:Escolha do artigo em destaque/Gripe espanhola",
+			"Wikipédia:Escolha do artigo em destaque/Hillary Clinton",
 			"Wikipédia:Escolha do artigo em destaque/Inícios de vida e carreira de Joe Biden",
 			"Wikipédia:Escolha do artigo em destaque/Jeannette Rankin",
 			"Wikipédia:Escolha do artigo em destaque/Joe Biden",
@@ -1678,47 +1763,19 @@
 			"Wikipédia:Escolha do artigo em destaque/Nellie Tayloe Ross",
 			"Wikipédia:Escolha do artigo em destaque/Néstor Kirchner",
 			"Wikipédia:Escolha do artigo em destaque/Parlamento Europeu",
+			"Wikipédia:Escolha do artigo em destaque/Prefeito de São Francisco (Califórnia)",
 			"Wikipédia:Escolha do artigo em destaque/Raúl Alfonsín",
 			"Wikipédia:Escolha do artigo em destaque/Revolta da Chibata",
 			"Wikipédia:Escolha do artigo em destaque/Richard Nixon",
+			"Wikipédia:Escolha do artigo em destaque/Ronald Reagan",
 			"Wikipédia:Escolha do artigo em destaque/Sirimavo Bandaranaike",
 			"Wikipédia:Escolha do artigo em destaque/Sophie Blanchard",
 			"Wikipédia:Escolha do artigo em destaque/Vinícius e Tom",
-			"Wikipédia:Escolha do artigo em destaque/Voo American Airlines 11"
-		],
-		"Érico Júnior Wouters": [
-			"Wikipédia:Escolha do artigo em destaque/Eleição para o Senado federal por Nova Iorque em 2000",
-			"Wikipédia:Escolha do artigo em destaque/Hillary Clinton",
-			"Wikipédia:Escolha do artigo em destaque/Prefeito de São Francisco (Califórnia)",
-			"Wikipédia:Escolha do artigo em destaque/Ronald Reagan",
+			"Wikipédia:Escolha do artigo em destaque/Voo American Airlines 11",
 			"Wikipédia:Escolha do artigo em destaque/Yeda Crusius"
 		],
 		"Esp1991": [
 			"Wikipédia:Escolha do artigo em destaque/WandaVision"
-		],
-		"Estranhononinho": [
-			"Wikipédia:Escolha do artigo em destaque/Abílio de Nequete",
-			"Wikipédia:Escolha do artigo em destaque/Alceste De Ambris",
-			"Wikipédia:Escolha do artigo em destaque/Alexander Berkman",
-			"Wikipédia:Escolha do artigo em destaque/Anarquismo",
-			"Wikipédia:Escolha do artigo em destaque/Anarquismo no Brasil",
-			"Wikipédia:Escolha do artigo em destaque/Associação Internacional dos Trabalhadores",
-			"Wikipédia:Escolha do artigo em destaque/Batalha da Praça da Sé",
-			"Wikipédia:Escolha do artigo em destaque/Biófilo Panclasta",
-			"Wikipédia:Escolha do artigo em destaque/Dias de Julho",
-			"Wikipédia:Escolha do artigo em destaque/Domingos Passos",
-			"Wikipédia:Escolha do artigo em destaque/Frente Única Antifascista",
-			"Wikipédia:Escolha do artigo em destaque/Greves de 1978-1980 no ABC Paulista",
-			"Wikipédia:Escolha do artigo em destaque/História do anarquismo",
-			"Wikipédia:Escolha do artigo em destaque/Lev Chernyi",
-			"Wikipédia:Escolha do artigo em destaque/Manifesto dos Dezesseis",
-			"Wikipédia:Escolha do artigo em destaque/Maria Lacerda de Moura",
-			"Wikipédia:Escolha do artigo em destaque/Movimento Revolucionário Tiradentes (1969-1971)",
-			"Wikipédia:Escolha do artigo em destaque/O Homem Livre",
-			"Wikipédia:Escolha do artigo em destaque/Ofensiva de Kerensky",
-			"Wikipédia:Escolha do artigo em destaque/República Soviética Húngara",
-			"Wikipédia:Escolha do artigo em destaque/Revolta da Vacina",
-			"Wikipédia:Escolha do artigo em destaque/Revolta de Kronstadt"
 		],
 		"Eughoost": [
 			"Wikipédia:Escolha do artigo em destaque/Ghost: Rite Here Rite Now"
@@ -1765,9 +1822,6 @@
 			"Wikipédia:Escolha do artigo em destaque/Cool",
 			"Wikipédia:Escolha do artigo em destaque/The Sweet Escape (canção)"
 		],
-		"FelipeOCouto": [
-			"Wikipédia:Escolha do artigo em destaque/Alfred North Whitehead"
-		],
 		"Fernandobrasilien": [
 			"Wikipédia:Escolha do artigo em destaque/Trégua de Natal"
 		],
@@ -1809,34 +1863,25 @@
 			"Wikipédia:Escolha do artigo em destaque/Wet Dream",
 			"Wikipédia:Escolha do artigo em destaque/Wish You Were Here (álbum de Pink Floyd)"
 		],
-		"G.Urso": [
-			"Wikipédia:Escolha do artigo em destaque/A Book of Mediterranean Food",
-			"Wikipédia:Escolha do artigo em destaque/Freedom from Fear"
-		],
-		"Gabriel bier": [
-			"Wikipédia:Escolha da lista em destaque/Discografia de Swedish House Mafia",
-			"Wikipédia:Escolha da lista em destaque/Lista de canções gravadas por Oasis",
-			"Wikipédia:Escolha da lista em destaque/Lista de canções gravadas por U2",
-			"Wikipédia:Escolha da lista em destaque/Lista de primeiros-ministros do Reino Unido",
-			"Wikipédia:Escolha do artigo em destaque/Achtung Baby",
-			"Wikipédia:Escolha do artigo em destaque/Cerco de Dubrovnik",
-			"Wikipédia:Escolha do artigo em destaque/Songs of Experience (álbum)",
-			"Wikipédia:Escolha do artigo em destaque/Stay (Faraway, So Close!)",
-			"Wikipédia:Escolha do artigo em destaque/The Last of Us Part I"
+		"G.M": [
+			"Wikipédia:Escolha da lista em destaque/Discografia de Fun",
+			"Wikipédia:Escolha da lista em destaque/Discografia de Michel Teló",
+			"Wikipédia:Escolha da lista em destaque/Discografia de One Direction/1",
+			"Wikipédia:Escolha da lista em destaque/Lista de singles número um na Adult Contemporary em 2011",
+			"Wikipédia:Escolha do artigo em destaque/Batalha de Acroino",
+			"Wikipédia:Escolha do artigo em destaque/Blue Jeans (canção)",
+			"Wikipédia:Escolha do artigo em destaque/Born to Die (canção)",
+			"Wikipédia:Escolha do artigo em destaque/Dark Paradise",
+			"Wikipédia:Escolha do artigo em destaque/Mi delirio (canção)",
+			"Wikipédia:Escolha do artigo em destaque/National Anthem",
+			"Wikipédia:Escolha do artigo em destaque/Not Myself Tonight",
+			"Wikipédia:Escolha do artigo em destaque/One Time",
+			"Wikipédia:Escolha do artigo em destaque/Ride (canção de Lana Del Rey)",
+			"Wikipédia:Escolha do artigo em destaque/Summertime Sadness",
+			"Wikipédia:Escolha do artigo em destaque/Turn Up the Music (canção de Chris Brown)"
 		],
 		"Gabriel C": [
 			"Wikipédia:Escolha do artigo em destaque/Campeonato Brasileiro de League of Legends"
-		],
-		"Gabriel Estella": [
-			"Wikipédia:Escolha do artigo em destaque/Aeroporto Internacional de São Paulo-Guarulhos",
-			"Wikipédia:Escolha do artigo em destaque/Airbus A380",
-			"Wikipédia:Escolha do artigo em destaque/Boeing 747-8",
-			"Wikipédia:Escolha do artigo em destaque/Boeing 777",
-			"Wikipédia:Escolha do artigo em destaque/Gol Linhas Aéreas Inteligentes",
-			"Wikipédia:Escolha do artigo em destaque/LATAM Airlines Brasil",
-			"Wikipédia:Escolha do artigo em destaque/Leggo My Meg-O",
-			"Wikipédia:Escolha do artigo em destaque/Voo Gol 1907",
-			"Wikipédia:Escolha do artigo em destaque/Voo TAM 3054"
 		],
 		"Gabriel Yuji": [
 			"Wikipédia:Escolha da lista em destaque/Lista de episódios de Buso Renkin",
@@ -1859,18 +1904,6 @@
 			"Wikipédia:Escolha do artigo em destaque/The Girl in the Fireplace",
 			"Wikipédia:Escolha do artigo em destaque/Zero (Mega Man)"
 		],
-		"GabrielDirrty": [
-			"Wikipédia:Escolha da lista em destaque/Artistas número um na Social 50",
-			"Wikipédia:Escolha da lista em destaque/Discografia de Jake Bugg",
-			"Wikipédia:Escolha da lista em destaque/Discografia de Sam Smith",
-			"Wikipédia:Escolha da lista em destaque/Grammy Award para Best New Artist",
-			"Wikipédia:Escolha da lista em destaque/Grammy Latino para Melhor Álbum Vocal Pop Feminino",
-			"Wikipédia:Escolha da lista em destaque/Lista dos álbuns de música latina mais vendidos nos Estados Unidos",
-			"Wikipédia:Escolha da lista em destaque/Turnês de Christina Aguilera"
-		],
-		"Gabrielresendev": [
-			"Wikipédia:Escolha do artigo em destaque/Azul Linhas Aéreas Brasileiras"
-		],
 		"Gabrielrs": [
 			"Wikipédia:Escolha da lista em destaque/Discografia de Taylor Swift",
 			"Wikipédia:Escolha do artigo em destaque/A Escrava Isaura (telenovela de 2004)",
@@ -1887,8 +1920,12 @@
 			"Wikipédia:Escolha da lista em destaque/Lista de prefeitos de Bento Gonçalves (Rio Grande do Sul)",
 			"Wikipédia:Escolha da lista em destaque/Lista de vereadores de Bento Gonçalves (Rio Grande do Sul)",
 			"Wikipédia:Escolha do artigo em destaque/Aeroporto Internacional de Porto Alegre",
+			"Wikipédia:Escolha do artigo em destaque/Aeroporto Internacional de São Paulo-Guarulhos",
 			"Wikipédia:Escolha do artigo em destaque/Airbus A320neo",
 			"Wikipédia:Escolha do artigo em destaque/Airbus A350",
+			"Wikipédia:Escolha do artigo em destaque/Airbus A380",
+			"Wikipédia:Escolha do artigo em destaque/Boeing 747-8",
+			"Wikipédia:Escolha do artigo em destaque/Boeing 777",
 			"Wikipédia:Escolha do artigo em destaque/Campeonato Mundial de Fórmula 1 de 2008",
 			"Wikipédia:Escolha do artigo em destaque/Clube Esportivo Bento Gonçalves",
 			"Wikipédia:Escolha do artigo em destaque/Copa do Mundo FIFA de 1930",
@@ -1896,15 +1933,23 @@
 			"Wikipédia:Escolha do artigo em destaque/Deconstructed",
 			"Wikipédia:Escolha do artigo em destaque/Eleição presidencial no Brasil em 2014",
 			"Wikipédia:Escolha do artigo em destaque/Etapa de Spa-Francorchamps da Fórmula 2 em 2019",
+			"Wikipédia:Escolha do artigo em destaque/Gol Linhas Aéreas Inteligentes",
 			"Wikipédia:Escolha do artigo em destaque/Grande Prêmio do Brasil de 2008",
+			"Wikipédia:Escolha do artigo em destaque/LATAM Airlines Brasil",
+			"Wikipédia:Escolha do artigo em destaque/Leggo My Meg-O",
 			"Wikipédia:Escolha do artigo em destaque/Saab JAS 39 Gripen",
 			"Wikipédia:Escolha do artigo em destaque/The Head and the Hair",
 			"Wikipédia:Escolha do artigo em destaque/Varig",
+			"Wikipédia:Escolha do artigo em destaque/Voo Gol 1907",
+			"Wikipédia:Escolha do artigo em destaque/Voo TAM 3054",
 			"Wikipédia:Escolha do artigo em destaque/Voo TAM 402"
 		],
 		"Gabryelsl": [
 			"Wikipédia:Escolha do artigo em destaque/Empezar desde cero/2",
 			"Wikipédia:Escolha do artigo em destaque/RBD"
+		],
+		"GABS": [
+			"Wikipédia:Escolha do artigo em destaque/Azul Linhas Aéreas Brasileiras"
 		],
 		"Garavello": [
 			"Wikipédia:Escolha do artigo em destaque/Amelia Earhart"
@@ -1913,145 +1958,9 @@
 			"Wikipédia:Escolha da lista em destaque/Lista dos laureados com o Prémio de Ciências Económicas em Memória de Alfred Nobel",
 			"Wikipédia:Escolha do artigo em destaque/Português oliventino"
 		],
-		"Gean Victor": [
-			"Wikipédia:Escolha da lista em destaque/Lista de canções de Guitar Hero",
-			"Wikipédia:Escolha da lista em destaque/Lista de prémios e nomeações recebidos por Nirvana",
-			"Wikipédia:Escolha do artigo em destaque/Acidente ferroviário de Mataró de 2012",
-			"Wikipédia:Escolha do artigo em destaque/Castelo de Roslin",
-			"Wikipédia:Escolha do artigo em destaque/Freedom of Speech",
-			"Wikipédia:Escolha do artigo em destaque/Gluten Free Ebola",
-			"Wikipédia:Escolha do artigo em destaque/Lady of Sherwood",
-			"Wikipédia:Escolha do artigo em destaque/O Mundo Sem Nós",
-			"Wikipédia:Escolha do artigo em destaque/Sino da Liberdade (Portland)",
-			"Wikipédia:Escolha do artigo em destaque/Slither.io",
-			"Wikipédia:Escolha do artigo em destaque/The Problem We All Live With",
-			"Wikipédia:Escolha do artigo em destaque/The Psychology of The Simpsons"
-		],
 		"GeoPotinga": [
 			"Wikipédia:Escolha do artigo em destaque/Bacia do Paraná",
 			"Wikipédia:Escolha do artigo em destaque/Bacia do Paraná/1"
-		],
-		"George miranda do nascimento": [
-			"Wikipédia:Escolha da lista em destaque/Discografia de Fun",
-			"Wikipédia:Escolha da lista em destaque/Discografia de Michel Teló",
-			"Wikipédia:Escolha da lista em destaque/Discografia de One Direction/1",
-			"Wikipédia:Escolha da lista em destaque/Lista de singles número um na Adult Contemporary em 2011",
-			"Wikipédia:Escolha do artigo em destaque/Batalha de Acroino",
-			"Wikipédia:Escolha do artigo em destaque/Blue Jeans (canção)",
-			"Wikipédia:Escolha do artigo em destaque/Born to Die (canção)",
-			"Wikipédia:Escolha do artigo em destaque/Dark Paradise",
-			"Wikipédia:Escolha do artigo em destaque/Mi delirio (canção)",
-			"Wikipédia:Escolha do artigo em destaque/National Anthem",
-			"Wikipédia:Escolha do artigo em destaque/Not Myself Tonight",
-			"Wikipédia:Escolha do artigo em destaque/One Time",
-			"Wikipédia:Escolha do artigo em destaque/Ride (canção de Lana Del Rey)",
-			"Wikipédia:Escolha do artigo em destaque/Summertime Sadness",
-			"Wikipédia:Escolha do artigo em destaque/Turn Up the Music (canção de Chris Brown)"
-		],
-		"GhostP.": [
-			"Wikipédia:Escolha da lista em destaque/Discografia de KOAN Sound",
-			"Wikipédia:Escolha da lista em destaque/Discografia de Porter Robinson",
-			"Wikipédia:Escolha da lista em destaque/Discografia de San Holo",
-			"Wikipédia:Escolha da lista em destaque/Lista de discos lançados para o 64DD",
-			"Wikipédia:Escolha da lista em destaque/Lista de prêmios e indicações recebidos por San Holo",
-			"Wikipédia:Escolha da lista em destaque/Trilha sonora de Minecraft",
-			"Wikipédia:Escolha do artigo em destaque/.bv",
-			"Wikipédia:Escolha do artigo em destaque/.no",
-			"Wikipédia:Escolha do artigo em destaque/.sj",
-			"Wikipédia:Escolha do artigo em destaque/1080° Snowboarding",
-			"Wikipédia:Escolha do artigo em destaque/22 Short Films About Springfield",
-			"Wikipédia:Escolha do artigo em destaque/A Tal Canção pra Lua",
-			"Wikipédia:Escolha do artigo em destaque/Among Us",
-			"Wikipédia:Escolha do artigo em destaque/Ataque ao estúdio da Kyoto Animation",
-			"Wikipédia:Escolha do artigo em destaque/Atic Atac",
-			"Wikipédia:Escolha do artigo em destaque/Bad Rats",
-			"Wikipédia:Escolha do artigo em destaque/Bandeira da Austrália Ocidental",
-			"Wikipédia:Escolha do artigo em destaque/Blast Corps",
-			"Wikipédia:Escolha do artigo em destaque/Bomba Patch",
-			"Wikipédia:Escolha do artigo em destaque/BootX",
-			"Wikipédia:Escolha do artigo em destaque/Bowsette",
-			"Wikipédia:Escolha do artigo em destaque/Brighter Days",
-			"Wikipédia:Escolha do artigo em destaque/Campanha presidencial de Silvio Santos em 1989",
-			"Wikipédia:Escolha do artigo em destaque/Carlos Luz",
-			"Wikipédia:Escolha do artigo em destaque/Choque da Uva",
-			"Wikipédia:Escolha do artigo em destaque/Cinderela Baiana",
-			"Wikipédia:Escolha do artigo em destaque/Cine Gibi",
-			"Wikipédia:Escolha do artigo em destaque/Cine Gibi 2",
-			"Wikipédia:Escolha do artigo em destaque/Clocks",
-			"Wikipédia:Escolha do artigo em destaque/Cobra Triangle",
-			"Wikipédia:Escolha do artigo em destaque/Digger T. Rock",
-			"Wikipédia:Escolha do artigo em destaque/Dreamcast",
-			"Wikipédia:Escolha do artigo em destaque/Entertainment Software Publishing",
-			"Wikipédia:Escolha do artigo em destaque/Everything Tastes Better with Bacon",
-			"Wikipédia:Escolha do artigo em destaque/Free Fire no esporte eletrônico",
-			"Wikipédia:Escolha do artigo em destaque/Funcionalidade online do GameCube",
-			"Wikipédia:Escolha do artigo em destaque/Gaules",
-			"Wikipédia:Escolha do artigo em destaque/Grávida de Taubaté",
-			"Wikipédia:Escolha do artigo em destaque/Gunfright",
-			"Wikipédia:Escolha do artigo em destaque/Help Wanted",
-			"Wikipédia:Escolha do artigo em destaque/História meteorológica do furacão Dorian",
-			"Wikipédia:Escolha do artigo em destaque/Hotel Mario",
-			"Wikipédia:Escolha do artigo em destaque/I Still See Your Face",
-			"Wikipédia:Escolha do artigo em destaque/In Decay",
-			"Wikipédia:Escolha do artigo em destaque/Internet - O Filme",
-			"Wikipédia:Escolha do artigo em destaque/Jean Brooks",
-			"Wikipédia:Escolha do artigo em destaque/Jetpac",
-			"Wikipédia:Escolha do artigo em destaque/Juízo (filme)",
-			"Wikipédia:Escolha do artigo em destaque/KOAN Sound",
-			"Wikipédia:Escolha do artigo em destaque/Killer Instinct Gold",
-			"Wikipédia:Escolha do artigo em destaque/Light (canção)",
-			"Wikipédia:Escolha do artigo em destaque/Loveless (álbum)",
-			"Wikipédia:Escolha do artigo em destaque/Lunar Jetman",
-			"Wikipédia:Escolha do artigo em destaque/Meme do namorado distraído",
-			"Wikipédia:Escolha do artigo em destaque/Menino do Acre",
-			"Wikipédia:Escolha do artigo em destaque/Metroid (jogo eletrônico)",
-			"Wikipédia:Escolha do artigo em destaque/Mother (jogo eletrônico)",
-			"Wikipédia:Escolha do artigo em destaque/No Paiz das Amazonas",
-			"Wikipédia:Escolha do artigo em destaque/Norid",
-			"Wikipédia:Escolha do artigo em destaque/Ocean of Sound",
-			"Wikipédia:Escolha do artigo em destaque/Parasite Eve (filme)",
-			"Wikipédia:Escolha do artigo em destaque/Paridade do zero",
-			"Wikipédia:Escolha do artigo em destaque/Polygon",
-			"Wikipédia:Escolha do artigo em destaque/Primeiro concurso da Mega-Sena",
-			"Wikipédia:Escolha do artigo em destaque/Professional Griefers",
-			"Wikipédia:Escolha do artigo em destaque/Pé de Fava",
-			"Wikipédia:Escolha do artigo em destaque/R.C. Pro-Am",
-			"Wikipédia:Escolha do artigo em destaque/R.C. Pro-Am II",
-			"Wikipédia:Escolha do artigo em destaque/Rare Replay",
-			"Wikipédia:Escolha do artigo em destaque/Right Here, Right Now (canção de San Holo)",
-			"Wikipédia:Escolha do artigo em destaque/San Holo",
-			"Wikipédia:Escolha do artigo em destaque/San Holo/1",
-			"Wikipédia:Escolha do artigo em destaque/Sanduíche-iche",
-			"Wikipédia:Escolha do artigo em destaque/Satellaview",
-			"Wikipédia:Escolha do artigo em destaque/Snake Rattle 'n' Roll",
-			"Wikipédia:Escolha do artigo em destaque/Snuffy's Parents Get a Divorce",
-			"Wikipédia:Escolha do artigo em destaque/Solar Jetman",
-			"Wikipédia:Escolha do artigo em destaque/Sonic X-treme",
-			"Wikipédia:Escolha do artigo em destaque/Sonic the Hedgehog 2",
-			"Wikipédia:Escolha do artigo em destaque/Subnautica",
-			"Wikipédia:Escolha do artigo em destaque/Super Mario 64",
-			"Wikipédia:Escolha do artigo em destaque/Super Mario All-Stars",
-			"Wikipédia:Escolha do artigo em destaque/Super Mario Bros.",
-			"Wikipédia:Escolha do artigo em destaque/Super Mario Bros. 3",
-			"Wikipédia:Escolha do artigo em destaque/Super Mario Galaxy",
-			"Wikipédia:Escolha do artigo em destaque/Super Mario Land",
-			"Wikipédia:Escolha do artigo em destaque/Super Smash Bros. (jogo eletrônico)",
-			"Wikipédia:Escolha do artigo em destaque/Super Smash Bros. Melee",
-			"Wikipédia:Escolha do artigo em destaque/Surrounded",
-			"Wikipédia:Escolha do artigo em destaque/Syntactic Structures",
-			"Wikipédia:Escolha do artigo em destaque/TAC - Teoria da Absorção do Conhecimento",
-			"Wikipédia:Escolha do artigo em destaque/Tekpix",
-			"Wikipédia:Escolha do artigo em destaque/Top Gear (jogo eletrônico)",
-			"Wikipédia:Escolha do artigo em destaque/USS Ranger (CV-4)",
-			"Wikipédia:Escolha do artigo em destaque/Uma Aventura no Tempo",
-			"Wikipédia:Escolha do artigo em destaque/Uma Aventura no Tempo/1",
-			"Wikipédia:Escolha do artigo em destaque/Urinotórax",
-			"Wikipédia:Escolha do artigo em destaque/VVVVVV",
-			"Wikipédia:Escolha do artigo em destaque/Wario Land: Shake It – Amazing Footage!",
-			"Wikipédia:Escolha do artigo em destaque/WarioWare: Touched!",
-			"Wikipédia:Escolha do artigo em destaque/Wave 1",
-			"Wikipédia:Escolha do artigo em destaque/Wii Sports",
-			"Wikipédia:Escolha do artigo em destaque/Yoshi's Safari"
 		],
 		"GoEThe": [
 			"Wikipédia:Escolha do artigo em destaque/Dragão-de-komodo",
@@ -2064,9 +1973,6 @@
 			"Wikipédia:Escolha do artigo em destaque/Triturus",
 			"Wikipédia:Escolha do artigo em destaque/Ácido desoxirribonucleico"
 		],
-		"Gremista.32": [
-			"Wikipédia:Escolha do artigo em destaque/Istiodactylus"
-		],
 		"GualdimG": [
 			"Wikipédia:Escolha do artigo em destaque/Crónica de el-rei D. Pedro I",
 			"Wikipédia:Escolha do artigo em destaque/Políptico da Capela do Salvador",
@@ -2075,21 +1981,6 @@
 			"Wikipédia:Escolha do artigo em destaque/Políptico do Mosteiro de Santa Cruz (Cristóvão de Figueiredo)",
 			"Wikipédia:Escolha do artigo em destaque/Retábulo de Santa Auta",
 			"Wikipédia:Escolha do artigo em destaque/Ética demonstrada à maneira dos geômetras"
-		],
-		"Guilherme Moura": [
-			"Wikipédia:Escolha da lista em destaque/Lista de prêmios e indicações recebidos por Hasta que el dinero nos separe",
-			"Wikipédia:Escolha do artigo em destaque/Antes do Baile Verde",
-			"Wikipédia:Escolha do artigo em destaque/Antônio Alves, Taxista",
-			"Wikipédia:Escolha do artigo em destaque/As Primaveras",
-			"Wikipédia:Escolha do artigo em destaque/Charles Domery",
-			"Wikipédia:Escolha do artigo em destaque/Eraserhead",
-			"Wikipédia:Escolha do artigo em destaque/Igreja Matriz de Trindade",
-			"Wikipédia:Escolha do artigo em destaque/Logaritmo",
-			"Wikipédia:Escolha do artigo em destaque/Metamorphoses",
-			"Wikipédia:Escolha do artigo em destaque/My Gym Partner's a Monkey",
-			"Wikipédia:Escolha do artigo em destaque/Razão de Viver (1996)",
-			"Wikipédia:Escolha do artigo em destaque/Rescued by Rover",
-			"Wikipédia:Escolha do artigo em destaque/Un gancho al corazón"
 		],
 		"GuilhermeYoung": [
 			"Wikipédia:Escolha da lista em destaque/Discografia de Miley Cyrus/1",
@@ -2178,19 +2069,27 @@
 		"Herenvaryar": [
 			"Wikipédia:Escolha do artigo em destaque/J. K. Rowling/1"
 		],
-		"Hermógenes Teixeira Pinto Filho": [
-			"Wikipédia:Escolha do artigo em destaque/Roald Amundsen",
-			"Wikipédia:Escolha do artigo em destaque/U-432"
-		],
 		"Heylenny": [
 			"Wikipédia:Escolha do artigo em destaque/Absurd",
 			"Wikipédia:Escolha do artigo em destaque/IMac G4",
+			"Wikipédia:Escolha do artigo em destaque/IMac Pro",
 			"Wikipédia:Escolha do artigo em destaque/Usina do Gasômetro",
 			"Wikipédia:Escolha do artigo em destaque/Vestido verde Versace de Jennifer Lopez"
 		],
 		"Hímeros": [
+			"Wikipédia:Escolha da lista em destaque/Discografia de Austin Mahone",
+			"Wikipédia:Escolha da lista em destaque/Discografia de Of Monsters and Men",
+			"Wikipédia:Escolha do artigo em destaque/Daniel Radcliffe",
+			"Wikipédia:Escolha do artigo em destaque/Harry Potter and the Chamber of Secrets",
 			"Wikipédia:Escolha do artigo em destaque/Harry Potter and the Deathly Hallows",
-			"Wikipédia:Escolha do artigo em destaque/Harry Potter and the Half-Blood Prince"
+			"Wikipédia:Escolha do artigo em destaque/Harry Potter and the Half-Blood Prince",
+			"Wikipédia:Escolha do artigo em destaque/Harry Potter and the Order of the Phoenix",
+			"Wikipédia:Escolha do artigo em destaque/Harry Potter e a Pedra Filosofal/1",
+			"Wikipédia:Escolha do artigo em destaque/Harry Potter e a Pedra Filosofal/2",
+			"Wikipédia:Escolha do artigo em destaque/Harry Potter e o Cálice de Fogo",
+			"Wikipédia:Escolha do artigo em destaque/Harry Potter e o Prisioneiro de Azkaban",
+			"Wikipédia:Escolha do artigo em destaque/J. K. Rowling",
+			"Wikipédia:Escolha do artigo em destaque/The Ballad of Kenneth Parcell"
 		],
 		"Horcoff": [
 			"Wikipédia:Escolha do artigo em destaque/José Abreu"
@@ -2201,13 +2100,9 @@
 		"HotWikiBR": [
 			"Wikipédia:Escolha do artigo em destaque/Age of Empires"
 		],
-		"Hume42": [
-			"Wikipédia:Escolha do artigo em destaque/Hunter × Hunter",
-			"Wikipédia:Escolha do artigo em destaque/Jeanne Calment",
-			"Wikipédia:Escolha do artigo em destaque/Jogo Real de Ur",
-			"Wikipédia:Escolha do artigo em destaque/Marco Polo",
-			"Wikipédia:Escolha do artigo em destaque/Pálido Ponto Azul",
-			"Wikipédia:Escolha do artigo em destaque/Rei Artur"
+		"HTPF": [
+			"Wikipédia:Escolha do artigo em destaque/Roald Amundsen",
+			"Wikipédia:Escolha do artigo em destaque/U-432"
 		],
 		"HunteWinchester123": [
 			"Wikipédia:Escolha do artigo em destaque/Maryse Ouellet"
@@ -2449,14 +2344,12 @@
 			"Wikipédia:Escolha do artigo em destaque/Space Science Fiction Magazine",
 			"Wikipédia:Escolha do artigo em destaque/Tarzanide"
 		],
+		"Hyperxzy": [
+			"Wikipédia:Escolha do artigo em destaque/Henriette Avram",
+			"Wikipédia:Escolha do artigo em destaque/Lisa Su"
+		],
 		"Igor G.Monteiro": [
 			"Wikipédia:Escolha do artigo em destaque/The Return of Avery Jessup"
-		],
-		"IMarky": [
-			"Wikipédia:Escolha do artigo em destaque/Elegias de Duino",
-			"Wikipédia:Escolha do artigo em destaque/Esmagamento por elefante",
-			"Wikipédia:Escolha do artigo em destaque/O Corvo",
-			"Wikipédia:Escolha do artigo em destaque/Robert Hunter (compositor)"
 		],
 		"Indech": [
 			"Wikipédia:Escolha da lista em destaque/Uniformes do São Paulo Futebol Clube",
@@ -2466,6 +2359,39 @@
 			"Wikipédia:Escolha do artigo em destaque/História do Brasil",
 			"Wikipédia:Escolha do artigo em destaque/Oroonoko",
 			"Wikipédia:Escolha do artigo em destaque/Turismo no Brasil"
+		],
+		"Isabelle Belato": [
+			"Wikipédia:Escolha do artigo em destaque/Shaun of the Dead"
+		],
+		"Ishiai": [
+			"Wikipédia:Escolha da lista em destaque/Discografia de Geri Halliwell",
+			"Wikipédia:Escolha da lista em destaque/Discografia de Turmion Kätilöt",
+			"Wikipédia:Escolha da lista em destaque/Discografia de Whiteberry",
+			"Wikipédia:Escolha da lista em destaque/Lista de condados de Delaware",
+			"Wikipédia:Escolha da lista em destaque/Lista de condados de Delaware/2",
+			"Wikipédia:Escolha da lista em destaque/Lista de episódios de The Walking Dead/1",
+			"Wikipédia:Escolha da lista em destaque/Lista de prémios e nomeações recebidos por Glee",
+			"Wikipédia:Escolha da lista em destaque/Lista de prémios e nomeações recebidos por The Elephant Man",
+			"Wikipédia:Escolha da lista em destaque/Lista de singles número um na Billboard Hot 100 em 1977",
+			"Wikipédia:Escolha da lista em destaque/Lista de singles número um na Hot R&B/Hip-Hop Songs em 2011",
+			"Wikipédia:Escolha da lista em destaque/Lista de singles póstumos número um na UK Singles Chart",
+			"Wikipédia:Escolha da lista em destaque/Lista de álbuns número um em 2009 (Japão)",
+			"Wikipédia:Escolha da lista em destaque/Lista do Património Mundial em Cuba",
+			"Wikipédia:Escolha da lista em destaque/Lista dos arranha-céus de Cleveland",
+			"Wikipédia:Escolha da lista em destaque/Álbuns número um na Billboard 200 em 2000",
+			"Wikipédia:Escolha do artigo em destaque/Bandeira do Japão",
+			"Wikipédia:Escolha do artigo em destaque/Basílica de São Sebastião (Manila)",
+			"Wikipédia:Escolha do artigo em destaque/Brasão de Piraí do Sul",
+			"Wikipédia:Escolha do artigo em destaque/Controvérsia dos ritos na China",
+			"Wikipédia:Escolha do artigo em destaque/Halo.Bungie.Org",
+			"Wikipédia:Escolha do artigo em destaque/Igreja Matriz de Piraí do Sul",
+			"Wikipédia:Escolha do artigo em destaque/Instituições, associações e comunidades religiosas católicas em Macau",
+			"Wikipédia:Escolha do artigo em destaque/Masashi Hamauzu",
+			"Wikipédia:Escolha do artigo em destaque/Mitsuyo Maeda",
+			"Wikipédia:Escolha do artigo em destaque/Nossa Senhora das Brotas (Piraí do Sul)",
+			"Wikipédia:Escolha do artigo em destaque/Rebelião de Shimabara",
+			"Wikipédia:Escolha do artigo em destaque/The Man of Steel (revista em quadrinhos)",
+			"Wikipédia:Escolha do artigo em destaque/Tikashi Fukushima"
 		],
 		"Iuri i10": [
 			"Wikipédia:Escolha da lista em destaque/Discografia de Ellie Goulding",
@@ -2527,6 +2453,9 @@
 			"Wikipédia:Escolha da lista em destaque/Discografia de Foster the People",
 			"Wikipédia:Escolha da lista em destaque/Discografia de Lana Del Rey",
 			"Wikipédia:Escolha do artigo em destaque/Tibau"
+		],
+		"Jardel~ptwiki": [
+			"Wikipédia:Escolha da lista em destaque/Música de Morde & Assopra"
 		],
 		"Jbribeiro1": [
 			"Wikipédia:Escolha da lista em destaque/Lista de patriarcas de Alexandria",
@@ -2659,31 +2588,9 @@
 		"Joaquim™ Filho": [
 			"Wikipédia:Escolha do artigo em destaque/IK Pegasi"
 		],
-		"Jolielegal": [
-			"Wikipédia:Escolha do artigo em destaque/47 Ursae Majoris",
-			"Wikipédia:Escolha do artigo em destaque/90377 Sedna",
-			"Wikipédia:Escolha do artigo em destaque/Andrômeda (constelação)",
-			"Wikipédia:Escolha do artigo em destaque/Atmosfera de Urano",
-			"Wikipédia:Escolha do artigo em destaque/Calisto (satélite)",
-			"Wikipédia:Escolha do artigo em destaque/Circinus",
-			"Wikipédia:Escolha do artigo em destaque/Cometa Shoemaker-Levy 9",
-			"Wikipédia:Escolha do artigo em destaque/Exploração de Júpiter",
-			"Wikipédia:Escolha do artigo em destaque/Galáxia",
-			"Wikipédia:Escolha do artigo em destaque/Kepler-444",
-			"Wikipédia:Escolha do artigo em destaque/Oberon (satélite)",
-			"Wikipédia:Escolha do artigo em destaque/Pictor",
-			"Wikipédia:Escolha do artigo em destaque/Plutão",
-			"Wikipédia:Escolha do artigo em destaque/Titânia (satélite)",
-			"Wikipédia:Escolha do artigo em destaque/Umbriel",
-			"Wikipédia:Escolha do artigo em destaque/Urano (planeta)"
-		],
 		"JonJon86": [
 			"Wikipédia:Escolha do artigo em destaque/Avenida do Doutor Lourenço Peixinho",
 			"Wikipédia:Escolha do artigo em destaque/Tropas Paraquedistas de Portugal"
-		],
-		"Jordeň": [
-			"Wikipédia:Escolha do artigo em destaque/Can't Say No",
-			"Wikipédia:Escolha do artigo em destaque/The Love Club (canção)"
 		],
 		"Jota Morais": [
 			"Wikipédia:Escolha do artigo em destaque/Nicolau Maquiavel"
@@ -2718,19 +2625,11 @@
 			"Wikipédia:Escolha do artigo em destaque/A Free Ride",
 			"Wikipédia:Escolha do artigo em destaque/Anna Bågenholm"
 		],
-		"Kaiser Guilherme II": [
-			"Wikipédia:Escolha do artigo em destaque/Papa",
-			"Wikipédia:Escolha do artigo em destaque/Papado (Cristianismo primitivo)",
-			"Wikipédia:Escolha do artigo em destaque/Títulos do Bispo de Roma"
-		],
 		"KakuLogia+": [
 			"Wikipédia:Escolha do artigo em destaque/Yuta Okkotsu"
 		],
 		"Keepswk": [
 			"Wikipédia:Escolha do artigo em destaque/Universidade Federal do Rio de Janeiro"
-		],
-		"Keijuu": [
-			"Wikipédia:Escolha do artigo em destaque/Kirby 64: The Crystal Shards"
 		],
 		"Kenchikka": [
 			"Wikipédia:Escolha do artigo em destaque/Corrente de jato",
@@ -2739,6 +2638,7 @@
 			"Wikipédia:Escolha do artigo em destaque/Kabuki",
 			"Wikipédia:Escolha do artigo em destaque/Mausoléu de Qianling",
 			"Wikipédia:Escolha do artigo em destaque/Muay thai",
+			"Wikipédia:Escolha do artigo em destaque/Muay thai/2",
 			"Wikipédia:Escolha do artigo em destaque/Seppuku/1",
 			"Wikipédia:Escolha do artigo em destaque/Templo Beiyue",
 			"Wikipédia:Escolha do artigo em destaque/Templo Foguang",
@@ -2747,17 +2647,29 @@
 			"Wikipédia:Escolha do artigo em destaque/Termas romanas de Bath",
 			"Wikipédia:Escolha do artigo em destaque/Torre de Tóquio"
 		],
+		"Kieru'n": [
+			"Wikipédia:Escolha do artigo em destaque/Kirby 64: The Crystal Shards"
+		],
 		"Laczkowski": [
+			"Wikipédia:Escolha da lista em destaque/Lista de prêmios e indicações recebidos por Hasta que el dinero nos separe",
 			"Wikipédia:Escolha da lista em destaque/Lista de prêmios e indicações recebidos por La La Land",
 			"Wikipédia:Escolha da lista em destaque/Oscar 1999",
 			"Wikipédia:Escolha da lista em destaque/Oscar 2004",
 			"Wikipédia:Escolha da lista em destaque/Oscar 2015",
 			"Wikipédia:Escolha da lista em destaque/Oscar 2016",
-			"Wikipédia:Escolha da lista em destaque/Oscar de melhor atriz"
-		],
-		"Laurosouza11": [
-			"Wikipédia:Escolha da lista em destaque/Discografia de Ed Sheeran",
-			"Wikipédia:Escolha da lista em destaque/Lista de canções de Linkin Park"
+			"Wikipédia:Escolha da lista em destaque/Oscar de melhor atriz",
+			"Wikipédia:Escolha do artigo em destaque/Antes do Baile Verde",
+			"Wikipédia:Escolha do artigo em destaque/Antônio Alves, Taxista",
+			"Wikipédia:Escolha do artigo em destaque/As Primaveras",
+			"Wikipédia:Escolha do artigo em destaque/Charles Domery",
+			"Wikipédia:Escolha do artigo em destaque/Eraserhead",
+			"Wikipédia:Escolha do artigo em destaque/Igreja Matriz de Trindade",
+			"Wikipédia:Escolha do artigo em destaque/Logaritmo",
+			"Wikipédia:Escolha do artigo em destaque/Metamorphoses",
+			"Wikipédia:Escolha do artigo em destaque/My Gym Partner's a Monkey",
+			"Wikipédia:Escolha do artigo em destaque/Razão de Viver (1996)",
+			"Wikipédia:Escolha do artigo em destaque/Rescued by Rover",
+			"Wikipédia:Escolha do artigo em destaque/Un gancho al corazón"
 		],
 		"Leefeni de Karik": [
 			"Wikipédia:Escolha do artigo em destaque/Asmara Moerni",
@@ -2816,26 +2728,35 @@
 			"Wikipédia:Escolha do artigo em destaque/Pinguim-imperador"
 		],
 		"Liquet": [
+			"Wikipédia:Escolha da lista em destaque/Lista de episódios de Gravity Falls",
+			"Wikipédia:Escolha do artigo em destaque/Bertie the Brain",
+			"Wikipédia:Escolha do artigo em destaque/Bosa de Iorque",
 			"Wikipédia:Escolha do artigo em destaque/Breguíno",
 			"Wikipédia:Escolha do artigo em destaque/Butler café",
 			"Wikipédia:Escolha do artigo em destaque/Cookie (jogo eletrônico)",
 			"Wikipédia:Escolha do artigo em destaque/Detective Conan",
+			"Wikipédia:Escolha do artigo em destaque/Hamurabi (jogo eletrônico)",
+			"Wikipédia:Escolha do artigo em destaque/He Is",
+			"Wikipédia:Escolha do artigo em destaque/Incidente de OVNI em Washington de 1952",
 			"Wikipédia:Escolha do artigo em destaque/Junji Ito's Cat Diary: Yon & Mu",
 			"Wikipédia:Escolha do artigo em destaque/Kaine (mangá)",
 			"Wikipédia:Escolha do artigo em destaque/Mangá de esporte",
+			"Wikipédia:Escolha do artigo em destaque/Mario Bros.",
+			"Wikipédia:Escolha do artigo em destaque/Nimrod (computador)",
 			"Wikipédia:Escolha do artigo em destaque/Otaku",
 			"Wikipédia:Escolha do artigo em destaque/School Days",
 			"Wikipédia:Escolha do artigo em destaque/Shinichi Kudo",
 			"Wikipédia:Escolha do artigo em destaque/Slalom (jogo eletrônico)",
-			"Wikipédia:Escolha do artigo em destaque/Steins;Gate (série de televisão)"
-		],
-		"Lordelliott": [
-			"Wikipédia:Escolha do artigo em destaque/Cher"
+			"Wikipédia:Escolha do artigo em destaque/St. Patrick's Day",
+			"Wikipédia:Escolha do artigo em destaque/Steins;Gate (série de televisão)",
+			"Wikipédia:Escolha do artigo em destaque/Thirty Flights of Loving"
 		],
 		"LP Sérgio LP": [
 			"Wikipédia:Escolha do artigo em destaque/Couraçado Classe Yamato"
 		],
 		"Lsn11": [
+			"Wikipédia:Escolha da lista em destaque/Discografia de Ed Sheeran",
+			"Wikipédia:Escolha da lista em destaque/Lista de canções de Linkin Park",
 			"Wikipédia:Escolha da lista em destaque/Lista de prêmios e indicações recebidos por Grand Theft Auto: San Andreas",
 			"Wikipédia:Escolha do artigo em destaque/Avengers: Endgame",
 			"Wikipédia:Escolha do artigo em destaque/Avengers: Infinity War",
@@ -2875,22 +2796,6 @@
 			"Wikipédia:Escolha da lista em destaque/Lista de prêmios e indicações recebidos por Destiny's Child",
 			"Wikipédia:Escolha do artigo em destaque/Beyoncé"
 		],
-		"Lucas RdS": [
-			"Wikipédia:Escolha da lista em destaque/Discografia de Justin Timberlake",
-			"Wikipédia:Escolha da lista em destaque/Discografia de Pixie Lott",
-			"Wikipédia:Escolha da lista em destaque/Lista de canções número um na Brasil Hot 100 Airplay em 2009",
-			"Wikipédia:Escolha da lista em destaque/Lista de canções número um na Brasil Hot 100 Airplay em 2011",
-			"Wikipédia:Escolha da lista em destaque/Lista de canções número um na Brasil Hot 100 Airplay em 2012",
-			"Wikipédia:Escolha da lista em destaque/Lista de canções número um na Brasil Hot Pop Songs em 2011",
-			"Wikipédia:Escolha da lista em destaque/Lista de canções número um na Brasil Hot Popular Songs em 2011",
-			"Wikipédia:Escolha do artigo em destaque/Crazy Cats Tour",
-			"Wikipédia:Escolha do artigo em destaque/Cry Me Out",
-			"Wikipédia:Escolha do artigo em destaque/Love Is Dead",
-			"Wikipédia:Escolha do artigo em destaque/Tea Party (canção)",
-			"Wikipédia:Escolha do artigo em destaque/Turn It Up (álbum)",
-			"Wikipédia:Escolha do artigo em destaque/Turnês musicais de Pixie Lott",
-			"Wikipédia:Escolha do artigo em destaque/Walking on Air (canção de Kerli)"
-		],
 		"Lucas Secret": [
 			"Wikipédia:Escolha da lista em destaque/Lista de turnês e concertos de Beyoncé Knowles"
 		],
@@ -2907,83 +2812,33 @@
 			"Wikipédia:Escolha do artigo em destaque/Tegan Nox"
 		],
 		"Luiz F. Fritz": [
+			"Wikipédia:Escolha da lista em destaque/Lista de municípios do Amazonas",
+			"Wikipédia:Escolha da lista em destaque/Lista de municípios do Amazonas por PIB",
 			"Wikipédia:Escolha da lista em destaque/Lista de pessoas executadas por acusação de bruxaria",
 			"Wikipédia:Escolha da lista em destaque/Lista de pessoas executadas por acusação de bruxaria/1",
+			"Wikipédia:Escolha da lista em destaque/Lista de templos de A Igreja de Jesus Cristo dos Santos dos Últimos Dias",
+			"Wikipédia:Escolha do artigo em destaque/A Igreja de Jesus Cristo dos Santos dos Últimos Dias",
+			"Wikipédia:Escolha do artigo em destaque/A Igreja de Jesus Cristo dos Santos dos Últimos Dias em Tonga",
+			"Wikipédia:Escolha do artigo em destaque/Amazonas",
 			"Wikipédia:Escolha do artigo em destaque/Camboja",
 			"Wikipédia:Escolha do artigo em destaque/Chile",
+			"Wikipédia:Escolha do artigo em destaque/Emma Smith",
 			"Wikipédia:Escolha do artigo em destaque/Geórgia",
+			"Wikipédia:Escolha do artigo em destaque/Itumbiara",
+			"Wikipédia:Escolha do artigo em destaque/Manacapuru",
+			"Wikipédia:Escolha do artigo em destaque/Manaus/2",
+			"Wikipédia:Escolha do artigo em destaque/Marina Silva",
+			"Wikipédia:Escolha do artigo em destaque/Roraima",
 			"Wikipédia:Escolha do artigo em destaque/Tailândia"
 		],
 		"Luizengmec": [
 			"Wikipédia:Escolha da lista em destaque/Participações de clubes brasileiros de futebol em competições internacionais",
 			"Wikipédia:Escolha da lista em destaque/Participações de clubes de futebol do Espírito Santo em competições nacionais"
 		],
-		"LuizM": [
-			"Wikipédia:Escolha da lista em destaque/Elenco de iCarly",
-			"Wikipédia:Escolha da lista em destaque/Lista de canções número um na Brasil Hot 100 Airplay em 2010",
-			"Wikipédia:Escolha da lista em destaque/Lista de canções número um na Brasil Hot 100 Airplay em 2013",
-			"Wikipédia:Escolha da lista em destaque/Lista de canções número um na Brasil Hot Pop Songs em 2009",
-			"Wikipédia:Escolha da lista em destaque/Lista de telenovelas brasileiras com mais capítulos",
-			"Wikipédia:Escolha da lista em destaque/Álbuns número um na Billboard 200 em 1967",
-			"Wikipédia:Escolha do artigo em destaque/22 (canção de Taylor Swift)",
-			"Wikipédia:Escolha do artigo em destaque/Ain't No Other Man",
-			"Wikipédia:Escolha do artigo em destaque/Americano (canção)",
-			"Wikipédia:Escolha do artigo em destaque/Bangerz",
-			"Wikipédia:Escolha do artigo em destaque/Barack Obama",
-			"Wikipédia:Escolha do artigo em destaque/Born This Way (canção)",
-			"Wikipédia:Escolha do artigo em destaque/Butterfly Fly Away",
-			"Wikipédia:Escolha do artigo em destaque/Cama de Gato (telenovela)",
-			"Wikipédia:Escolha do artigo em destaque/Canavial de Paixões",
-			"Wikipédia:Escolha do artigo em destaque/Candyman (canção)",
-			"Wikipédia:Escolha do artigo em destaque/Chiquititas (2013)",
-			"Wikipédia:Escolha do artigo em destaque/Christina Aguilera (álbum)",
-			"Wikipédia:Escolha do artigo em destaque/Clube Atlético Mineiro em competições internacionais de futebol",
-			"Wikipédia:Escolha do artigo em destaque/Cobertor (canção)",
-			"Wikipédia:Escolha do artigo em destaque/Come & Get It",
-			"Wikipédia:Escolha do artigo em destaque/Controvérsias envolvendo a TV Globo",
-			"Wikipédia:Escolha do artigo em destaque/DNA (canção de Little Mix)",
-			"Wikipédia:Escolha do artigo em destaque/Daydream (álbum de Mariah Carey)",
-			"Wikipédia:Escolha do artigo em destaque/Don't Wanna Go Home",
-			"Wikipédia:Escolha do artigo em destaque/Falling Down (canção de Selena Gomez & the Scene)",
-			"Wikipédia:Escolha do artigo em destaque/Fearless (álbum de Taylor Swift)",
-			"Wikipédia:Escolha do artigo em destaque/Fireworks (30 Rock)",
-			"Wikipédia:Escolha do artigo em destaque/Floribella (telenovela brasileira)",
-			"Wikipédia:Escolha do artigo em destaque/Forget Forever",
-			"Wikipédia:Escolha do artigo em destaque/Forgive Me",
-			"Wikipédia:Escolha do artigo em destaque/Grown Woman",
-			"Wikipédia:Escolha do artigo em destaque/Here I Am (álbum de Kelly Rowland)",
-			"Wikipédia:Escolha do artigo em destaque/Here We Go Again (álbum)",
-			"Wikipédia:Escolha do artigo em destaque/Hey, Baby, What's Wrong",
-			"Wikipédia:Escolha do artigo em destaque/Hoy tengo ganas de ti",
-			"Wikipédia:Escolha do artigo em destaque/ISoundtrack II",
-			"Wikipédia:Escolha do artigo em destaque/Igreja de São Francisco de Assis (Ouro Preto)",
-			"Wikipédia:Escolha do artigo em destaque/José Ivo Sartori",
-			"Wikipédia:Escolha do artigo em destaque/Julie e os Fantasmas",
-			"Wikipédia:Escolha do artigo em destaque/Lay You Down",
-			"Wikipédia:Escolha do artigo em destaque/MDNA",
-			"Wikipédia:Escolha do artigo em destaque/Miranda Cosgrove",
-			"Wikipédia:Escolha do artigo em destaque/Organização das Nações Unidas",
-			"Wikipédia:Escolha do artigo em destaque/Our Song",
-			"Wikipédia:Escolha do artigo em destaque/Rede Globo",
-			"Wikipédia:Escolha do artigo em destaque/Rehab (canção de Amy Winehouse)/1",
-			"Wikipédia:Escolha do artigo em destaque/Remember December",
-			"Wikipédia:Escolha do artigo em destaque/Rock Me (canção de One Direction)",
-			"Wikipédia:Escolha do artigo em destaque/Rose (Doctor Who)",
-			"Wikipédia:Escolha do artigo em destaque/Russell T Davies",
-			"Wikipédia:Escolha do artigo em destaque/Send It On",
-			"Wikipédia:Escolha do artigo em destaque/Sweeter than Fiction",
-			"Wikipédia:Escolha do artigo em destaque/Talking to the Moon",
-			"Wikipédia:Escolha do artigo em destaque/Tempos Modernos (telenovela)",
-			"Wikipédia:Escolha do artigo em destaque/The Edge of Glory",
-			"Wikipédia:Escolha do artigo em destaque/The Story of Us",
-			"Wikipédia:Escolha do artigo em destaque/Up All Night (álbum)",
-			"Wikipédia:Escolha do artigo em destaque/Whiplash (canção de Selena Gomez & the Scene)",
-			"Wikipédia:Escolha do artigo em destaque/Wrecking Ball (canção de Miley Cyrus)"
-		],
 		"Luizpuodzius": [
 			"Wikipédia:Escolha do artigo em destaque/We Can Do It!"
 		],
-		"M123d": [
+		"M123d desligado": [
 			"Wikipédia:Escolha da lista em destaque/Lista de condados de Connecticut",
 			"Wikipédia:Escolha da lista em destaque/Lista de condados do Arizona"
 		],
@@ -3120,6 +2975,7 @@
 			"Wikipédia:Escolha da lista em destaque/Lista de encouraçados do Brasil",
 			"Wikipédia:Escolha da lista em destaque/Lista de navios da Marinha do Brasil com o nome Amazonas",
 			"Wikipédia:Escolha do artigo em destaque/Abordagem aos encouraçados Barroso e Rio Grande",
+			"Wikipédia:Escolha do artigo em destaque/Alagoas (monitor)",
 			"Wikipédia:Escolha do artigo em destaque/Almirante Barroso (cruzador)",
 			"Wikipédia:Escolha do artigo em destaque/Almirante Tamandaré (cruzador)",
 			"Wikipédia:Escolha do artigo em destaque/Amazonas (1851)",
@@ -3127,6 +2983,8 @@
 			"Wikipédia:Escolha do artigo em destaque/Aprisionamento do vapor Marquês de Olinda",
 			"Wikipédia:Escolha do artigo em destaque/Bahia (monitor)",
 			"Wikipédia:Escolha do artigo em destaque/Batalha de Cerro Corá",
+			"Wikipédia:Escolha do artigo em destaque/Batalha de Curupaiti",
+			"Wikipédia:Escolha do artigo em destaque/Batalha de Tuiuti",
 			"Wikipédia:Escolha do artigo em destaque/Brasil (corveta)",
 			"Wikipédia:Escolha do artigo em destaque/C Barroso (C-1)",
 			"Wikipédia:Escolha do artigo em destaque/CT Amazonas (CT-1)",
@@ -3139,6 +2997,7 @@
 			"Wikipédia:Escolha do artigo em destaque/Colombo (encouraçado)",
 			"Wikipédia:Escolha do artigo em destaque/Deodoro (encouraçado)",
 			"Wikipédia:Escolha do artigo em destaque/Dom Afonso (fragata)",
+			"Wikipédia:Escolha do artigo em destaque/Expedições no Rio Manduvirá",
 			"Wikipédia:Escolha do artigo em destaque/HMS Agincourt (1913)",
 			"Wikipédia:Escolha do artigo em destaque/HMS Neptune (1874)",
 			"Wikipédia:Escolha do artigo em destaque/Iniciadora (canhoneira)",
@@ -3153,6 +3012,12 @@
 			"Wikipédia:Escolha do artigo em destaque/Solimões (monitor)",
 			"Wikipédia:Escolha do artigo em destaque/São Paulo (couraçado)",
 			"Wikipédia:Escolha do artigo em destaque/Vasco da Gama (couraçado)"
+		],
+		"Mandorake": [
+			"Wikipédia:Escolha do artigo em destaque/Elegias de Duino",
+			"Wikipédia:Escolha do artigo em destaque/Esmagamento por elefante",
+			"Wikipédia:Escolha do artigo em destaque/O Corvo",
+			"Wikipédia:Escolha do artigo em destaque/Robert Hunter (compositor)"
 		],
 		"Maneco2007": [
 			"Wikipédia:Escolha do artigo em destaque/Super Smash Bros. Brawl"
@@ -3178,7 +3043,10 @@
 			"Wikipédia:Escolha do artigo em destaque/Magic Johnson",
 			"Wikipédia:Escolha do artigo em destaque/Washington Stecanela Cerqueira"
 		],
-		"Marcos Elias de Oliveira Júnior": [
+		"Marote001": [
+			"Wikipédia:Escolha do artigo em destaque/Jogos Olímpicos de Verão de 2008"
+		],
+		"Marquinhos~ptwiki": [
 			"Wikipédia:Escolha da lista em destaque/Lista de municípios do Brasil acima de cem mil habitantes",
 			"Wikipédia:Escolha da lista em destaque/Lista de municípios do Rio Grande do Norte",
 			"Wikipédia:Escolha da lista em destaque/Lista de vereadores de Pau dos Ferros da gestão 2009-2012",
@@ -3225,9 +3093,6 @@
 			"Wikipédia:Escolha do artigo em destaque/Vénus (planeta)",
 			"Wikipédia:Escolha do artigo em destaque/Águas de São Pedro"
 		],
-		"Marote001": [
-			"Wikipédia:Escolha do artigo em destaque/Jogos Olímpicos de Verão de 2008"
-		],
 		"Mateus Hidalgo": [
 			"Wikipédia:Escolha do artigo em destaque/Frente Ocidental (Primeira Guerra Mundial)",
 			"Wikipédia:Escolha do artigo em destaque/Igreja de Nossa Senhora do Rosário e São Benedito (Cuiabá)"
@@ -3272,21 +3137,6 @@
 		"MelM": [
 			"Wikipédia:Escolha do artigo em destaque/Love. Angel. Music. Baby."
 		],
-		"Micael D.": [
-			"Wikipédia:Escolha da lista em destaque/Lista de episódios de Gravity Falls",
-			"Wikipédia:Escolha do artigo em destaque/Bertie the Brain",
-			"Wikipédia:Escolha do artigo em destaque/Bosa de Iorque",
-			"Wikipédia:Escolha do artigo em destaque/Hamurabi (jogo eletrônico)",
-			"Wikipédia:Escolha do artigo em destaque/He Is",
-			"Wikipédia:Escolha do artigo em destaque/Incidente de OVNI em Washington de 1952",
-			"Wikipédia:Escolha do artigo em destaque/Mario Bros.",
-			"Wikipédia:Escolha do artigo em destaque/Nimrod (computador)",
-			"Wikipédia:Escolha do artigo em destaque/St. Patrick's Day",
-			"Wikipédia:Escolha do artigo em destaque/Thirty Flights of Loving"
-		],
-		"Microdri": [
-			"Wikipédia:Escolha do artigo em destaque/Antoine Griezmann"
-		],
 		"MiguelMadeira": [
 			"Wikipédia:Escolha do artigo em destaque/Bordiguismo",
 			"Wikipédia:Escolha do artigo em destaque/Egípcios dos Balcãs",
@@ -3318,15 +3168,6 @@
 		"Mizunoryu": [
 			"Wikipédia:Escolha do artigo em destaque/Panda-vermelho"
 		],
-		"MKBRA": [
-			"Wikipédia:Escolha do artigo em destaque/Alagoas (monitor)",
-			"Wikipédia:Escolha do artigo em destaque/Batalha de Curupaiti",
-			"Wikipédia:Escolha do artigo em destaque/Batalha de Tuiuti",
-			"Wikipédia:Escolha do artigo em destaque/Expedições no Rio Manduvirá"
-		],
-		"Mobyduck": [
-			"Wikipédia:Escolha do artigo em destaque/Shaun of the Dead"
-		],
 		"Mr. Fulano": [
 			"Wikipédia:Escolha da lista em destaque/Lista de anfíbios descritos em 2017",
 			"Wikipédia:Escolha do artigo em destaque/Aplastodiscus lutzorum",
@@ -3355,6 +3196,10 @@
 			"Wikipédia:Escolha do artigo em destaque/Metal Gear Solid",
 			"Wikipédia:Escolha do artigo em destaque/New Super Mario Bros.",
 			"Wikipédia:Escolha do artigo em destaque/Prince of Persia: The Two Thrones"
+		],
+		"MrNinja": [
+			"Wikipédia:Escolha do artigo em destaque/Belém (Pará)",
+			"Wikipédia:Escolha do artigo em destaque/Mauricio de Sousa"
 		],
 		"MSN12102001": [
 			"Wikipédia:Escolha da lista em destaque/Laureados com o Nobel",
@@ -3431,28 +3276,34 @@
 			"Wikipédia:Escolha do artigo em destaque/Bola da Times Square",
 			"Wikipédia:Escolha do artigo em destaque/Lindsey Vonn"
 		],
-		"Nini00": [
-			"Wikipédia:Escolha do artigo em destaque/Acará-disco",
-			"Wikipédia:Escolha do artigo em destaque/Hipertensão arterial"
-		],
-		"Ninja Spmc": [
-			"Wikipédia:Escolha do artigo em destaque/Belém (Pará)",
-			"Wikipédia:Escolha do artigo em destaque/Mauricio de Sousa"
-		],
 		"Ninux2000": [
 			"Wikipédia:Escolha do artigo em destaque/Born This Way",
 			"Wikipédia:Escolha do artigo em destaque/Ormulum",
 			"Wikipédia:Escolha do artigo em destaque/Tonga"
+		],
+		"NonSecta": [
+			"Wikipédia:Escolha do artigo em destaque/Alfred North Whitehead"
 		],
 		"NullReason": [
 			"Wikipédia:Escolha do artigo em destaque/Abel Ferreira",
 			"Wikipédia:Escolha do artigo em destaque/Disputa por pênaltis",
 			"Wikipédia:Escolha do artigo em destaque/Endrick",
 			"Wikipédia:Escolha do artigo em destaque/Fernando Prass",
+			"Wikipédia:Escolha do artigo em destaque/Final da Copa Libertadores da América de 1962",
+			"Wikipédia:Escolha do artigo em destaque/Final da Copa Libertadores da América de 2020/1",
+			"Wikipédia:Escolha do artigo em destaque/Final da Copa Libertadores da América de 2021",
+			"Wikipédia:Escolha do artigo em destaque/Final da Copa São Paulo de Futebol Júnior de 2022",
+			"Wikipédia:Escolha do artigo em destaque/Final da Copa São Paulo de Futebol Júnior de 2023",
 			"Wikipédia:Escolha do artigo em destaque/Final da Copa do Brasil de Futebol de 2012",
 			"Wikipédia:Escolha do artigo em destaque/Final da Copa do Mundo FIFA de 1994",
+			"Wikipédia:Escolha do artigo em destaque/Final da Copa do Mundo FIFA de 1998",
 			"Wikipédia:Escolha do artigo em destaque/Final da Copa do Mundo FIFA de 2002",
-			"Wikipédia:Escolha do artigo em destaque/Richard Ríos"
+			"Wikipédia:Escolha do artigo em destaque/Fool's Gold Loaf",
+			"Wikipédia:Escolha do artigo em destaque/Marcos Roberto Silveira Reis",
+			"Wikipédia:Escolha do artigo em destaque/Marcos Roberto Silveira Reis/1",
+			"Wikipédia:Escolha do artigo em destaque/Raphael Veiga",
+			"Wikipédia:Escolha do artigo em destaque/Richard Ríos",
+			"Wikipédia:Escolha do artigo em destaque/Supercopa do Brasil de 2023"
 		],
 		"Nuno Tavares": [
 			"Wikipédia:Escolha do artigo em destaque/Reino das Astúrias"
@@ -3461,8 +3312,15 @@
 			"Wikipédia:Escolha do artigo em destaque/Dívida climática"
 		],
 		"Nyvak": [
+			"Wikipédia:Escolha da lista em destaque/Artistas número um na Social 50",
+			"Wikipédia:Escolha da lista em destaque/Discografia de Jake Bugg",
+			"Wikipédia:Escolha da lista em destaque/Discografia de Sam Smith",
+			"Wikipédia:Escolha da lista em destaque/Grammy Award para Best New Artist",
+			"Wikipédia:Escolha da lista em destaque/Grammy Latino para Melhor Álbum Vocal Pop Feminino",
 			"Wikipédia:Escolha da lista em destaque/Lista de prêmios e indicações recebidos por Christina Aguilera",
+			"Wikipédia:Escolha da lista em destaque/Lista dos álbuns de música latina mais vendidos nos Estados Unidos",
 			"Wikipédia:Escolha da lista em destaque/Michael Jackson Video Vanguard Award",
+			"Wikipédia:Escolha da lista em destaque/Turnês de Christina Aguilera",
 			"Wikipédia:Escolha da lista em destaque/Videografia de Christina Aguilera",
 			"Wikipédia:Escolha do artigo em destaque/Anne Frank",
 			"Wikipédia:Escolha do artigo em destaque/Christina Aguilera"
@@ -3532,9 +3390,10 @@
 		"Pamela SP": [
 			"Wikipédia:Escolha do artigo em destaque/Harvey Milk"
 		],
-		"Patrick Bitencourt": [
-			"Wikipédia:Escolha do artigo em destaque/John Deacon",
-			"Wikipédia:Escolha do artigo em destaque/Stuart Sutcliffe"
+		"Patrick+": [
+			"Wikipédia:Escolha do artigo em destaque/Brenner",
+			"Wikipédia:Escolha do artigo em destaque/Daichi Kamada",
+			"Wikipédia:Escolha do artigo em destaque/Tom Moore (militar)"
 		],
 		"PauloHenrique": [
 			"Wikipédia:Escolha do artigo em destaque/Cidade de Deus (filme)",
@@ -3556,6 +3415,9 @@
 			"Wikipédia:Escolha do artigo em destaque/Túneis de Downtown Hudson",
 			"Wikipédia:Escolha do artigo em destaque/Túneis de Uptown Hudson"
 		],
+		"Pecêgrafo": [
+			"Wikipédia:Escolha da lista em destaque/Lista de jogos eletrônicos da Valve Corporation"
+		],
 		"PedroCosta": [
 			"Wikipédia:Escolha da lista em destaque/Discografia de Scalene",
 			"Wikipédia:Escolha do artigo em destaque/Fall to Pieces (canção de Avril Lavigne)",
@@ -3567,15 +3429,7 @@
 			"Wikipédia:Escolha do artigo em destaque/Somos (álbum)",
 			"Wikipédia:Escolha do artigo em destaque/Take Me Away"
 		],
-		"PedroCoutinho": [
-			"Wikipédia:Escolha do artigo em destaque/Muay thai/2"
-		],
-		"PedroH": [
-			"Wikipédia:Escolha do artigo em destaque/Amy's Choice",
-			"Wikipédia:Escolha do artigo em destaque/Margaret Abbott",
-			"Wikipédia:Escolha do artigo em destaque/Primórdios dos jogos eletrônicos"
-		],
-		"Pedrohoneto": [
+		"PedroH~ptwiki": [
 			"Wikipédia:Escolha da lista em destaque/Lista de campeãs das Knockouts da Impact Wrestling",
 			"Wikipédia:Escolha da lista em destaque/Lista de campeãs de duplas das Knockouts da TNA",
 			"Wikipédia:Escolha da lista em destaque/Lista de campeãs femininas do Raw da WWE",
@@ -3598,6 +3452,7 @@
 			"Wikipédia:Escolha do artigo em destaque/A Casa de Hades",
 			"Wikipédia:Escolha do artigo em destaque/A Marca de Atena",
 			"Wikipédia:Escolha do artigo em destaque/Agar.io",
+			"Wikipédia:Escolha do artigo em destaque/Amy's Choice",
 			"Wikipédia:Escolha do artigo em destaque/Avatar: The Last Airbender (1.ª temporada)",
 			"Wikipédia:Escolha do artigo em destaque/DIY (luta profissional)",
 			"Wikipédia:Escolha do artigo em destaque/Dalek (episódio de Doctor Who)",
@@ -3607,11 +3462,13 @@
 			"Wikipédia:Escolha do artigo em destaque/Flesh and Stone",
 			"Wikipédia:Escolha do artigo em destaque/Green Hill Zone",
 			"Wikipédia:Escolha do artigo em destaque/Impact Grand Championship",
+			"Wikipédia:Escolha do artigo em destaque/Margaret Abbott",
 			"Wikipédia:Escolha do artigo em destaque/Money in the Bank (2011)",
 			"Wikipédia:Escolha do artigo em destaque/Nemesis (Resident Evil)",
 			"Wikipédia:Escolha do artigo em destaque/O Sangue do Olimpo",
 			"Wikipédia:Escolha do artigo em destaque/OXO",
 			"Wikipédia:Escolha do artigo em destaque/Payback (2015)",
+			"Wikipédia:Escolha do artigo em destaque/Primórdios dos jogos eletrônicos",
 			"Wikipédia:Escolha do artigo em destaque/Resident Evil (jogo eletrônico de 2002)",
 			"Wikipédia:Escolha do artigo em destaque/Resident Evil 2",
 			"Wikipédia:Escolha do artigo em destaque/Resident Evil 3: Nemesis",
@@ -3652,11 +3509,6 @@
 		"Pfcab": [
 			"Wikipédia:Escolha do artigo em destaque/Bactéria"
 		],
-		"Pgnm": [
-			"Wikipédia:Escolha do artigo em destaque/Brenner",
-			"Wikipédia:Escolha do artigo em destaque/Daichi Kamada",
-			"Wikipédia:Escolha do artigo em destaque/Tom Moore (militar)"
-		],
 		"Phill ad": [
 			"Wikipédia:Escolha da lista em destaque/Discografia de Lady Antebellum",
 			"Wikipédia:Escolha da lista em destaque/Lista das maiores goleadas do Campeonato Brasileiro de Futebol - Série D",
@@ -3667,19 +3519,6 @@
 		],
 		"PinGuimYT": [
 			"Wikipédia:Escolha do artigo em destaque/Kendall Jenner"
-		],
-		"Polyethylen": [
-			"Wikipédia:Escolha do artigo em destaque/Amadeo de Souza-Cardoso",
-			"Wikipédia:Escolha do artigo em destaque/Antioxidante",
-			"Wikipédia:Escolha do artigo em destaque/Ciclo menstrual",
-			"Wikipédia:Escolha do artigo em destaque/Constipação",
-			"Wikipédia:Escolha do artigo em destaque/Diabetes mellitus tipo 2",
-			"Wikipédia:Escolha do artigo em destaque/Esclerose múltipla",
-			"Wikipédia:Escolha do artigo em destaque/Gastroenterite",
-			"Wikipédia:Escolha do artigo em destaque/Hepatite C",
-			"Wikipédia:Escolha do artigo em destaque/História da biologia",
-			"Wikipédia:Escolha do artigo em destaque/Idade Média/1",
-			"Wikipédia:Escolha do artigo em destaque/Vkhutemas"
 		],
 		"Porantim": [
 			"Wikipédia:Escolha do artigo em destaque/A Verdade (revista)"
@@ -3708,12 +3547,13 @@
 			"Wikipédia:Escolha do artigo em destaque/Bandeira da Índia",
 			"Wikipédia:Escolha do artigo em destaque/Joseph Priestley"
 		],
-		"Rafael Kenneth": [
-			"Wikipédia:Escolha do artigo em destaque/Edifício Itatiaia"
+		"RadiX": [
+			"Wikipédia:Escolha do artigo em destaque/Rio de Janeiro"
 		],
-		"Rafael Wiki": [
+		"Rafael Kenneth": [
 			"Wikipédia:Escolha do artigo em destaque/Barba-Negra",
 			"Wikipédia:Escolha do artigo em destaque/Born This Way: The Remix",
+			"Wikipédia:Escolha do artigo em destaque/Edifício Itatiaia",
 			"Wikipédia:Escolha do artigo em destaque/Ryan White",
 			"Wikipédia:Escolha do artigo em destaque/Washington Irving"
 		],
@@ -3725,9 +3565,6 @@
 			"Wikipédia:Escolha da lista em destaque/Lista de governadores de São Paulo",
 			"Wikipédia:Escolha da lista em destaque/Lista de primeiros-ministros do Brasil",
 			"Wikipédia:Escolha da lista em destaque/Lista de senadores do Brasil da 19.ª legislatura"
-		],
-		"Raio Zeta": [
-			"Wikipédia:Escolha da lista em destaque/Lista de jogos eletrônicos da Valve Corporation"
 		],
 		"Ramisses": [
 			"Wikipédia:Escolha do artigo em destaque/Física",
@@ -3783,7 +3620,27 @@
 			"Wikipédia:Escolha do artigo em destaque/Santa Cruz (bairro do Rio de Janeiro)/2",
 			"Wikipédia:Escolha do artigo em destaque/Água Nova"
 		],
-		"Renato de carvalho ferreira": [
+		"Renamed user 6907cec52323a7d54b85dc472c6b6619": [
+			"Wikipédia:Escolha do artigo em destaque/O Sul É o Meu País",
+			"Wikipédia:Escolha do artigo em destaque/Santa Cruz do Sul",
+			"Wikipédia:Escolha do artigo em destaque/Santa Cruz do Sul/2"
+		],
+		"Renamed user a467e20280c0f1faa51eb9960c47aedb": [
+			"Wikipédia:Escolha da lista em destaque/Lista de governadores-gerais do Brasil",
+			"Wikipédia:Escolha do artigo em destaque/Teodiceia agostiniana"
+		],
+		"Renamed user e25e14424873e084be92fabad09abd83": [
+			"Wikipédia:Escolha da lista em destaque/Discografia de Swedish House Mafia",
+			"Wikipédia:Escolha da lista em destaque/Lista de canções gravadas por Oasis",
+			"Wikipédia:Escolha da lista em destaque/Lista de canções gravadas por U2",
+			"Wikipédia:Escolha da lista em destaque/Lista de primeiros-ministros do Reino Unido",
+			"Wikipédia:Escolha do artigo em destaque/Achtung Baby",
+			"Wikipédia:Escolha do artigo em destaque/Cerco de Dubrovnik",
+			"Wikipédia:Escolha do artigo em destaque/Songs of Experience (álbum)",
+			"Wikipédia:Escolha do artigo em destaque/Stay (Faraway, So Close!)",
+			"Wikipédia:Escolha do artigo em destaque/The Last of Us Part I"
+		],
+		"Renato de Carvalho Ferreira": [
 			"Wikipédia:Escolha do artigo em destaque/Acácio (católico)",
 			"Wikipédia:Escolha do artigo em destaque/Afraates (ermitão)",
 			"Wikipédia:Escolha do artigo em destaque/Alavivo",
@@ -3889,8 +3746,10 @@
 			"Wikipédia:Escolha do artigo em destaque/João Paleólogo (déspota)",
 			"Wikipédia:Escolha do artigo em destaque/João Tarcaniota",
 			"Wikipédia:Escolha do artigo em destaque/Justiniano (general)",
+			"Wikipédia:Escolha do artigo em destaque/Justino (cônsul em 540)",
 			"Wikipédia:Escolha do artigo em destaque/Leliano",
 			"Wikipédia:Escolha do artigo em destaque/Leão Focas, o Velho",
+			"Wikipédia:Escolha do artigo em destaque/Leão II (imperador)",
 			"Wikipédia:Escolha do artigo em destaque/Leão Querosfactes",
 			"Wikipédia:Escolha do artigo em destaque/Leão da Calcedônia",
 			"Wikipédia:Escolha do artigo em destaque/Macriano",
@@ -3942,6 +3801,7 @@
 			"Wikipédia:Escolha do artigo em destaque/Termas de Zeuxipo",
 			"Wikipédia:Escolha do artigo em destaque/Teófobo",
 			"Wikipédia:Escolha do artigo em destaque/Tibério (filho de Constante II)",
+			"Wikipédia:Escolha do artigo em destaque/Tibério (filho de Maurício)",
 			"Wikipédia:Escolha do artigo em destaque/Timolau",
 			"Wikipédia:Escolha do artigo em destaque/Tratado bizantino-veneziano de 1082",
 			"Wikipédia:Escolha do artigo em destaque/Tratado de Ninfeu",
@@ -3954,11 +3814,6 @@
 			"Wikipédia:Escolha do artigo em destaque/Valério Severo",
 			"Wikipédia:Escolha do artigo em destaque/Vitaliano (general)",
 			"Wikipédia:Escolha do artigo em destaque/Ársaces (conspirador)"
-		],
-		"Renato de Carvalho Ferreira": [
-			"Wikipédia:Escolha do artigo em destaque/Justino (cônsul em 540)",
-			"Wikipédia:Escolha do artigo em destaque/Leão II (imperador)",
-			"Wikipédia:Escolha do artigo em destaque/Tibério (filho de Maurício)"
 		],
 		"Ricarlos Almagro": [
 			"Wikipédia:Escolha da lista em destaque/Lista de jogos da Square Enix Europe"
@@ -4032,12 +3887,6 @@
 			"Wikipédia:Escolha do artigo em destaque/Duncan Edwards",
 			"Wikipédia:Escolha do artigo em destaque/Walter Villa"
 		],
-		"Ruy Pugliesi": [
-			"Wikipédia:Escolha do artigo em destaque/Rio de Janeiro"
-		],
-		"Ruy santus": [
-			"Wikipédia:Escolha do artigo em destaque/Family Guy (primeira temporada)"
-		],
 		"Santa Neto": [
 			"Wikipédia:Escolha do artigo em destaque/Nota de 10 euros",
 			"Wikipédia:Escolha do artigo em destaque/Nota de 100 euros",
@@ -4056,7 +3905,7 @@
 			"Wikipédia:Escolha do artigo em destaque/Protesto na Praça da Paz Celestial em 1989",
 			"Wikipédia:Escolha do artigo em destaque/Tartaruga-de-pente"
 		],
-		"Sarah Marcelino (Projetos Wiki)": [
+		"Sarah Marcelino (Projeto Mais+)": [
 			"Wikipédia:Escolha do artigo em destaque/Abram Lincoln Harris",
 			"Wikipédia:Escolha do artigo em destaque/Berta Gleizer Ribeiro",
 			"Wikipédia:Escolha do artigo em destaque/Colin Powell (economista)",
@@ -4071,11 +3920,6 @@
 		"Sarilho1": [
 			"Wikipédia:Escolha da lista em destaque/Lista de asteroides (1-1000)",
 			"Wikipédia:Escolha da lista em destaque/Lista de condados de Nova Hampshire"
-		],
-		"Saturnalia0": [
-			"Wikipédia:Escolha do artigo em destaque/O Sul É o Meu País",
-			"Wikipédia:Escolha do artigo em destaque/Santa Cruz do Sul",
-			"Wikipédia:Escolha do artigo em destaque/Santa Cruz do Sul/2"
 		],
 		"Saturnow": [
 			"Wikipédia:Escolha da lista em destaque/Lista de nomes de valquírias",
@@ -4106,25 +3950,20 @@
 			"Wikipédia:Escolha do artigo em destaque/Vison-marinho",
 			"Wikipédia:Escolha do artigo em destaque/War Birds"
 		],
+		"Secularista42": [
+			"Wikipédia:Escolha do artigo em destaque/Hunter × Hunter",
+			"Wikipédia:Escolha do artigo em destaque/Jeanne Calment",
+			"Wikipédia:Escolha do artigo em destaque/Jogo Real de Ur",
+			"Wikipédia:Escolha do artigo em destaque/Marco Polo",
+			"Wikipédia:Escolha do artigo em destaque/Pálido Ponto Azul",
+			"Wikipédia:Escolha do artigo em destaque/Rei Artur"
+		],
 		"Senhordopoder": [
 			"Wikipédia:Escolha da lista em destaque/Lista de singles número um na Billboard Hot 100 em 1989",
 			"Wikipédia:Escolha da lista em destaque/Lista de singles número um na Billboard Hot 100 em 1990",
 			"Wikipédia:Escolha da lista em destaque/Lista de singles número um na Billboard Hot 100 em 2007",
 			"Wikipédia:Escolha da lista em destaque/Lista de singles número um na Noruega em 2009",
 			"Wikipédia:Escolha da lista em destaque/Lista de álbuns número um em 2003 (Portugal)"
-		],
-		"Sepguilherme": [
-			"Wikipédia:Escolha do artigo em destaque/Final da Copa Libertadores da América de 1962",
-			"Wikipédia:Escolha do artigo em destaque/Final da Copa Libertadores da América de 2020/1",
-			"Wikipédia:Escolha do artigo em destaque/Final da Copa Libertadores da América de 2021",
-			"Wikipédia:Escolha do artigo em destaque/Final da Copa São Paulo de Futebol Júnior de 2022",
-			"Wikipédia:Escolha do artigo em destaque/Final da Copa São Paulo de Futebol Júnior de 2023",
-			"Wikipédia:Escolha do artigo em destaque/Final da Copa do Mundo FIFA de 1998",
-			"Wikipédia:Escolha do artigo em destaque/Fool's Gold Loaf",
-			"Wikipédia:Escolha do artigo em destaque/Marcos Roberto Silveira Reis",
-			"Wikipédia:Escolha do artigo em destaque/Marcos Roberto Silveira Reis/1",
-			"Wikipédia:Escolha do artigo em destaque/Raphael Veiga",
-			"Wikipédia:Escolha do artigo em destaque/Supercopa do Brasil de 2023"
 		],
 		"SeriesYFilmes": [
 			"Wikipédia:Escolha do artigo em destaque/Tarja Turunen",
@@ -4152,21 +3991,6 @@
 			"Wikipédia:Escolha do artigo em destaque/Revolta dos 18 do Forte de Copacabana",
 			"Wikipédia:Escolha do artigo em destaque/Revolta dos Marinheiros de 1964"
 		],
-		"Shgür Datsügen": [
-			"Wikipédia:Escolha do artigo em destaque/Apoplexia pituitária",
-			"Wikipédia:Escolha do artigo em destaque/Arquitetura neoclássica",
-			"Wikipédia:Escolha do artigo em destaque/Batalha do Mar de Bismarck",
-			"Wikipédia:Escolha do artigo em destaque/Crocodylia",
-			"Wikipédia:Escolha do artigo em destaque/Diplópode",
-			"Wikipédia:Escolha do artigo em destaque/Gliese 876 c",
-			"Wikipédia:Escolha do artigo em destaque/Imunoglobulina",
-			"Wikipédia:Escolha do artigo em destaque/Morfolino",
-			"Wikipédia:Escolha do artigo em destaque/Proteína C",
-			"Wikipédia:Escolha do artigo em destaque/Resposta policlonal das células B",
-			"Wikipédia:Escolha do artigo em destaque/Seppuku",
-			"Wikipédia:Escolha do artigo em destaque/Sigyn",
-			"Wikipédia:Escolha do artigo em destaque/Sitta carolinensis"
-		],
 		"Silencio faz bem": [
 			"Wikipédia:Escolha da lista em destaque/Grammy Award para Best Traditional R&B Vocal Performance",
 			"Wikipédia:Escolha da lista em destaque/Lista de certificações recebidas por Beyoncé",
@@ -4174,61 +3998,164 @@
 			"Wikipédia:Escolha do artigo em destaque/Lay It on Me"
 		],
 		"Skyshifter": [
+			"Wikipédia:Escolha da lista em destaque/Discografia de KOAN Sound",
+			"Wikipédia:Escolha da lista em destaque/Discografia de Porter Robinson",
+			"Wikipédia:Escolha da lista em destaque/Discografia de San Holo",
 			"Wikipédia:Escolha da lista em destaque/Lista de canções gravadas por Porter Robinson",
 			"Wikipédia:Escolha da lista em destaque/Lista de canções gravadas por Radiohead",
+			"Wikipédia:Escolha da lista em destaque/Lista de discos lançados para o 64DD",
 			"Wikipédia:Escolha da lista em destaque/Lista de filmes cinematográficos da Turma da Mônica",
+			"Wikipédia:Escolha da lista em destaque/Lista de prêmios e indicações recebidos por San Holo",
 			"Wikipédia:Escolha da lista em destaque/MTV Video Music Brasil de hit do ano",
 			"Wikipédia:Escolha da lista em destaque/MTV Video Music Brasil de web hit",
+			"Wikipédia:Escolha da lista em destaque/Trilha sonora de Minecraft",
+			"Wikipédia:Escolha do artigo em destaque/.bv",
+			"Wikipédia:Escolha do artigo em destaque/.no",
+			"Wikipédia:Escolha do artigo em destaque/.sj",
+			"Wikipédia:Escolha do artigo em destaque/1080° Snowboarding",
+			"Wikipédia:Escolha do artigo em destaque/22 Short Films About Springfield",
 			"Wikipédia:Escolha do artigo em destaque/A Amizade É Mágica (episódio)",
 			"Wikipédia:Escolha do artigo em destaque/A Princesa e o Robô",
+			"Wikipédia:Escolha do artigo em destaque/A Tal Canção pra Lua",
 			"Wikipédia:Escolha do artigo em destaque/Akihiko Kondo",
 			"Wikipédia:Escolha do artigo em destaque/Alien 8",
+			"Wikipédia:Escolha do artigo em destaque/Among Us",
 			"Wikipédia:Escolha do artigo em destaque/Ana Maria Braga Sou Eu",
 			"Wikipédia:Escolha do artigo em destaque/As Aventuras da Turma da Mônica",
 			"Wikipédia:Escolha do artigo em destaque/As Novas Aventuras da Turma da Mônica",
+			"Wikipédia:Escolha do artigo em destaque/Ataque ao estúdio da Kyoto Animation",
+			"Wikipédia:Escolha do artigo em destaque/Atic Atac",
 			"Wikipédia:Escolha do artigo em destaque/Babymetal (álbum)",
+			"Wikipédia:Escolha do artigo em destaque/Bad Rats",
+			"Wikipédia:Escolha do artigo em destaque/Bandeira da Austrália Ocidental",
+			"Wikipédia:Escolha do artigo em destaque/Blast Corps",
+			"Wikipédia:Escolha do artigo em destaque/Bomba Patch",
+			"Wikipédia:Escolha do artigo em destaque/BootX",
+			"Wikipédia:Escolha do artigo em destaque/Bowsette",
 			"Wikipédia:Escolha do artigo em destaque/Brichos",
+			"Wikipédia:Escolha do artigo em destaque/Brighter Days",
+			"Wikipédia:Escolha do artigo em destaque/Campanha presidencial de Silvio Santos em 1989",
 			"Wikipédia:Escolha do artigo em destaque/Carlos Bandeirense Mirandópolis",
+			"Wikipédia:Escolha do artigo em destaque/Carlos Luz",
 			"Wikipédia:Escolha do artigo em destaque/Chegou a Hora de Recomeçar",
 			"Wikipédia:Escolha do artigo em destaque/Chegou a Hora de Recomeçar/1",
+			"Wikipédia:Escolha do artigo em destaque/Choque da Uva",
 			"Wikipédia:Escolha do artigo em destaque/Chroma (músico)",
+			"Wikipédia:Escolha do artigo em destaque/Cinderela Baiana",
+			"Wikipédia:Escolha do artigo em destaque/Cine Gibi",
 			"Wikipédia:Escolha do artigo em destaque/Cine Gibi (franquia)",
+			"Wikipédia:Escolha do artigo em destaque/Cine Gibi 2",
+			"Wikipédia:Escolha do artigo em destaque/Clocks",
+			"Wikipédia:Escolha do artigo em destaque/Cobra Triangle",
 			"Wikipédia:Escolha do artigo em destaque/Controvérsia do golden shower",
 			"Wikipédia:Escolha do artigo em destaque/Controvérsia entre Abraham Weintraub e a Wikipédia",
+			"Wikipédia:Escolha do artigo em destaque/Digger T. Rock",
+			"Wikipédia:Escolha do artigo em destaque/Dreamcast",
+			"Wikipédia:Escolha do artigo em destaque/Entertainment Software Publishing",
 			"Wikipédia:Escolha do artigo em destaque/Entre Lençóis",
+			"Wikipédia:Escolha do artigo em destaque/Everything Tastes Better with Bacon",
 			"Wikipédia:Escolha do artigo em destaque/Felicidade Instantânea/1",
 			"Wikipédia:Escolha do artigo em destaque/Flicker",
+			"Wikipédia:Escolha do artigo em destaque/Free Fire no esporte eletrônico",
+			"Wikipédia:Escolha do artigo em destaque/Funcionalidade online do GameCube",
+			"Wikipédia:Escolha do artigo em destaque/Gaules",
+			"Wikipédia:Escolha do artigo em destaque/Grávida de Taubaté",
+			"Wikipédia:Escolha do artigo em destaque/Gunfright",
+			"Wikipédia:Escolha do artigo em destaque/Help Wanted",
+			"Wikipédia:Escolha do artigo em destaque/História meteorológica do furacão Dorian",
+			"Wikipédia:Escolha do artigo em destaque/Hotel Mario",
+			"Wikipédia:Escolha do artigo em destaque/I Still See Your Face",
+			"Wikipédia:Escolha do artigo em destaque/In Decay",
 			"Wikipédia:Escolha do artigo em destaque/Inspetor Faustão e o Mallandro",
+			"Wikipédia:Escolha do artigo em destaque/Internet - O Filme",
 			"Wikipédia:Escolha do artigo em destaque/Iteration",
 			"Wikipédia:Escolha do artigo em destaque/Jailson Mendes",
+			"Wikipédia:Escolha do artigo em destaque/Jean Brooks",
 			"Wikipédia:Escolha do artigo em destaque/Jet Force Gemini",
+			"Wikipédia:Escolha do artigo em destaque/Jetpac",
+			"Wikipédia:Escolha do artigo em destaque/Juízo (filme)",
+			"Wikipédia:Escolha do artigo em destaque/KOAN Sound",
 			"Wikipédia:Escolha do artigo em destaque/Kameo",
+			"Wikipédia:Escolha do artigo em destaque/Killer Instinct Gold",
 			"Wikipédia:Escolha do artigo em destaque/Knight Lore",
+			"Wikipédia:Escolha do artigo em destaque/Light (canção)",
 			"Wikipédia:Escolha do artigo em destaque/Lotofácil",
+			"Wikipédia:Escolha do artigo em destaque/Loveless (álbum)",
 			"Wikipédia:Escolha do artigo em destaque/Luiza que está no Canadá",
+			"Wikipédia:Escolha do artigo em destaque/Lunar Jetman",
 			"Wikipédia:Escolha do artigo em destaque/Marcioz",
+			"Wikipédia:Escolha do artigo em destaque/Meme do namorado distraído",
+			"Wikipédia:Escolha do artigo em destaque/Menino do Acre",
+			"Wikipédia:Escolha do artigo em destaque/Metroid (jogo eletrônico)",
+			"Wikipédia:Escolha do artigo em destaque/Mother (jogo eletrônico)",
 			"Wikipédia:Escolha do artigo em destaque/Mother 3",
 			"Wikipédia:Escolha do artigo em destaque/Mônica e a Sereia do Rio",
 			"Wikipédia:Escolha do artigo em destaque/Mônica no Castelo do Dragão",
 			"Wikipédia:Escolha do artigo em destaque/Neto's",
+			"Wikipédia:Escolha do artigo em destaque/No Paiz das Amazonas",
+			"Wikipédia:Escolha do artigo em destaque/Norid",
 			"Wikipédia:Escolha do artigo em destaque/Nugget de Among Us",
+			"Wikipédia:Escolha do artigo em destaque/Ocean of Sound",
 			"Wikipédia:Escolha do artigo em destaque/Omori",
+			"Wikipédia:Escolha do artigo em destaque/Parasite Eve (filme)",
+			"Wikipédia:Escolha do artigo em destaque/Paridade do zero",
+			"Wikipédia:Escolha do artigo em destaque/Polygon",
+			"Wikipédia:Escolha do artigo em destaque/Primeiro concurso da Mega-Sena",
+			"Wikipédia:Escolha do artigo em destaque/Professional Griefers",
 			"Wikipédia:Escolha do artigo em destaque/Pupila (canção)",
 			"Wikipédia:Escolha do artigo em destaque/Puta falta de sacanagem",
+			"Wikipédia:Escolha do artigo em destaque/Pé de Fava",
 			"Wikipédia:Escolha do artigo em destaque/Pôneis Malditos",
+			"Wikipédia:Escolha do artigo em destaque/R.C. Pro-Am",
+			"Wikipédia:Escolha do artigo em destaque/R.C. Pro-Am II",
 			"Wikipédia:Escolha do artigo em destaque/Rad Mobile",
+			"Wikipédia:Escolha do artigo em destaque/Rare Replay",
+			"Wikipédia:Escolha do artigo em destaque/Right Here, Right Now (canção de San Holo)",
 			"Wikipédia:Escolha do artigo em destaque/Sabre Wulf",
+			"Wikipédia:Escolha do artigo em destaque/San Holo",
+			"Wikipédia:Escolha do artigo em destaque/San Holo/1",
+			"Wikipédia:Escolha do artigo em destaque/Sanduíche-iche",
+			"Wikipédia:Escolha do artigo em destaque/Satellaview",
 			"Wikipédia:Escolha do artigo em destaque/Sega CD",
 			"Wikipédia:Escolha do artigo em destaque/Senhora?",
 			"Wikipédia:Escolha do artigo em destaque/Silicon Tare",
+			"Wikipédia:Escolha do artigo em destaque/Snake Rattle 'n' Roll",
+			"Wikipédia:Escolha do artigo em destaque/Snuffy's Parents Get a Divorce",
+			"Wikipédia:Escolha do artigo em destaque/Solar Jetman",
+			"Wikipédia:Escolha do artigo em destaque/Sonic X-treme",
+			"Wikipédia:Escolha do artigo em destaque/Sonic the Hedgehog 2",
+			"Wikipédia:Escolha do artigo em destaque/Subnautica",
+			"Wikipédia:Escolha do artigo em destaque/Super Mario 64",
+			"Wikipédia:Escolha do artigo em destaque/Super Mario All-Stars",
+			"Wikipédia:Escolha do artigo em destaque/Super Mario Bros.",
+			"Wikipédia:Escolha do artigo em destaque/Super Mario Bros. 3",
+			"Wikipédia:Escolha do artigo em destaque/Super Mario Galaxy",
+			"Wikipédia:Escolha do artigo em destaque/Super Mario Land",
 			"Wikipédia:Escolha do artigo em destaque/Super Metroid",
+			"Wikipédia:Escolha do artigo em destaque/Super Smash Bros. (jogo eletrônico)",
+			"Wikipédia:Escolha do artigo em destaque/Super Smash Bros. Melee",
+			"Wikipédia:Escolha do artigo em destaque/Surrounded",
+			"Wikipédia:Escolha do artigo em destaque/Syntactic Structures",
+			"Wikipédia:Escolha do artigo em destaque/TAC - Teoria da Absorção do Conhecimento",
 			"Wikipédia:Escolha do artigo em destaque/TV Manchete Recife",
+			"Wikipédia:Escolha do artigo em destaque/Tekpix",
 			"Wikipédia:Escolha do artigo em destaque/The Legend of Zelda: Ocarina of Time",
+			"Wikipédia:Escolha do artigo em destaque/Top Gear (jogo eletrônico)",
 			"Wikipédia:Escolha do artigo em destaque/Twelves",
+			"Wikipédia:Escolha do artigo em destaque/USS Ranger (CV-4)",
 			"Wikipédia:Escolha do artigo em destaque/Um Pistoleiro Chamado Papaco",
+			"Wikipédia:Escolha do artigo em destaque/Uma Aventura no Tempo",
+			"Wikipédia:Escolha do artigo em destaque/Uma Aventura no Tempo/1",
 			"Wikipédia:Escolha do artigo em destaque/United Game Artists",
+			"Wikipédia:Escolha do artigo em destaque/Urinotórax",
+			"Wikipédia:Escolha do artigo em destaque/VVVVVV",
 			"Wikipédia:Escolha do artigo em destaque/Voo TAM 9755",
-			"Wikipédia:Escolha do artigo em destaque/Xou da Xuxa (álbum)"
+			"Wikipédia:Escolha do artigo em destaque/Wario Land: Shake It – Amazing Footage!",
+			"Wikipédia:Escolha do artigo em destaque/WarioWare: Touched!",
+			"Wikipédia:Escolha do artigo em destaque/Wave 1",
+			"Wikipédia:Escolha do artigo em destaque/Wii Sports",
+			"Wikipédia:Escolha do artigo em destaque/Xou da Xuxa (álbum)",
+			"Wikipédia:Escolha do artigo em destaque/Yoshi's Safari"
 		],
 		"Slaytanic": [
 			"Wikipédia:Escolha do artigo em destaque/Heavy metal",
@@ -4366,6 +4293,10 @@
 			"Wikipédia:Escolha do artigo em destaque/Taj Mahal",
 			"Wikipédia:Escolha do artigo em destaque/Transporte ferroviário na Índia",
 			"Wikipédia:Escolha do artigo em destaque/Variável aleatória"
+		],
+		"SummerN": [
+			"Wikipédia:Escolha do artigo em destaque/Andorinha-de-sobre-branco",
+			"Wikipédia:Escolha do artigo em destaque/Capuchinho-dominó"
 		],
 		"Sway 2": [
 			"Wikipédia:Escolha do artigo em destaque/Charmed",
@@ -4539,11 +4470,6 @@
 		"Tigre do oeste": [
 			"Wikipédia:Escolha do artigo em destaque/Morte de Edgar Allan Poe"
 		],
-		"Tiitanium": [
-			"Wikipédia:Escolha da lista em destaque/Lista de atores indicados ao Oscar por atuações em língua não-inglesa",
-			"Wikipédia:Escolha da lista em destaque/Lista de indicações brasileiras ao Oscar/1",
-			"Wikipédia:Escolha do artigo em destaque/Aquarius (filme)"
-		],
 		"Tosão": [
 			"Wikipédia:Escolha do artigo em destaque/Maneirismo"
 		],
@@ -4558,7 +4484,7 @@
 			"Wikipédia:Escolha do artigo em destaque/Super Castlevania IV",
 			"Wikipédia:Escolha do artigo em destaque/Team Fortress 2"
 		],
-		"Tuga1143": [
+		"Tuga1143 (movido)": [
 			"Wikipédia:Escolha da lista em destaque/Hierarquia militar da Luftwaffe",
 			"Wikipédia:Escolha da lista em destaque/Lista de Olimpíadas Internacionais de Matemática",
 			"Wikipédia:Escolha da lista em destaque/Lista de aeronaves da Força Aérea Portuguesa",
@@ -4815,22 +4741,79 @@
 			"Wikipédia:Escolha do artigo em destaque/Sofia do Reino Unido",
 			"Wikipédia:Escolha do artigo em destaque/Vitória do Reino Unido"
 		],
-		"União da Juventude Mestiça": [
-			"Wikipédia:Escolha da lista em destaque/Lista de municípios do Amazonas",
-			"Wikipédia:Escolha da lista em destaque/Lista de municípios do Amazonas por PIB",
-			"Wikipédia:Escolha da lista em destaque/Lista de templos de A Igreja de Jesus Cristo dos Santos dos Últimos Dias",
-			"Wikipédia:Escolha do artigo em destaque/A Igreja de Jesus Cristo dos Santos dos Últimos Dias",
-			"Wikipédia:Escolha do artigo em destaque/A Igreja de Jesus Cristo dos Santos dos Últimos Dias em Tonga",
-			"Wikipédia:Escolha do artigo em destaque/Amazonas",
-			"Wikipédia:Escolha do artigo em destaque/Emma Smith",
-			"Wikipédia:Escolha do artigo em destaque/Itumbiara",
-			"Wikipédia:Escolha do artigo em destaque/Manacapuru",
-			"Wikipédia:Escolha do artigo em destaque/Manaus/2",
-			"Wikipédia:Escolha do artigo em destaque/Marina Silva",
-			"Wikipédia:Escolha do artigo em destaque/Roraima"
-		],
 		"UsuárioPar": [
 			"Wikipédia:Escolha do artigo em destaque/Malta (Paraíba)"
+		],
+		"Vandal account 001": [
+			"Wikipédia:Escolha do artigo em destaque/Acne",
+			"Wikipédia:Escolha do artigo em destaque/Amadeo de Souza-Cardoso",
+			"Wikipédia:Escolha do artigo em destaque/Anatomia",
+			"Wikipédia:Escolha do artigo em destaque/Antioxidante",
+			"Wikipédia:Escolha do artigo em destaque/Asma",
+			"Wikipédia:Escolha do artigo em destaque/Aves",
+			"Wikipédia:Escolha do artigo em destaque/Cancro da mama/1",
+			"Wikipédia:Escolha do artigo em destaque/Cancro do pâncreas",
+			"Wikipédia:Escolha do artigo em destaque/Ciclo menstrual",
+			"Wikipédia:Escolha do artigo em destaque/Conquista portuguesa do Reino de Jafanapatão",
+			"Wikipédia:Escolha do artigo em destaque/Constipação",
+			"Wikipédia:Escolha do artigo em destaque/Diabetes mellitus tipo 2",
+			"Wikipédia:Escolha do artigo em destaque/Doença celíaca",
+			"Wikipédia:Escolha do artigo em destaque/Doença de Alzheimer",
+			"Wikipédia:Escolha do artigo em destaque/Doença pulmonar obstrutiva crónica",
+			"Wikipédia:Escolha do artigo em destaque/El Lissitzky",
+			"Wikipédia:Escolha do artigo em destaque/Esclerose múltipla",
+			"Wikipédia:Escolha do artigo em destaque/Gastroenterite",
+			"Wikipédia:Escolha do artigo em destaque/Gravidez",
+			"Wikipédia:Escolha do artigo em destaque/Gripe",
+			"Wikipédia:Escolha do artigo em destaque/Hepatite C",
+			"Wikipédia:Escolha do artigo em destaque/História da biologia",
+			"Wikipédia:Escolha do artigo em destaque/Idade Média",
+			"Wikipédia:Escolha do artigo em destaque/Idade Média/1",
+			"Wikipédia:Escolha do artigo em destaque/Império Romano",
+			"Wikipédia:Escolha do artigo em destaque/Jesus",
+			"Wikipédia:Escolha do artigo em destaque/Linha do Tua",
+			"Wikipédia:Escolha do artigo em destaque/Malária",
+			"Wikipédia:Escolha do artigo em destaque/Obesidade",
+			"Wikipédia:Escolha do artigo em destaque/Preservativo",
+			"Wikipédia:Escolha do artigo em destaque/Proteína",
+			"Wikipédia:Escolha do artigo em destaque/Proteína/1",
+			"Wikipédia:Escolha do artigo em destaque/Queimadura",
+			"Wikipédia:Escolha do artigo em destaque/Reino Suevo",
+			"Wikipédia:Escolha do artigo em destaque/Reino Suevo/1",
+			"Wikipédia:Escolha do artigo em destaque/Reino de Jafanapatão",
+			"Wikipédia:Escolha do artigo em destaque/Vento",
+			"Wikipédia:Escolha do artigo em destaque/Vitamina",
+			"Wikipédia:Escolha do artigo em destaque/Vkhutemas",
+			"Wikipédia:Escolha do artigo em destaque/Átomo"
+		],
+		"Vanished user 926538": [
+			"Wikipédia:Escolha do artigo em destaque/Family Guy (primeira temporada)"
+		],
+		"Vicinis": [
+			"Wikipédia:Escolha da lista em destaque/Lista de capítulos de Naruto (parte I)",
+			"Wikipédia:Escolha da lista em destaque/Lista de capítulos de Naruto (parte II)",
+			"Wikipédia:Escolha da lista em destaque/Lista de episódios de Devil May Cry/1",
+			"Wikipédia:Escolha da lista em destaque/Lista de episódios de Devil May Cry/2",
+			"Wikipédia:Escolha da lista em destaque/Lista de volumes de Naruto",
+			"Wikipédia:Escolha do artigo em destaque/Ichigo Kurosaki",
+			"Wikipédia:Escolha do artigo em destaque/Ico",
+			"Wikipédia:Escolha do artigo em destaque/Mew (Pokémon)",
+			"Wikipédia:Escolha do artigo em destaque/Naruto Uzumaki",
+			"Wikipédia:Escolha do artigo em destaque/Naruto: Clash of Ninja",
+			"Wikipédia:Escolha do artigo em destaque/Red Wine",
+			"Wikipédia:Escolha do artigo em destaque/Rock Lee",
+			"Wikipédia:Escolha do artigo em destaque/Saint Onii-san",
+			"Wikipédia:Escolha do artigo em destaque/Shingeki no Kyojin",
+			"Wikipédia:Escolha do artigo em destaque/Shojo Beat",
+			"Wikipédia:Escolha do artigo em destaque/Yu Yu Hakusho"
+		],
+		"Vickvvy": [
+			"Wikipédia:Escolha do artigo em destaque/Club Penguin Rewritten",
+			"Wikipédia:Escolha do artigo em destaque/E (constante matemática)",
+			"Wikipédia:Escolha do artigo em destaque/Paper Mario: The Thousand-Year Door",
+			"Wikipédia:Escolha do artigo em destaque/Pi",
+			"Wikipédia:Escolha do artigo em destaque/Senpai wa Otokonoko",
+			"Wikipédia:Escolha do artigo em destaque/Yuri (gênero)"
 		],
 		"Victor Lopes": [
 			"Wikipédia:Escolha do artigo em destaque/A Melhor Banda de Todos os Tempos da Última Semana",
@@ -4871,36 +4854,6 @@
 			"Wikipédia:Escolha do artigo em destaque/Expedição polar de S. A. Andrée",
 			"Wikipédia:Escolha do artigo em destaque/Phono 73",
 			"Wikipédia:Escolha do artigo em destaque/Projeto A119"
-		],
-		"ViniciusReds": [
-			"Wikipédia:Escolha da lista em destaque/Lista de capítulos de Naruto (parte I)",
-			"Wikipédia:Escolha da lista em destaque/Lista de capítulos de Naruto (parte II)",
-			"Wikipédia:Escolha da lista em destaque/Lista de volumes de Naruto"
-		],
-		"Vinickw": [
-			"Wikipédia:Escolha do artigo em destaque/Club Penguin Rewritten",
-			"Wikipédia:Escolha do artigo em destaque/E (constante matemática)",
-			"Wikipédia:Escolha do artigo em destaque/Paper Mario: The Thousand-Year Door",
-			"Wikipédia:Escolha do artigo em destaque/Pi",
-			"Wikipédia:Escolha do artigo em destaque/Senpai wa Otokonoko",
-			"Wikipédia:Escolha do artigo em destaque/Yuri (gênero)"
-		],
-		"Vinifel1999": [
-			"Wikipédia:Escolha do artigo em destaque/Saint Onii-san"
-		],
-		"Vinípaulo": [
-			"Wikipédia:Escolha da lista em destaque/Lista de episódios de Devil May Cry/1",
-			"Wikipédia:Escolha da lista em destaque/Lista de episódios de Devil May Cry/2",
-			"Wikipédia:Escolha do artigo em destaque/Ichigo Kurosaki",
-			"Wikipédia:Escolha do artigo em destaque/Ico",
-			"Wikipédia:Escolha do artigo em destaque/Mew (Pokémon)",
-			"Wikipédia:Escolha do artigo em destaque/Naruto Uzumaki",
-			"Wikipédia:Escolha do artigo em destaque/Naruto: Clash of Ninja",
-			"Wikipédia:Escolha do artigo em destaque/Red Wine",
-			"Wikipédia:Escolha do artigo em destaque/Rock Lee",
-			"Wikipédia:Escolha do artigo em destaque/Shingeki no Kyojin",
-			"Wikipédia:Escolha do artigo em destaque/Shojo Beat",
-			"Wikipédia:Escolha do artigo em destaque/Yu Yu Hakusho"
 		],
 		"Vinne Oliveira": [
 			"Wikipédia:Escolha do artigo em destaque/John Coltrane"
@@ -4963,17 +4916,6 @@
 			"Wikipédia:Escolha do artigo em destaque/Wish You Were Here (canção de Avril Lavigne)"
 		],
 		"VítoR Valente": [
-			"Wikipédia:Escolha do artigo em destaque/Underneath the Tree"
-		],
-		"VitorAzBine": [
-			"Wikipédia:Escolha da lista em destaque/Discografia de Austin Mahone",
-			"Wikipédia:Escolha da lista em destaque/Discografia de Of Monsters and Men",
-			"Wikipédia:Escolha do artigo em destaque/Harry Potter and the Chamber of Secrets",
-			"Wikipédia:Escolha do artigo em destaque/Harry Potter e a Pedra Filosofal/1",
-			"Wikipédia:Escolha do artigo em destaque/Harry Potter e a Pedra Filosofal/2",
-			"Wikipédia:Escolha do artigo em destaque/The Ballad of Kenneth Parcell"
-		],
-		"Vitorvicentevalente": [
 			"Wikipédia:Escolha da lista em destaque/Aquisições pela Adobe Systems",
 			"Wikipédia:Escolha da lista em destaque/Digressões de Rihanna",
 			"Wikipédia:Escolha da lista em destaque/Discografia de Amy Winehouse",
@@ -5072,6 +5014,7 @@
 			"Wikipédia:Escolha do artigo em destaque/Te Amo (canção de Rihanna)",
 			"Wikipédia:Escolha do artigo em destaque/Telephone",
 			"Wikipédia:Escolha do artigo em destaque/Titanium (canção)",
+			"Wikipédia:Escolha do artigo em destaque/Underneath the Tree",
 			"Wikipédia:Escolha do artigo em destaque/Unfaithful (canção)",
 			"Wikipédia:Escolha do artigo em destaque/Until It Beats No More",
 			"Wikipédia:Escolha do artigo em destaque/Wait Your Turn",
@@ -5088,9 +5031,11 @@
 		"Vitruviano": [
 			"Wikipédia:Escolha da lista em destaque/Lista de canções gravadas por John Lennon",
 			"Wikipédia:Escolha da lista em destaque/Lista de prefeitos de Pelotas",
+			"Wikipédia:Escolha do artigo em destaque/John Deacon",
 			"Wikipédia:Escolha do artigo em destaque/Life Is Strange",
 			"Wikipédia:Escolha do artigo em destaque/Mais populares que Jesus",
-			"Wikipédia:Escolha do artigo em destaque/Mark Chapman"
+			"Wikipédia:Escolha do artigo em destaque/Mark Chapman",
+			"Wikipédia:Escolha do artigo em destaque/Stuart Sutcliffe"
 		],
 		"Volenski": [
 			"Wikipédia:Escolha do artigo em destaque/Battletoads (jogo eletrônico)",
@@ -5116,9 +5061,6 @@
 			"Wikipédia:Escolha do artigo em destaque/Speak Now",
 			"Wikipédia:Escolha do artigo em destaque/The Way (canção de Ariana Grande)",
 			"Wikipédia:Escolha do artigo em destaque/U2"
-		],
-		"Wellyngton labes": [
-			"Wikipédia:Escolha do artigo em destaque/Pilot (30 Rock)"
 		],
 		"WikiFer": [
 			"Wikipédia:Escolha do artigo em destaque/A Song Flung Up to Heaven",
@@ -5213,9 +5155,6 @@
 			"Wikipédia:Escolha do artigo em destaque/Treehouse of Horror VIII",
 			"Wikipédia:Escolha do artigo em destaque/Treehouse of Horror XIV"
 		],
-		"Wjalves": [
-			"Wikipédia:Escolha da lista em destaque/Música de Morde & Assopra"
-		],
 		"Wmarcosw": [
 			"Wikipédia:Escolha do artigo em destaque/Arqueologia bíblica"
 		],
@@ -5253,6 +5192,9 @@
 			"Wikipédia:Escolha do artigo em destaque/V838 Monocerotis",
 			"Wikipédia:Escolha do artigo em destaque/Via Láctea",
 			"Wikipédia:Escolha do artigo em destaque/Água"
+		],
+		"Wtrl97": [
+			"Wikipédia:Escolha do artigo em destaque/Pilot (30 Rock)"
 		],
 		"X360xSilent LightStep": [
 			"Wikipédia:Escolha do artigo em destaque/Linkin Park"
@@ -5384,6 +5326,98 @@
 		]
 	},
 	"manuais": {},
+	"renomeacoes": {
+		"Vitorvicentevalente": "VítoR Valente",
+		"GabrielDirrty": "Nyvak",
+		"VitorAzBine": "Hímeros",
+		"Laurosouza11": "Lsn11",
+		"George miranda do nascimento": "G.M",
+		"Bruno Ishiai": "Ishiai",
+		"Diegoftq2": "Beyondit",
+		"Lucas RdS": "Contaexcluída14841281471",
+		"GhostP.": "Skyshifter",
+		"Gabriel bier": "Renamed user e25e14424873e084be92fabad09abd83",
+		"Andreazevedo": "André do desporto",
+		"LuizM": "Cósmico",
+		"Tuga1143": "Tuga1143 (movido)",
+		"Tiitanium": "Brazuka!",
+		"Pedrohoneto": "PedroH~ptwiki",
+		"Gean Victor": "Conde Edmond Dantès",
+		"Conde Dantes": "Conde Edmond Dantès",
+		"BernaBotto": "Bottoo",
+		"ViniciusReds": "Vicinis",
+		"M123d": "M123d desligado",
+		"Vinípaulo": "Vicinis",
+		"Micael D.": "Liquet",
+		"Bageense": "Renamed user a467e20280c0f1faa51eb9960c47aedb",
+		"Raio Zeta": "Pecêgrafo",
+		"União da Juventude Mestiça": "Luiz F. Fritz",
+		"Marcos Elias de Oliveira Júnior": "Marquinhos~ptwiki",
+		"Guilherme Moura": "Laczkowski",
+		"Wjalves": "Jardel~ptwiki",
+		"Bernardo Botto": "Bottoo",
+		"Jolielegal": "Agile Jello",
+		"G.Urso": "Conde Edmond Dantès",
+		"Sarah Marcelino (Projetos Wiki)": "Sarah Marcelino (Projeto Mais+)",
+		"Estranhononinho": "El Descamisado",
+		"Nini00": "DocElisa",
+		"Antero de Quintal": "Vandal account 001",
+		"Renato de carvalho ferreira": "Renato de Carvalho Ferreira",
+		"Gabriel Estella": "GabrielStella",
+		"MKBRA": "Maikê",
+		"FelipeOCouto": "NonSecta",
+		"Polyethylen": "Vandal account 001",
+		"PedroH": "PedroH~ptwiki",
+		"Cadubts": "SummerN",
+		"Microdri": "Brítez",
+		"Shgür Datsügen": "!d'O Magriço valho",
+		"Gabrielresendev": "GABS",
+		"Rafael Wiki": "Rafael Kenneth",
+		"Ninja Spmc": "MrNinja",
+		"Conhecer": "Conhecer~ptwiki",
+		"Pgnm": "Patrick+",
+		"Jordeň": "Cignenoire",
+		"Darwinius": "DarwIn",
+		"Lordelliott": "Cherfc",
+		"Vinickw": "Vickvvy",
+		"Alexandre Jornada": "Chebellatopa",
+		"Apollun": "Hímeros",
+		"Buí": "Aristizábal",
+		"IMarky": "Mandorake",
+		"Érico Júnior Wouters": "Érico",
+		"Ruy santus": "Vanished user 926538",
+		"Sepguilherme": "NullReason",
+		"Eduardo Gottert": "Hyperxzy",
+		"Deyvid Setti": "Deyvid Aleksandr Raffo Setti",
+		"Hume42": "Secularista42",
+		"Gremista.32": "Débora (usurped)",
+		"Patrick Bitencourt": "Vitruviano",
+		"Keijuu": "Kieru'n",
+		"PedroCoutinho": "Kenchikka",
+		"DeivsonPrescovia": "DScherzy",
+		"Saturnalia0": "Renamed user 6907cec52323a7d54b85dc472c6b6619",
+		"Kaiser Guilherme II": "Amalário de Metz",
+		"Wellyngton labes": "Wtrl97",
+		"Ruy Pugliesi": "RadiX",
+		"Hermógenes Teixeira Pinto Filho": "HTPF",
+		"Vinifel1999": "Vicinis",
+		"Mobyduck": "Isabelle Belato"
+	},
+	"semConta": [
+		"Tiago Abreu",
+		"GuilhermeYoung",
+		"Denis Rizzoli",
+		"Machocarioca",
+		"Nathan Sodré Salvatierra",
+		"189.106.33.81",
+		"Kenchikka",
+		"Deyvid Aleksandr Raffo Setti",
+		"X360xSilent LightStep",
+		"Tigre do oeste",
+		"Kenchikka",
+		"Arleyrp",
+		"Maurício Knevitz"
+	],
 	"semProponente": [
 		"Wikipédia:Escolha da lista em destaque/Discografia de Justin Bieber",
 		"Wikipédia:Escolha da lista em destaque/Lista de Secretários de Defesa dos Estados Unidos",
