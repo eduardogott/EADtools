@@ -1,6 +1,6 @@
 # EADtools
 
-Versão **0.3.0** — veja o [histórico de versões](CHANGELOG.md).
+Versão **0.3.1** — veja o [histórico de versões](CHANGELOG.md).
 
 Encerramento assistido das escolhas de conteúdo destacado da **Wikipédia em português**: **EAD** (artigos destacados e bons), **ELD** (listas), **EPD** (portais), **ETD** (tópicos) e **Revalidação**. Numa candidatura aberta, o EADtools resume a situação (prazo, último comentário, avaliações válidas), confere os critérios de quem encerra e de quem avaliou e faz, com prévia de cada edição, todas as etapas que as instruções de cada processo pedem: a página da candidatura, a página avaliada, a discussão, as listas, as listagens anuais, os aleatórios, a NovoCD, os resumos de apresentação e o emblema no Wikidata.
 

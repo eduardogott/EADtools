@@ -72,6 +72,22 @@ function passo( passos, titulo ) {
 	return p;
 }
 
+/** Listagem 2027 esperada: o cabeçalho e o rodapé da de 2026, só com a linha de Something */
+function listagem2027( antes2026 ) {
+	const ini = antes2026.indexOf( '|-\n' ),
+		fim = antes2026.lastIndexOf( '\n|}' );
+
+	return ( antes2026.slice( 0, ini ) + [
+		'|-',
+		'| 2021',
+		'| align=left|[[Wikipédia:Artigos destacados/arquivo/Something (canção de The Beatles)|→]] [[Something (canção de The Beatles)]]',
+		'| 9 de janeiro',
+		'| a destacar',
+		'| [[Wikipédia:Escolha do artigo em destaque/Something (canção de The Beatles)|consenso]]',
+		"| '''Não'''"
+	].join( '\n' ) + antes2026.slice( fim ) ).replace( /2026/g, '2027' );
+}
+
 /** Subtítulo do repertório acima da linha inserida (para repetir a escolha de quem encerrou) */
 function subDe( depois, linha ) {
 	const linhas = depois.split( '\n' );
@@ -116,6 +132,18 @@ test( 'Artigo destacado: Something (canção de The Beatles)', () => {
 	} );
 	const ctx = ctxDe( caso, T, 73553486, { [ listagem.titulo ]: { exists: true, text: listagem.antes } } );
 
+	// Listagem: a semana (9 de janeiro) é de 2027, então o artigo vai para a Listagem 2027
+	// (criada da de 2026, com a numeração seguida), e não para a de 2026 como no encerramento real
+	assert.ok( !passos.some( ( p ) => p.titulo === listagem.titulo ), 'nada entra na Listagem 2026' );
+	const l27 = passo( passos, 'Wikipédia:Escolha do artigo em destaque/Listagem 2027' ).aplicar( '', ctx, { exists: false } );
+
+	assert.strictEqual( l27.texto, listagem2027( listagem.antes ) );
+
+	// Semana ainda em 2026: a listagem é a de 2026
+	const emDezembro = eadtools.passos.planejar( dados, { resultado: 'destacado', agora: agora, dataEspera: new Date( Date.UTC( 2026, 11, 26 ) ) } );
+
+	assert.ok( emDezembro.some( ( p ) => p.titulo === listagem.titulo ), 'semana em dezembro: Listagem 2026' );
+
 	// A NovoCD roda antes do arquivo (guarda os três destacados anteriores)
 	[
 		'Wikipédia:Escolha do artigo em destaque/' + T,
@@ -125,7 +153,6 @@ test( 'Artigo destacado: Something (canção de The Beatles)', () => {
 		'Wikipédia:Artigos destacados/Conteúdo',
 		'Predefinição:AD aleatório',
 		'Predefinição:NovoCD',
-		'Wikipédia:Escolha do artigo em destaque/Listagem 2026',
 		'Predefinição:Em destaque/listagem'
 	].forEach( ( titulo ) => {
 		const p = pagina( caso, titulo );

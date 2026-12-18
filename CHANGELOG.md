@@ -3,6 +3,11 @@
 O número da versão fica em `eadtools.version` (em `src/EADtools-core.js`) e no `package.json`, e aparece nas preferências e no console.
 Esquema: `0.MENOR.CORREÇÃO` até a versão 1.0, que será a primeira oferecida como gadget. Veja como subir a versão em [docs/desenvolvimento.md](docs/desenvolvimento.md#versões).
 
+## 0.3.1 — 18/12/2026
+Correção na listagem dos artigos destacados.
+- **Listagem do ano da semana**: no encerramento como artigo destacado, a linha ia para a listagem do ano do encerramento (`Listagem 2026`), mesmo quando a semana na página principal já era do ano seguinte (as de janeiro de 2027). Agora a listagem é a do ano da semana escolhida: em dezembro, o artigo entra na `Listagem 2027` (criada a partir da de 2026 se ainda não existir, com a numeração seguida), e a contagem de quantos artigos faltam destacar passa a considerar essa página.
+- A próxima semana sugerida no diálogo também lê a listagem do ano seguinte, para continuar a fila de onde ela realmente está.
+
 ## 0.3.0 — 10/12/2026
 Abertura de candidaturas à Escolha do artigo em destaque, inspirada no [AAC](https://pt.wikipedia.org/wiki/Usuário:Heylenny/AAC.js) de Heylenny (sem uso do código dele).
 - **Candidatar…** no menu de ações de todo artigo (versão atual, leitura), para autorrevisores. Nos artigos, o carregador só baixa o necessário para a abertura, e só para quem é autorrevisor, eliminador, administrador ou burocrata (ou está no modo de simulação).

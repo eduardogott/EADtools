@@ -71,12 +71,23 @@ test( 'EAD destacado, de ponta a ponta: as páginas ficam como no encerramento r
 		if ( /arquivo|Conteúdo/.test( p.titulo ) ) {
 			return;
 		}
+		// A semana (9 de janeiro) é de 2027: a Listagem 2026 fica como estava
+		if ( p.titulo === listagem.titulo ) {
+			assert.strictEqual( amb.texto( p.titulo ), p.antes, p.titulo );
+			return;
+		}
 		// O artigo ganha um número de versão novo: na discussão, o oldid é o da edição do artigo
 		const esperado = semAssinatura( p.depois ).replace( /oldid=73553486/, 'oldid=' + amb.paginas[ T ].revid );
 
 		assert.strictEqual( amb.texto( p.titulo ), esperado, p.titulo );
 	} );
 	assert.match( amb.texto( 'Wikipédia:Artigos destacados/arquivo/' + T ), /\{\{ADCOMPLETO\|Something/ );
+	// …e a Listagem 2027 é criada da de 2026, com a numeração seguida
+	const l27 = amb.texto( 'Wikipédia:Escolha do artigo em destaque/Listagem 2027' );
+
+	assert.match( l27, /^Esta é uma '''lista dos artigos que serão destaque em 2027'''/ );
+	assert.match( l27, /! Revalidação\n\|-\n\| 2021\n\| align=left\|\[\[Wikipédia:Artigos destacados\/arquivo\/Something \(canção de The Beatles\)\|→\]\] \[\[Something \(canção de The Beatles\)\]\]\n\| 9 de janeiro\n\| a destacar\n/ );
+	assert.match( l27, /\|2027\]\]$/ );
 	assert.deepStrictEqual( puro( amb.wikidata.Q7560127.badges ), [ 'Q17437796' ] );
 
 	// Todo resumo leva o sufixo; a escrita no Wikidata não
