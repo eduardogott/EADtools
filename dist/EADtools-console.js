@@ -438,7 +438,7 @@ window.eadtoolsMessages = {
 var uid = 0,
 	api = new mw.Api( { parameters: { formatversion: 2 } } ),
 	eadtools = window.eadtools = {
-		version: '0.3.0',
+		version: '0.3.1',
 		api: api,
 		config: {
 			// Acrescentado ao fim de todo resumo de edição. Fixo: não vem das preferências.
@@ -982,9 +982,7 @@ eadtools.noteError = function ( text ) {
  * Atualize junto com eadtools.version.
  */
 eadtools.news = [
-	'Novo "Candidatar…" no menu de ações do artigo: abre a candidatura à EAD com o modelo oficial, a lista e o aviso',
-	'Na recandidatura, a candidatura anterior é arquivada em "/N" e o prazo de um mês é conferido',
-	'Prévia de cada edição e modo de simulação também na abertura'
+	'Artigo destacado: o artigo entra na listagem do ano da semana em que será destaque (em dezembro, a do ano seguinte)'
 ];
 
 /* ------------------------------------------------------------------ *
@@ -4096,11 +4094,22 @@ function linhaListagem( formato, o ) {
 }
 
 /**
+ * Ano da listagem em que o assunto entra. Na lista de espera (AD) as páginas
+ * anuais são as das semanas na página principal: um artigo encerrado em
+ * dezembro para destacar em janeiro entra na listagem do ano seguinte.
+ */
+function anoListagem( est, escolha ) {
+	var d = est.listagemFormato === 'espera' && escolha.dataEspera ? escolha.dataEspera : escolha.agora;
+
+	return d.getUTCFullYear();
+}
+
+/**
  * Etapa da listagem (com página nova no ano novo, copiada da anterior).
  * o: { est, assunto, pagina, data (Date da coluna Data/Semana), arquivo }
  */
 function passoListagem( dados, est, a, escolha ) {
-	var ano = escolha.agora.getUTCFullYear(),
+	var ano = anoListagem( est, escolha ),
 		anual = /\$ano/.test( est.listagem ),
 		titulo = est.listagem.replace( '$ano', ano );
 
@@ -4427,7 +4436,7 @@ function promocao( dados, escolha, passos ) {
 				return eadtools.msg( 'manual-pagina-principal', ctx.diferencaEspera === undefined ? '?' : ctx.diferencaEspera,
 					eadtools.espera.pedirSeteDias, eadtools.espera.pedirCincoDias );
 			},
-			ligacoes: [ eadtools.paginas.pedidosProtegidas, est.listagem.replace( '$ano', escolha.agora.getUTCFullYear() ) ]
+			ligacoes: [ eadtools.paginas.pedidosProtegidas, est.listagem.replace( '$ano', anoListagem( est, escolha ) ) ]
 		} );
 		passos.push( manual( 'tema-repetido', eadtools.msg( 'manual-tema-repetido' ) ) );
 	}
@@ -5702,10 +5711,11 @@ function formulario( dados ) {
 			m.pronto.then( replanejar );
 		}
 		if ( r === 'destacado' && est && est.listagemFormato === 'espera' ) {
-			var ano = agora.getUTCFullYear();
+			// As semanas da espera podem já estar na listagem do ano seguinte
+			var ano = agora.getUTCFullYear() + 1;
 
 			campo( 'dataEspera', msg( 'campo-data-espera' ), eadtools.ui.text( '', msg( 'campo-carregando' ) ), msg( 'campo-data-espera-ajuda' ) );
-			eadtools.read( P.titulosListagem( est.listagem, ano ).slice( 0, 3 ) ).then( function ( pags ) {
+			eadtools.read( P.titulosListagem( est.listagem, ano ).slice( 0, 4 ) ).then( function ( pags ) {
 				espera = P.situacaoEspera( pags, ano, agora, est.listagem );
 				if ( espera && campos.dataEspera && !campos.dataEspera.val() ) {
 					campos.dataEspera.val( datas.dataCurta( espera.proximaData ) );

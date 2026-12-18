@@ -400,8 +400,14 @@ function linhaListagem( formato, o ) {
 	} ).join( '\n' );
 }
 
+function anoListagem( est, escolha ) {
+	var d = est.listagemFormato === 'espera' && escolha.dataEspera ? escolha.dataEspera : escolha.agora;
+
+	return d.getUTCFullYear();
+}
+
 function passoListagem( dados, est, a, escolha ) {
-	var ano = escolha.agora.getUTCFullYear(),
+	var ano = anoListagem( est, escolha ),
 		anual = /\$ano/.test( est.listagem ),
 		titulo = est.listagem.replace( '$ano', ano );
 
@@ -719,7 +725,7 @@ function promocao( dados, escolha, passos ) {
 				return eadtools.msg( 'manual-pagina-principal', ctx.diferencaEspera === undefined ? '?' : ctx.diferencaEspera,
 					eadtools.espera.pedirSeteDias, eadtools.espera.pedirCincoDias );
 			},
-			ligacoes: [ eadtools.paginas.pedidosProtegidas, est.listagem.replace( '$ano', escolha.agora.getUTCFullYear() ) ]
+			ligacoes: [ eadtools.paginas.pedidosProtegidas, est.listagem.replace( '$ano', anoListagem( est, escolha ) ) ]
 		} );
 		passos.push( manual( 'tema-repetido', eadtools.msg( 'manual-tema-repetido' ) ) );
 	}

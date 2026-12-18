@@ -803,10 +803,10 @@ function formulario( dados ) {
 			m.pronto.then( replanejar );
 		}
 		if ( r === 'destacado' && est && est.listagemFormato === 'espera' ) {
-			var ano = agora.getUTCFullYear();
+			var ano = agora.getUTCFullYear() + 1;
 
 			campo( 'dataEspera', msg( 'campo-data-espera' ), eadtools.ui.text( '', msg( 'campo-carregando' ) ), msg( 'campo-data-espera-ajuda' ) );
-			eadtools.read( P.titulosListagem( est.listagem, ano ).slice( 0, 3 ) ).then( function ( pags ) {
+			eadtools.read( P.titulosListagem( est.listagem, ano ).slice( 0, 4 ) ).then( function ( pags ) {
 				espera = P.situacaoEspera( pags, ano, agora, est.listagem );
 				if ( espera && campos.dataEspera && !campos.dataEspera.val() ) {
 					campos.dataEspera.val( datas.dataCurta( espera.proximaData ) );

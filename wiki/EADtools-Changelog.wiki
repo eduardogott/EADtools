@@ -1,6 +1,11 @@
-Histórico de versões do [[Usuário:Hyperxzy/EADtools|EADtools]]. Cada versão tem uma âncora com o próprio número, por exemplo <code><nowiki>[[/Changelog#0.3.0]]</nowiki></code>.
+Histórico de versões do [[Usuário:Hyperxzy/EADtools|EADtools]]. Cada versão tem uma âncora com o próprio número, por exemplo <code><nowiki>[[/Changelog#0.3.1]]</nowiki></code>.
 
 <small>Página gerada automaticamente a partir do [https://github.com/eduardogott/EADtools/blob/main/CHANGELOG.md CHANGELOG.md] do repositório; edições feitas aqui são substituídas na próxima atualização.</small>
+
+== <span id="0.3.1"></span>0.3.1 — 18/12/2026 ==
+Correção na listagem dos artigos destacados.
+* '''Listagem do ano da semana''': no encerramento como artigo destacado, a linha ia para a listagem do ano do encerramento (<code><nowiki>Listagem 2026</nowiki></code>), mesmo quando a semana na página principal já era do ano seguinte (as de janeiro de 2027). Agora a listagem é a do ano da semana escolhida: em dezembro, o artigo entra na <code><nowiki>Listagem 2027</nowiki></code> (criada a partir da de 2026 se ainda não existir, com a numeração seguida), e a contagem de quantos artigos faltam destacar passa a considerar essa página.
+* A próxima semana sugerida no diálogo também lê a listagem do ano seguinte, para continuar a fila de onde ela realmente está.
 
 == <span id="0.3.0"></span>0.3.0 — 10/12/2026 ==
 Abertura de candidaturas à Escolha do artigo em destaque, inspirada no [https://pt.wikipedia.org/wiki/Usuário:Heylenny/AAC.js AAC] de Heylenny (sem uso do código dele).

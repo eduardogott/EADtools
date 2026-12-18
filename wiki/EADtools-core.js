@@ -20,7 +20,7 @@
 var uid = 0,
 	api = new mw.Api( { parameters: { formatversion: 2 } } ),
 	eadtools = window.eadtools = {
-		version: '0.3.0',
+		version: '0.3.1',
 		api: api,
 		config: {
 			summarySuffix: ' (via [[Usuário:Hyperxzy/EADtools|EADtools]] #EADtools)',
@@ -465,9 +465,7 @@ eadtools.noteError = function ( text ) {
 };
 
 eadtools.news = [
-	'Novo "Candidatar…" no menu de ações do artigo: abre a candidatura à EAD com o modelo oficial, a lista e o aviso',
-	'Na recandidatura, a candidatura anterior é arquivada em "/N" e o prazo de um mês é conferido',
-	'Prévia de cada edição e modo de simulação também na abertura'
+	'Artigo destacado: o artigo entra na listagem do ano da semana em que será destaque (em dezembro, a do ano seguinte)'
 ];
 
 eadtools.starters = [];
